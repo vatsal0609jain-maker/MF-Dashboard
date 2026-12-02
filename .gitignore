@@ -1,0 +1,26 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Temporary logs & OS files
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# SQLite transient journal files (mf_data.db itself is intentionally tracked)
+*.db-wal
+*.db-shm
+*.db-journal
+
+# Local secrets (never commit Streamlit secrets)
+.streamlit/secrets.toml
