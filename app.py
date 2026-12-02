@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import html
 import io
+import json
 import sqlite3
 from datetime import date, datetime
 from pathlib import Path
@@ -19,6 +20,7 @@ from typing import Any, Callable
 
 import numpy as np
 import pandas as pd
+import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 import xlsxwriter
@@ -41,6 +43,8 @@ st.set_page_config(
 APP_DIR = Path(__file__).resolve().parent
 DB_PATH = APP_DIR / "mf_data.db"
 FACTSHEET_PATH = APP_DIR / "monthly_factsheet.csv"
+PROFILES_PATH = APP_DIR / "fund_profiles.json"
+MANAGERS_PATH = APP_DIR / "fund_managers.json"
 
 CATEGORY_ORDER = list(cm.CATEGORY_ORDER)
 AMC_ORDER = [a.name for a in fd.TARGET_AMCS]
@@ -496,6 +500,131 @@ section[data-testid="stSidebar"] .stCaption { color: #94A3B8 !important; }
     display: flex; align-items: center; gap: 0.45rem;
     font-weight: 700; color: #F8FAFC; margin-bottom: 0.45rem;
 }
+
+/* ---------- Row Click Hint & Fund Deep-Dive Modal ---------- */
+.click-hint {
+    font-size: 0.8rem;
+    color: #0F4C81;
+    background: #F0F9FF;
+    border: 1px solid #BAE6FD;
+    border-radius: 8px;
+    padding: 0.42rem 0.78rem;
+    margin-bottom: 0.65rem;
+    display: inline-block;
+}
+.profile-banner {
+    background: linear-gradient(135deg, #0F172A 0%, #1E3A5F 100%);
+    border-radius: 12px;
+    padding: 1.05rem 1.25rem;
+    color: #FFFFFF;
+    margin-bottom: 0.9rem;
+}
+.profile-scheme { font-size: 1.18rem; font-weight: 800; color: #FFFFFF; line-height: 1.3; margin: 0; }
+.profile-meta { font-size: 0.82rem; color: #CBD5E1; margin-top: 0.3rem; display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.profile-rank-badge {
+    display: inline-block;
+    padding: 0.14rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    background: rgba(56, 189, 248, 0.2);
+    color: #E0F2FE;
+    border: 1px solid rgba(56, 189, 248, 0.4);
+}
+.sample-pill {
+    display: inline-block;
+    padding: 0.16rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    background: #FEF3C7;
+    color: #92400E;
+    border: 1px solid #F59E0B;
+}
+.profile-kpi {
+    background: #F8FAFC;
+    border: 1px solid #CBD5E1;
+    border-radius: 10px;
+    padding: 0.7rem 0.9rem;
+}
+.profile-kpi-lbl { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #475569; }
+.profile-kpi-val { font-size: 1.15rem; font-weight: 800; color: #0F172A; margin-top: 0.2rem; }
+.profile-kpi-sub { font-size: 0.72rem; color: #64748B; margin-top: 0.15rem; }
+
+.profile-sec-hdr {
+    font-size: 0.96rem;
+    font-weight: 800;
+    color: #0F172A;
+    margin: 0.9rem 0 0.35rem 0;
+    padding-bottom: 0.3rem;
+    border-bottom: 1px solid #E2E8F0;
+}
+.holdings-card {
+    background: #F8FAFC;
+    border: 1px solid #CBD5E1;
+    border-radius: 12px;
+    padding: 1rem 1.1rem;
+    min-height: 245px;
+}
+.holdings-title { font-size: 0.92rem; font-weight: 700; color: #0F172A; margin-bottom: 0.15rem; }
+.holdings-sub { font-size: 0.76rem; color: #475569; margin-bottom: 0.85rem; }
+.holding-item { margin-bottom: 0.75rem; }
+.holding-row { display: flex; justify-content: space-between; font-size: 0.85rem; color: #0F172A; font-weight: 600; margin-bottom: 0.25rem; }
+.holding-wt { color: #0F4C81; font-variant-numeric: tabular-nums; font-weight: 700; }
+.holding-bar-bg { width: 100%; height: 7px; background: #E2E8F0; border-radius: 999px; overflow: hidden; }
+.holding-bar-fill { height: 100%; background: linear-gradient(90deg, #0F4C81, #0D9488); border-radius: 999px; }
+
+.empty-state-box {
+    background: #F8FAFC;
+    border: 1px dashed #94A3B8;
+    border-radius: 12px;
+    padding: 1.25rem 1.4rem;
+    color: #334155;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    margin: 0.5rem 0;
+}
+.empty-state-title { font-weight: 700; color: #0F172A; margin-bottom: 0.25rem; font-size: 0.95rem; }
+
+.mgr-record-box {
+    background: #F8FAFC;
+    border: 1px solid #CBD5E1;
+    border-left: 4px solid #0F4C81;
+    border-radius: 10px;
+    padding: 1rem 1.15rem;
+    margin-top: 0.6rem;
+}
+.mgr-name { font-size: 1.02rem; font-weight: 800; color: #0F172A; }
+.mgr-role { font-size: 0.82rem; color: #475569; margin-top: 0.15rem; }
+.edu-wrap { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.6rem 0; }
+.edu-badge {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    border-radius: 6px;
+    background: #EFF6FF;
+    color: #0F4C81;
+    border: 1px solid #BFDBFE;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+.mgr-style-note {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    padding: 0.65rem 0.85rem;
+    font-size: 0.83rem;
+    color: #334155;
+    line-height: 1.5;
+    margin: 0.6rem 0;
+}
+.timeline-item {
+    border-left: 2px solid #0D9488;
+    padding-left: 0.8rem;
+    margin: 0.55rem 0;
+}
+.tl-period { font-size: 0.74rem; font-weight: 700; color: #0D9488; text-transform: uppercase; letter-spacing: 0.04em; }
+.tl-org { font-size: 0.86rem; font-weight: 700; color: #0F172A; }
+.tl-role { font-size: 0.81rem; color: #475569; }
 </style>
 """
 st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
@@ -711,6 +840,117 @@ def get_dynamic_metrics(rf_rate: float, db_mtime: float) -> pd.DataFrame:
 def get_rolling_3y_data(db_mtime: float) -> tuple[pd.DataFrame, pd.DataFrame]:
     data = load_database(db_mtime)
     return cm.compute_rolling_3y_series(data["schemes"], data["nav_history"])
+
+
+@st.cache_data(show_spinner=False)
+def load_json_dict(path_str: str, file_mtime: float) -> dict[str, Any]:
+    """Load an editable JSON mapping file (cached by file mtime)."""
+    _ = file_mtime
+    p = Path(path_str)
+    if not p.exists():
+        return {}
+    try:
+        raw = json.loads(p.read_text(encoding="utf-8"))
+        return raw if isinstance(raw, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+@st.cache_data(show_spinner=False)
+def compute_beta_alpha_3y(rf_rate: float, db_mtime: float) -> pd.DataFrame:
+    """
+    Compute trailing 3-year Beta and Jensen's Alpha (% p.a.) on the fly from
+    daily NAV returns in mf_data.db against the equal-weighted SEBI category
+    peer average daily return. Returns NaN for schemes with < 3Y history.
+    """
+    data = load_database(db_mtime)
+    schemes_df = data["schemes"]
+    fm_df = data["fund_metrics"]
+    nav_df = data["nav_history"]
+
+    cagr3_map = dict(zip(fm_df["scheme_code"].astype(int), fm_df["cagr_3y"]))
+    hist_map = dict(zip(schemes_df["scheme_code"].astype(int), schemes_df["history_years"]))
+    cat_map = dict(zip(schemes_df["scheme_code"].astype(int), schemes_df["category"]))
+
+    rows: list[dict[str, Any]] = []
+    for _cat, cat_schemes in schemes_df.groupby("category", sort=False):
+        cat_codes = cat_schemes["scheme_code"].astype(int).tolist()
+        cat_navs = nav_df[nav_df["scheme_code"].isin(cat_codes)]
+        if cat_navs.empty:
+            continue
+
+        piv = cat_navs.pivot(index="nav_date", columns="scheme_code", values="nav").sort_index()
+        daily_rets = piv.pct_change(fill_method=None)
+        peer_cnt = daily_rets.notna().sum(axis=1)
+        cat_bench = daily_rets.mean(axis=1).where(peer_cnt >= 2)
+
+        for code in cat_codes:
+            beta_val = np.nan
+            alpha_val = np.nan
+            hist_yrs = float(hist_map.get(code, 0.0) or 0.0)
+            has_3y = hist_yrs >= cm.MIN_RANK_HISTORY_YEARS and pd.notna(cagr3_map.get(code))
+            if has_3y and code in daily_rets.columns:
+                s_ret = daily_rets[code].dropna()
+                if not s_ret.empty:
+                    end_dt = s_ret.index[-1]
+                    start_cut = end_dt - pd.DateOffset(years=3)
+                    aligned = pd.concat(
+                        [s_ret.rename("fund"), cat_bench.rename("cat")],
+                        axis=1,
+                        sort=True,
+                    ).loc[start_cut:end_dt].dropna()
+
+                    if len(aligned) >= 200:
+                        rf_arr = aligned["fund"].to_numpy(dtype=float)
+                        rc_arr = aligned["cat"].to_numpy(dtype=float)
+                        var_c = float(np.var(rc_arr, ddof=1))
+                        if var_c > 0:
+                            cov_fc = float(np.cov(rf_arr, rc_arr, ddof=1)[0, 1])
+                            beta_val = cov_fc / var_c
+                            actual_days = (aligned.index[-1] - aligned.index[0]).days
+                            if actual_days > 0:
+                                r_fund_ann = (float(np.prod(1.0 + rf_arr)) ** (365.25 / actual_days) - 1.0) * 100.0
+                                r_cat_ann = (float(np.prod(1.0 + rc_arr)) ** (365.25 / actual_days) - 1.0) * 100.0
+                                alpha_val = r_fund_ann - (rf_rate + beta_val * (r_cat_ann - rf_rate))
+
+            rows.append(
+                {
+                    "scheme_code": int(code),
+                    "beta_3y": round(beta_val, 2) if pd.notna(beta_val) else np.nan,
+                    "alpha_3y": round(alpha_val, 2) if pd.notna(alpha_val) else np.nan,
+                }
+            )
+
+    if not rows:
+        return pd.DataFrame(columns=["scheme_code", "beta_3y", "alpha_3y"])
+    return pd.DataFrame(rows)
+
+
+def merge_profile_fields(
+    metrics_df: pd.DataFrame,
+    profiles_dict: dict[str, Any],
+    beta_alpha_df: pd.DataFrame,
+) -> pd.DataFrame:
+    """Attach Total Holdings, Expense Ratio (%), and 3Y Beta / Jensen's Alpha onto metrics_df."""
+    out = metrics_df.merge(beta_alpha_df, on="scheme_code", how="left")
+    holdings_list: list[float] = []
+    ter_list: list[float] = []
+    for _, row in out.iterrows():
+        prof = profiles_dict.get(str(int(row["scheme_code"])), {})
+        h_val = prof.get("total_holdings")
+        holdings_list.append(float(h_val) if h_val is not None and not pd.isna(h_val) else np.nan)
+        # Prefer factsheet upload ter_pct if user uploaded one, else fund_profiles.json expense_ratio_pct
+        fs_ter = row.get("ter_pct")
+        prof_ter = prof.get("expense_ratio_pct")
+        if pd.notna(fs_ter):
+            ter_list.append(float(fs_ter))
+        elif prof_ter is not None and not pd.isna(prof_ter):
+            ter_list.append(float(prof_ter))
+        else:
+            ter_list.append(np.nan)
+    out["total_holdings"] = holdings_list
+    out["expense_ratio_pct"] = ter_list
+    return out
 
 
 def merge_with_factsheet(metrics_df: pd.DataFrame, factsheet_df: pd.DataFrame) -> pd.DataFrame:
@@ -1225,7 +1465,45 @@ def build_auditable_excel_workbook(
 
 
 # ---------------------------------------------------------------------------
-# Shared Table Styling
+# Fund Profile Modal State Helpers (Reopen-Loop-Free)
+# ---------------------------------------------------------------------------
+
+def _close_fund_profile() -> None:
+    """Clear active modal state and reset table selection keys to prevent reopen loops."""
+    st.session_state["active_profile_code"] = None
+    st.session_state["profile_active_manager"] = None
+    st.session_state["profile_last_bar_sector"] = None
+    st.session_state["last_sel_screener"] = None
+    st.session_state["last_sel_risk"] = None
+    st.session_state["tbl_version"] = int(st.session_state.get("tbl_version", 0)) + 1
+
+
+def _open_fund_profile(scheme_code: int) -> None:
+    """Open the Fund Profile modal for `scheme_code` with fresh sector/manager sub-state."""
+    st.session_state["active_profile_code"] = int(scheme_code)
+    st.session_state["profile_active_manager"] = None
+    st.session_state["profile_last_bar_sector"] = None
+
+
+def _handle_table_row_click(event: Any, view_df: pd.DataFrame, state_key: str) -> None:
+    """Trigger Fund Profile modal only when a new row selection occurs."""
+    sel_rows = []
+    if event is not None and hasattr(event, "selection"):
+        sel_rows = list(getattr(event.selection, "rows", []) or [])
+    if sel_rows:
+        row_idx = int(sel_rows[0])
+        if 0 <= row_idx < len(view_df):
+            code = int(view_df.iloc[row_idx]["scheme_code"])
+            token = (row_idx, code)
+            if st.session_state.get(state_key) != token:
+                st.session_state[state_key] = token
+                _open_fund_profile(code)
+    else:
+        st.session_state[state_key] = None
+
+
+# ---------------------------------------------------------------------------
+# Shared Table Styling & Builders (Tab 1 Returns & Tab 2 Risk/Portfolio)
 # ---------------------------------------------------------------------------
 
 def _tier_styler(cols_to_tint: tuple[str, ...]) -> Callable[[pd.Series], list[str]]:
@@ -1237,42 +1515,48 @@ def _tier_styler(cols_to_tint: tuple[str, ...]) -> Callable[[pd.Series], list[st
     return _style
 
 
-def build_screener_table(df: pd.DataFrame, include_factsheet: bool = True) -> tuple[Any, dict[str, Any]]:
-    """Return a (Styler, column_config) pair for leaderboard tables."""
-    fs_flags = has_factsheet_values(df) if include_factsheet else dict.fromkeys(
-        ("aum_cr", "ter_pct", "internal_tag", "analyst_notes"), False
-    )
+def _fmt_signed_pct(val: Any) -> str:
+    if val is None or pd.isna(val):
+        return "—"
+    v = float(val)
+    return f"{v:+.2f}%"
+
+
+def _fmt_int(val: Any) -> str:
+    if val is None or pd.isna(val):
+        return "—"
+    return f"{int(round(float(val)))}"
+
+
+def build_screener_table(df: pd.DataFrame, show_category: bool = False) -> tuple[Any, dict[str, Any]]:
+    """
+    Slimmed Returns-only Category Screener table.
+    Displays ONLY: Rank, Tier, AMC, Scheme (pinned), optional SEBI Category
+    (shown only when All Categories is selected), 1M, 3M, 6M, 1Y, 3Y, 5Y CAGR, and 3Y Roll Mean.
+    """
     disp_cols: dict[str, str] = {
         "category_rank": "Rank",
         "tier": "Tier",
         "amc": "AMC",
         "scheme_label": "Scheme",
-        "category": "SEBI Category",
-        "ret_1m": "1M (%)",
-        "ret_3m": "3M (%)",
-        "ret_6m": "6M (%)",
-        "cagr_1y": "1Y CAGR",
-        "cagr_3y": "3Y CAGR",
-        "cagr_5y": "5Y CAGR",
-        "roll_3y_mean": "3Y Roll Mean",
-        "roll_3y_beat_cat_pct": "% Beat Cat",
-        "sharpe_3y": "Sharpe",
-        "sortino_3y": "Sortino",
-        "max_dd_3y": "Max DD 3Y",
-        "composite_score": "Score",
     }
-    if fs_flags["aum_cr"]:
-        disp_cols["aum_cr"] = "AUM (₹ Cr)"
-    if fs_flags["ter_pct"]:
-        disp_cols["ter_pct"] = "TER"
-    if fs_flags["internal_tag"]:
-        disp_cols["internal_tag"] = "Internal Tag"
+    if show_category:
+        disp_cols["category"] = "SEBI Category"
+    disp_cols.update(
+        {
+            "ret_1m": "1M (%)",
+            "ret_3m": "3M (%)",
+            "ret_6m": "6M (%)",
+            "cagr_1y": "1Y CAGR",
+            "cagr_3y": "3Y CAGR",
+            "cagr_5y": "5Y CAGR",
+            "roll_3y_mean": "3Y Roll Mean (%)",
+        }
+    )
 
     work = df.copy()
     work["scheme_label"] = work["scheme_name"].map(clean_scheme_label)
     display_df = work[list(disp_cols.keys())].rename(columns=disp_cols)
-    if "Internal Tag" in display_df.columns:
-        display_df["Internal Tag"] = display_df["Internal Tag"].apply(fmt_text)
 
     fmt_map: dict[str, Any] = {
         "Rank": fmt_rank,
@@ -1282,45 +1566,117 @@ def build_screener_table(df: pd.DataFrame, include_factsheet: bool = True) -> tu
         "1Y CAGR": fmt_pct,
         "3Y CAGR": fmt_pct,
         "5Y CAGR": fmt_pct,
-        "3Y Roll Mean": fmt_pct,
-        "% Beat Cat": fmt_pct,
-        "Sharpe": fmt_ratio,
-        "Sortino": fmt_ratio,
-        "Max DD 3Y": fmt_pct,
-        "Score": fmt_score,
+        "3Y Roll Mean (%)": fmt_pct,
     }
-    if "AUM (₹ Cr)" in display_df.columns:
-        fmt_map["AUM (₹ Cr)"] = fmt_aum
-    if "TER" in display_df.columns:
-        fmt_map["TER"] = fmt_pct
 
     styler = (
-        display_df.style.apply(_tier_styler(("Tier", "Score")), axis=1)
+        display_df.style.apply(_tier_styler(("Tier",)), axis=1)
+        .format(fmt_map, na_rep="—")
+        .set_properties(subset=["Rank"], **{"text-align": "center", "font-weight": "600"})
+    )
+
+    col_cfg: dict[str, Any] = {
+        "Rank": st.column_config.Column("Rank", width=62),
+        "Tier": st.column_config.TextColumn("Tier", width=116),
+        "AMC": st.column_config.TextColumn("AMC", width=165),
+        "Scheme": st.column_config.TextColumn("Scheme", width=285, pinned=True),
+        "SEBI Category": st.column_config.TextColumn("SEBI Category", width=136),
+        "1M (%)": st.column_config.Column("1M (%)", width=84, help="1-Month simple absolute return"),
+        "3M (%)": st.column_config.Column("3M (%)", width=84, help="3-Month simple absolute return"),
+        "6M (%)": st.column_config.Column("6M (%)", width=84, help="6-Month simple absolute return"),
+        "1Y CAGR": st.column_config.Column("1Y CAGR", width=90),
+        "3Y CAGR": st.column_config.Column("3Y CAGR", width=90),
+        "5Y CAGR": st.column_config.Column("5Y CAGR", width=90),
+        "3Y Roll Mean (%)": st.column_config.Column(
+            "3Y Roll Mean (%)", width=122, help="Mean of daily 3Y rolling CAGR over the trailing 5 years"
+        ),
+    }
+    return styler, {k: v for k, v in col_cfg.items() if k in display_df.columns}
+
+
+def build_risk_portfolio_table(df: pd.DataFrame, show_category: bool = False) -> tuple[Any, dict[str, Any]]:
+    """
+    Tab 2 Risk & Portfolio Metrics table:
+    Rank, AMC, Scheme (pinned), optional SEBI Category, Total Holdings, Expense Ratio (%),
+    Beta (3Y), Jensen's Alpha (3Y %), Sharpe, Sortino, Volatility (%), Max Drawdown (%),
+    % Beat Cat, Composite Score.
+    """
+    disp_cols: dict[str, str] = {
+        "category_rank": "Rank",
+        "amc": "AMC",
+        "scheme_label": "Scheme",
+    }
+    if show_category:
+        disp_cols["category"] = "SEBI Category"
+    disp_cols.update(
+        {
+            "total_holdings": "Total Holdings",
+            "expense_ratio_pct": "Expense Ratio (%)",
+            "beta_3y": "Beta (3Y)",
+            "alpha_3y": "Jensen's Alpha (3Y %)",
+            "sharpe_3y": "Sharpe",
+            "sortino_3y": "Sortino",
+            "volatility_3y": "Volatility (%)",
+            "max_dd_3y": "Max Drawdown (%)",
+            "roll_3y_beat_cat_pct": "% Beat Cat",
+            "composite_score": "Composite Score",
+        }
+    )
+
+    work = df.copy()
+    work["scheme_label"] = work["scheme_name"].map(clean_scheme_label)
+    tier_lookup = work["tier"].tolist()
+    display_df = work[list(disp_cols.keys())].rename(columns=disp_cols).reset_index(drop=True)
+
+    def _style_risk_row(row: pd.Series) -> list[str]:
+        tier = tier_lookup[row.name] if row.name < len(tier_lookup) else ""
+        css = TIER_STYLES.get(tier, "")
+        out = [""] * len(row)
+        for i, col in enumerate(row.index):
+            if col == "Composite Score":
+                out[i] = css
+            elif col == "Jensen's Alpha (3Y %)" and pd.notna(row[col]):
+                if float(row[col]) > 0:
+                    out[i] = "color: #047857; font-weight: 600;"
+                elif float(row[col]) < 0:
+                    out[i] = "color: #B91C1C; font-weight: 600;"
+        return out
+
+    fmt_map: dict[str, Any] = {
+        "Rank": fmt_rank,
+        "Total Holdings": _fmt_int,
+        "Expense Ratio (%)": fmt_pct,
+        "Beta (3Y)": fmt_ratio,
+        "Jensen's Alpha (3Y %)": _fmt_signed_pct,
+        "Sharpe": fmt_ratio,
+        "Sortino": fmt_ratio,
+        "Volatility (%)": fmt_pct,
+        "Max Drawdown (%)": fmt_pct,
+        "% Beat Cat": fmt_pct,
+        "Composite Score": fmt_score,
+    }
+
+    styler = (
+        display_df.style.apply(_style_risk_row, axis=1)
         .format(fmt_map, na_rep="—")
         .set_properties(subset=["Rank"], **{"text-align": "center", "font-weight": "600"})
     )
 
     col_cfg: dict[str, Any] = {
         "Rank": st.column_config.Column("Rank", width=60),
-        "Tier": st.column_config.Column("Tier", width=116),
-        "AMC": st.column_config.Column("AMC", width=166),
-        "Scheme": st.column_config.Column("Scheme", width=290),
-        "SEBI Category": st.column_config.Column("SEBI Category", width=132),
-        "1M (%)": st.column_config.Column("1M (%)", width=80, help="1-Month simple absolute return"),
-        "3M (%)": st.column_config.Column("3M (%)", width=80, help="3-Month simple absolute return"),
-        "6M (%)": st.column_config.Column("6M (%)", width=80, help="6-Month simple absolute return"),
-        "1Y CAGR": st.column_config.Column("1Y CAGR", width=86),
-        "3Y CAGR": st.column_config.Column("3Y CAGR", width=86),
-        "5Y CAGR": st.column_config.Column("5Y CAGR", width=86),
-        "3Y Roll Mean": st.column_config.Column("3Y Roll Mean", width=108, help="Mean of daily 3Y rolling CAGR over the last 5 years"),
-        "% Beat Cat": st.column_config.Column("% Beat Cat", width=94, help="% of 3Y rolling observations beating the category average"),
-        "Sharpe": st.column_config.Column("Sharpe", width=72),
+        "AMC": st.column_config.TextColumn("AMC", width=160),
+        "Scheme": st.column_config.TextColumn("Scheme", width=275, pinned=True),
+        "SEBI Category": st.column_config.TextColumn("SEBI Category", width=132),
+        "Total Holdings": st.column_config.Column("Total Holdings", width=106, help="Total equity & cash holdings from fund_profiles.json"),
+        "Expense Ratio (%)": st.column_config.Column("Expense Ratio (%)", width=122, help="Direct Plan TER from fund_profiles.json or uploaded factsheet"),
+        "Beta (3Y)": st.column_config.Column("Beta (3Y)", width=84, help="3Y daily return sensitivity vs equal-weighted SEBI category peer average"),
+        "Jensen's Alpha (3Y %)": st.column_config.Column("Jensen's Alpha (3Y %)", width=138, help="3Y annualized excess return over CAPM expected return vs category peer proxy"),
+        "Sharpe": st.column_config.Column("Sharpe", width=74),
         "Sortino": st.column_config.Column("Sortino", width=76),
-        "Max DD 3Y": st.column_config.Column("Max DD 3Y", width=96),
-        "Score": st.column_config.Column("Score", width=70, help="Category-relative composite score (0–100)"),
-        "AUM (₹ Cr)": st.column_config.Column("AUM (₹ Cr)", width=110),
-        "TER": st.column_config.Column("TER", width=72),
-        "Internal Tag": st.column_config.Column("Internal Tag", width=128),
+        "Volatility (%)": st.column_config.Column("Volatility (%)", width=104),
+        "Max Drawdown (%)": st.column_config.Column("Max Drawdown (%)", width=124),
+        "% Beat Cat": st.column_config.Column("% Beat Cat", width=96),
+        "Composite Score": st.column_config.Column("Composite Score", width=116),
     }
     return styler, {k: v for k, v in col_cfg.items() if k in display_df.columns}
 
@@ -1393,7 +1749,7 @@ def render_filter_bar(available_cats: list[str], available_amcs: list[str]) -> t
 
 
 # ---------------------------------------------------------------------------
-# Tab 1: Category Screener (default first tab)
+# Tab 1: Category Screener (Returns Focus Only, Clickable Rows)
 # ---------------------------------------------------------------------------
 
 def render_tab_screener(
@@ -1406,11 +1762,11 @@ def render_tab_screener(
     active_fs: pd.DataFrame,
 ) -> None:
     is_all = category_choice == all_label
-    title = "All Categories — Peer Leaderboard" if is_all else f"{category_choice} Leaderboard"
+    title = "All Categories — Returns Leaderboard" if is_all else f"{category_choice} — Returns Leaderboard"
     section_header(
         title,
         f"{len(filtered_df)} scheme{'s' if len(filtered_df) != 1 else ''} shown · ranked within SEBI category · "
-        f"Rf {rf_rate:.1f}% p.a. · all schemes are Direct Plan – Growth.",
+        f"Direct Plan – Growth · see Risk & Portfolio Metrics tab for Beta, Alpha & Sharpe.",
     )
 
     with st.container(key="card_screener"):
@@ -1421,22 +1777,20 @@ def render_tab_screener(
                 if not ranked.empty:
                     leader = ranked.iloc[0]
                     st.markdown(
-                        f'<div class="card-sub" style="margin:0;">Category leader: '
+                        f'<div class="card-sub" style="margin:0 0 0.45rem 0;">Category leader: '
                         f'<strong style="color:#0F172A;">{html.escape(clean_scheme_label(leader["scheme_name"]))}</strong> '
-                        f'· Score {fmt_score(leader["composite_score"])} · 3Y Roll Mean {fmt_pct(leader["roll_3y_mean"])}</div>',
+                        f'· 3Y CAGR {fmt_pct(leader["cagr_3y"])} · 3Y Roll Mean {fmt_pct(leader["roll_3y_mean"])}</div>',
                         unsafe_allow_html=True,
                     )
-            if not any(has_factsheet_values(filtered_df).values()):
-                st.caption("Optional: upload AUM, TER and internal tags in Data & Methodology to include them here.")
+            st.markdown(
+                '<div class="click-hint">Click any fund row to open its full Fund Profile, Sectoral Breakup &amp; Manager Record.</div>',
+                unsafe_allow_html=True,
+            )
         with head_r:
             if not filtered_df.empty:
                 filtered_codes = tuple(filtered_df["scheme_code"].astype(int).tolist())
                 fs_sig = _factsheet_signature(active_fs)
-                safe_slug = (
-                    "all_categories"
-                    if is_all
-                    else category_choice.lower().replace(" ", "_")
-                )
+                safe_slug = "all_categories" if is_all else category_choice.lower().replace(" ", "_")
                 st.download_button(
                     label="Export Filtered Funds + Full NAVs (.xlsx)",
                     data=lambda: build_auditable_excel_workbook(
@@ -1451,18 +1805,23 @@ def render_tab_screener(
         if filtered_df.empty:
             st.info("No schemes match the current filters. Adjust the category, fund houses, tiers or search.")
         else:
-            styler, col_cfg = build_screener_table(filtered_df)
-            st.dataframe(
+            styler, col_cfg = build_screener_table(filtered_df, show_category=is_all)
+            tbl_ver = int(st.session_state.get("tbl_version", 0))
+            ev = st.dataframe(
                 styler,
                 hide_index=True,
                 width="stretch",
                 height=table_height(len(filtered_df)),
                 column_config=col_cfg,
+                on_select="rerun",
+                selection_mode="single-row",
+                key=f"tbl_screener_v{tbl_ver}",
             )
+            _handle_table_row_click(ev, filtered_df, "last_sel_screener")
 
     with st.expander(f"Browse Full Mutual Fund Universe ({len(full_metrics_df)} Schemes)"):
         st.caption("Complete tracked universe across all 5 SEBI categories, independent of the filters above.")
-        full_styler, full_cfg = build_screener_table(full_metrics_df, include_factsheet=False)
+        full_styler, full_cfg = build_screener_table(full_metrics_df, show_category=True)
         st.dataframe(
             full_styler,
             hide_index=True,
@@ -1470,6 +1829,374 @@ def render_tab_screener(
             height=table_height(len(full_metrics_df), 620),
             column_config=full_cfg,
         )
+
+
+# ---------------------------------------------------------------------------
+# Tab 2: Risk & Portfolio Metrics (with 3Y Beta, Jensen's Alpha, Holdings, TER)
+# ---------------------------------------------------------------------------
+
+def render_tab_risk_portfolio(
+    filtered_df: pd.DataFrame,
+    category_choice: str,
+    all_label: str,
+    rf_rate: float,
+) -> None:
+    is_all = category_choice == all_label
+    title = "Risk & Portfolio Metrics — All Categories" if is_all else f"Risk & Portfolio Metrics — {category_choice}"
+    section_header(
+        title,
+        f"Portfolio structure (Holdings, TER) paired with 3-year risk-adjusted ratios, Beta, and Jensen's Alpha (Rf {rf_rate:.1f}% p.a.).",
+    )
+
+    with st.container(key="card_risk_portfolio"):
+        st.markdown(
+            '<div class="click-hint">Click any fund row to open its full Fund Profile, Sectoral Breakup &amp; Manager Record.</div>',
+            unsafe_allow_html=True,
+        )
+        if filtered_df.empty:
+            st.info("No schemes match the current filters. Adjust the category, fund houses, tiers or search.")
+            return
+
+        styler, col_cfg = build_risk_portfolio_table(filtered_df, show_category=is_all)
+        tbl_ver = int(st.session_state.get("tbl_version", 0))
+        ev = st.dataframe(
+            styler,
+            hide_index=True,
+            width="stretch",
+            height=table_height(len(filtered_df)),
+            column_config=col_cfg,
+            on_select="rerun",
+            selection_mode="single-row",
+            key=f"tbl_risk_v{tbl_ver}",
+        )
+        _handle_table_row_click(ev, filtered_df, "last_sel_risk")
+
+        st.caption(
+            "Benchmark proxy note: 3Y Beta and 3Y Jensen's Alpha are calculated from trailing 3-year daily NAV returns "
+            "against the equal-weighted SEBI category peer average (schemes with <3Y track record display '—'). "
+            "Total Holdings and Expense Ratio (%) are sourced from fund_profiles.json (and uploaded factsheet CSV if provided)."
+        )
+
+
+# ---------------------------------------------------------------------------
+# Interactive Fund Deep-Dive Modal (@st.dialog)
+# ---------------------------------------------------------------------------
+
+@st.dialog("Fund Profile", width="large", on_dismiss=_close_fund_profile)
+def show_fund_profile_dialog(
+    scheme_code: int,
+    full_metrics_df: pd.DataFrame,
+    profiles_dict: dict[str, Any],
+    managers_dict: dict[str, Any],
+    rf_rate: float,
+) -> None:
+    match = full_metrics_df[full_metrics_df["scheme_code"].astype(int) == int(scheme_code)]
+    if match.empty:
+        st.warning("Scheme metadata could not be located.")
+        if st.button("Close Profile"):
+            _close_fund_profile()
+            st.rerun()
+        return
+
+    row = match.iloc[0]
+    code_str = str(int(scheme_code))
+    profile = profiles_dict.get(code_str, {}) or {}
+    is_sample = bool(profile.get("is_sample_data", False))
+
+    # --- Section A: Fund Header & Quick Facts Strip ---
+    rank_val = row.get("category_rank")
+    is_ranked = row.get("rank_status") == "Ranked" and pd.notna(rank_val)
+    rank_label = (
+        f"Rank {int(rank_val)} of {int(row.get('category_peers_ranked', 0))} · {row['tier']}"
+        if is_ranked
+        else f"Unranked (<3Y) · {row['tier']}"
+    )
+    sample_badge = (
+        '<span class="sample-pill">Sample Factsheet Data — For UI Preview</span>'
+        if is_sample
+        else ""
+    )
+
+    st.markdown(
+        f"""
+        <div class="profile-banner">
+            <div class="profile-scheme">{html.escape(str(row['scheme_name']))}</div>
+            <div class="profile-meta">
+                <span>{html.escape(str(row['amc']))}</span>
+                <span>·</span>
+                <span>{html.escape(str(row['category']))}</span>
+                <span class="profile-rank-badge">{html.escape(rank_label)}</span>
+                {sample_badge}
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    launch_iso = profile.get("launch_date") or row.get("earliest_nav_date")
+    ter_val = row.get("expense_ratio_pct")
+    if pd.isna(ter_val):
+        ter_val = profile.get("expense_ratio_pct")
+    holdings_val = profile.get("total_holdings")
+    aum_val = row.get("aum_cr") if pd.notna(row.get("aum_cr")) else profile.get("aum_cr")
+
+    k1, k2, k3, k4 = st.columns(4, gap="small")
+    kpi_items = [
+        ("Launch Date", fmt_date(launch_iso), f"{float(row['history_years']):.2f} yrs tracked"),
+        ("Expense Ratio (TER)", fmt_pct(ter_val), "Direct Plan"),
+        ("Total Holdings", _fmt_int(holdings_val), f"AUM {fmt_aum(aum_val)}" if pd.notna(aum_val) else "Portfolio count"),
+        ("Latest NAV", fmt_nav(row["latest_nav"]), f"As of {fmt_date(row['latest_nav_date'])}"),
+    ]
+    for col, (lbl, val, sub) in zip((k1, k2, k3, k4), kpi_items):
+        col.markdown(
+            f'<div class="profile-kpi">'
+            f'<div class="profile-kpi-lbl">{html.escape(lbl)}</div>'
+            f'<div class="profile-kpi-val">{html.escape(val)}</div>'
+            f'<div class="profile-kpi-sub">{html.escape(sub)}</div>'
+            f'</div>',
+            unsafe_allow_html=True,
+        )
+
+    # Compact performance snapshot ribbon
+    st.markdown(
+        f'<div style="font-size:0.8rem;color:#334155;margin-top:0.55rem;padding:0.45rem 0.7rem;'
+        f'background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;">'
+        f'<strong>Returns:</strong> 1M {fmt_pct(row.get("ret_1m"))} · 3M {fmt_pct(row.get("ret_3m"))} · '
+        f'6M {fmt_pct(row.get("ret_6m"))} · 1Y {fmt_pct(row.get("cagr_1y"))} · '
+        f'3Y {fmt_pct(row.get("cagr_3y"))} · 5Y {fmt_pct(row.get("cagr_5y"))} &nbsp;|&nbsp; '
+        f'<strong>Risk (Rf {rf_rate:.1f}%):</strong> Beta {fmt_ratio(row.get("beta_3y"))} · '
+        f'Alpha {_fmt_signed_pct(row.get("alpha_3y"))} · Sharpe {fmt_ratio(row.get("sharpe_3y"))} · '
+        f'Max DD {fmt_pct(row.get("max_dd_3y"))}'
+        f'</div>',
+        unsafe_allow_html=True,
+    )
+
+    # --- Section B: Interactive Sectoral Breakup (%) -> Top 3 Holdings ---
+    st.markdown('<div class="profile-sec-hdr">Sectoral Breakup (%) &amp; Top 3 Holdings</div>', unsafe_allow_html=True)
+    sectors_raw = profile.get("sectors") or []
+
+    if sectors_raw:
+        sectors_sorted = sorted(sectors_raw, key=lambda s: float(s.get("weight_pct", 0.0)), reverse=True)
+        sector_names = [str(s["sector"]) for s in sectors_sorted]
+        sector_map = {str(s["sector"]): s for s in sectors_sorted}
+
+        pills_key = f"profile_sector_pills_{scheme_code}"
+        chart_key = f"profile_sector_bar_{scheme_code}"
+
+        if pills_key not in st.session_state or st.session_state[pills_key] not in sector_names:
+            st.session_state[pills_key] = sector_names[0]
+
+        # Check if user clicked a bar in the Plotly chart on the preceding rerun
+        prev_chart_state = st.session_state.get(chart_key)
+        if prev_chart_state is not None:
+            pts = []
+            if isinstance(prev_chart_state, dict):
+                pts = (prev_chart_state.get("selection") or {}).get("points") or []
+            elif hasattr(prev_chart_state, "selection"):
+                pts = list(getattr(prev_chart_state.selection, "points", []) or [])
+            if pts:
+                pt0 = pts[0]
+                clicked_sec = pt0.get("y") if isinstance(pt0, dict) else None
+                if clicked_sec in sector_names and clicked_sec != st.session_state.get("profile_last_bar_sector"):
+                    st.session_state["profile_last_bar_sector"] = clicked_sec
+                    st.session_state[pills_key] = clicked_sec
+
+        # Sector pills selector (synced with bar chart)
+        chosen = st.pills(
+            "Select sector to inspect Top 3 Holdings",
+            options=sector_names,
+            selection_mode="single",
+            key=pills_key,
+            label_visibility="collapsed",
+        )
+        selected_sector = chosen if chosen in sector_names else sector_names[0]
+
+        sec_l, sec_r = st.columns([1.45, 1.0], gap="medium")
+        with sec_l:
+            chart_df = pd.DataFrame(
+                [
+                    {
+                        "sector": str(s["sector"]),
+                        "weight_pct": float(s.get("weight_pct", 0.0)),
+                        "highlight": "Selected" if str(s["sector"]) == selected_sector else "Other",
+                    }
+                    for s in reversed(sectors_sorted)  # ascending so #1 largest sits at top
+                ]
+            )
+            fig_sec = px.bar(
+                chart_df,
+                x="weight_pct",
+                y="sector",
+                orientation="h",
+                color="highlight",
+                color_discrete_map={"Selected": ACCENT, "Other": "#5EEAD4"},
+                text="weight_pct",
+            )
+            fig_sec.update_traces(
+                texttemplate="%{x:.1f}%",
+                textposition="outside",
+                cliponaxis=False,
+                marker_line_width=0,
+                hovertemplate="<b>%{y}</b><br>Allocation: %{x:.1f}%<extra></extra>",
+            )
+            max_wt = float(chart_df["weight_pct"].max()) if not chart_df.empty else 40.0
+            fig_sec.update_layout(
+                template="plotly_white",
+                height=max(len(sectors_sorted) * 38 + 45, 260),
+                margin=dict(l=4, r=46, t=10, b=8),
+                showlegend=False,
+                font=dict(family=CHART_FONT, color=TEXT, size=12),
+                plot_bgcolor=CARD,
+                paper_bgcolor=CARD,
+                xaxis=dict(
+                    title="",
+                    range=[0, max_wt * 1.22],
+                    ticksuffix="%",
+                    gridcolor="#F1F5F9",
+                    zeroline=False,
+                    tickfont=dict(color=MUTED, size=11),
+                ),
+                yaxis=dict(title="", tickfont=dict(color=TEXT, size=12)),
+            )
+            st.plotly_chart(
+                fig_sec,
+                width="stretch",
+                theme=None,
+                on_select="rerun",
+                selection_mode="points",
+                key=chart_key,
+                config={"displayModeBar": False},
+            )
+
+        with sec_r:
+            sec_obj = sector_map[selected_sector]
+            sec_wt = float(sec_obj.get("weight_pct", 0.0))
+            top3 = sec_obj.get("top_3_holdings") or []
+            max_h_wt = max((float(h.get("weight_pct", 0.0)) for h in top3), default=10.0) or 10.0
+
+            h_parts = [
+                '<div class="holdings-card">',
+                f'<div class="holdings-title">Top 3 Holdings — {html.escape(selected_sector)} ({sec_wt:.1f}%)</div>',
+                '<div class="holdings-sub">Portfolio weight (% of scheme AUM). Click any sector bar or pill to switch.</div>',
+            ]
+            for h_item in top3[:3]:
+                stock = str(h_item.get("stock", "—"))
+                wt = float(h_item.get("weight_pct", 0.0))
+                bar_w = min(max((wt / max_h_wt) * 100.0, 8.0), 100.0)
+                h_parts.append(
+                    f'<div class="holding-item">'
+                    f'<div class="holding-row"><span>{html.escape(stock)}</span>'
+                    f'<span class="holding-wt">{wt:.2f}%</span></div>'
+                    f'<div class="holding-bar-bg"><div class="holding-bar-fill" style="width:{bar_w:.1f}%;"></div></div>'
+                    f'</div>'
+                )
+            h_parts.append("</div>")
+            st.markdown("".join(h_parts), unsafe_allow_html=True)
+    else:
+        st.markdown(
+            f"""
+            <div class="empty-state-box">
+                <div class="empty-state-title">Factsheet &amp; holdings data not yet uploaded for this scheme</div>
+                Add sectoral allocations and top holdings under scheme code <code>{code_str}</code> in
+                <code>fund_profiles.json</code> to unlock the interactive sectoral breakup chart and top-3 holdings breakdown.
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
+    # --- Section C: Fund Manager Section (In-Place Expandable Record — NO nested dialog) ---
+    st.markdown('<div class="profile-sec-hdr">Fund Manager Record</div>', unsafe_allow_html=True)
+    manager_ids = [str(m) for m in (profile.get("manager_ids") or []) if str(m) in managers_dict]
+
+    if manager_ids:
+        active_mgr_id = st.session_state.get("profile_active_manager")
+        btn_cols = st.columns(min(len(manager_ids), 3), gap="small")
+        for idx, m_id in enumerate(manager_ids):
+            mgr = managers_dict[m_id]
+            is_open = active_mgr_id == m_id
+            btn_label = (
+                f"Hide Manager Record: {mgr['name']}"
+                if is_open
+                else f"View Fund Manager Record → {mgr['name']}"
+            )
+            with btn_cols[idx % len(btn_cols)]:
+                if st.button(
+                    btn_label,
+                    key=f"mgr_btn_{scheme_code}_{m_id}",
+                    type="primary" if is_open else "secondary",
+                    width="stretch",
+                ):
+                    st.session_state["profile_active_manager"] = None if is_open else m_id
+                    st.rerun()
+
+        active_mgr_id = st.session_state.get("profile_active_manager")
+        if active_mgr_id and active_mgr_id in managers_dict:
+            mgr = managers_dict[active_mgr_id]
+            edu_html = "".join(
+                f'<span class="edu-badge">{html.escape(str(e))}</span>'
+                for e in (mgr.get("education") or [])
+            )
+            tl_html = "".join(
+                f'<div class="timeline-item">'
+                f'<div class="tl-period">{html.escape(str(c.get("period", "")))}</div>'
+                f'<div class="tl-org">{html.escape(str(c.get("organization", "")))}</div>'
+                f'<div class="tl-role">{html.escape(str(c.get("role", "")))}</div>'
+                f'</div>'
+                for c in (mgr.get("career_history") or [])
+            )
+
+            # Find other tracked schemes in fund_profiles.json managed by this manager
+            other_schemes: list[str] = []
+            for p_code, p_obj in profiles_dict.items():
+                if str(p_code) != code_str and active_mgr_id in (p_obj.get("manager_ids") or []):
+                    m_row = full_metrics_df[full_metrics_df["scheme_code"].astype(str) == str(p_code)]
+                    if not m_row.empty:
+                        other_schemes.append(clean_scheme_label(str(m_row.iloc[0]["scheme_name"])))
+            other_txt = ", ".join(other_schemes) if other_schemes else "Sole tracked scheme in current profile data"
+            mgr_sample = (
+                ' <span class="sample-pill" style="margin-left:0.4rem;">Sample Profile</span>'
+                if mgr.get("is_sample_data")
+                else ""
+            )
+
+            st.markdown(
+                f"""
+                <div class="mgr-record-box">
+                    <div class="mgr-name">{html.escape(str(mgr['name']))}{mgr_sample}</div>
+                    <div class="mgr-role">
+                        {html.escape(str(mgr.get('designation', '')))} · {html.escape(str(mgr.get('amc', '')))} ·
+                        Managing since <strong>{fmt_date(mgr.get('managing_since'))}</strong> ·
+                        <strong>{mgr.get('total_experience_yrs', '—')} yrs</strong> experience
+                    </div>
+                    <div class="edu-wrap">{edu_html}</div>
+                    <div class="mgr-style-note"><strong>Investment Style:</strong> {html.escape(str(mgr.get('investment_style', '—')))}</div>
+                    <div style="font-size:0.82rem;font-weight:700;color:#0F172A;margin-top:0.65rem;">Career Timeline</div>
+                    {tl_html}
+                    <div style="font-size:0.79rem;color:#475569;margin-top:0.65rem;">
+                        <strong>Other Tracked Schemes Managed:</strong> {html.escape(other_txt)}
+                    </div>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+    else:
+        st.markdown(
+            """
+            <div class="empty-state-box">
+                <div class="empty-state-title">Fund Manager record not yet uploaded for this scheme</div>
+                Link a manager ID in <code>fund_profiles.json</code> and add their credentials in
+                <code>fund_managers.json</code> to display education, investment philosophy, and career history here.
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
+    st.markdown("<div style='height:0.6rem;'></div>", unsafe_allow_html=True)
+    _, close_col = st.columns([3.5, 1.0])
+    with close_col:
+        if st.button("Close Profile", key=f"close_profile_{scheme_code}", width="stretch"):
+            _close_fund_profile()
+            st.rerun()
 
 
 # ---------------------------------------------------------------------------
@@ -2388,14 +3115,16 @@ def main() -> None:
     active_fs = st.session_state["factsheet_df"]
 
     rf_rate, hide_new = render_sidebar(schemes_df, data["fund_metrics"])
+    profiles_dict = load_json_dict(str(PROFILES_PATH), _file_mtime(PROFILES_PATH))
+    managers_dict = load_json_dict(str(MANAGERS_PATH), _file_mtime(MANAGERS_PATH))
+    beta_alpha_df = compute_beta_alpha_3y(rf_rate, db_mtime)
+
     metrics_df = merge_with_factsheet(get_dynamic_metrics(rf_rate, db_mtime), active_fs)
+    metrics_df = merge_profile_fields(metrics_df, profiles_dict, beta_alpha_df)
 
     available_cats = [c for c in CATEGORY_ORDER if c in set(schemes_df["category"])]
     available_amcs = [a for a in AMC_ORDER if a in set(schemes_df["amc"])]
 
-    # Render filter bar first in sidebar/state or read active filter values cleanly:
-    # We render Header Banner + KPIs first, then Filter Bar — so read current filter widget state
-    # seamlessly or compute KPIs from the rendered filter values!
     all_label = f"All Categories ({len(available_cats)})"
     default_cat = DEFAULT_CATEGORY if DEFAULT_CATEGORY in available_cats else available_cats[0]
     cur_cat = st.session_state.get("flt_category", default_cat)
@@ -2417,13 +3146,21 @@ def main() -> None:
     filtered_df = apply_filters(metrics_df, category_choice, all_label, selected_amcs, selected_tiers, search_text, hide_new)
     filter_sig = (category_choice, tuple(selected_amcs), tuple(selected_tiers), search_text.strip().lower(), hide_new)
 
-    tab_screener, tab_matrix, tab_compare, tab_data = st.tabs(
-        ["Category Screener", "Fund House Matrix", "Fund Comparison", "Data & Methodology"]
+    tab_screener, tab_risk, tab_matrix, tab_compare, tab_data = st.tabs(
+        [
+            "Category Screener",
+            "Risk & Portfolio Metrics",
+            "Fund House Matrix",
+            "Fund Comparison",
+            "Data & Methodology",
+        ]
     )
     with tab_screener:
         render_tab_screener(
             filtered_df, metrics_df, category_choice, all_label, rf_rate, db_mtime, active_fs
         )
+    with tab_risk:
+        render_tab_risk_portfolio(filtered_df, category_choice, all_label, rf_rate)
     with tab_matrix:
         render_tab_matrix(filtered_df, category_choice, all_label, rf_rate)
     with tab_compare:
@@ -2433,6 +3170,16 @@ def main() -> None:
         )
     with tab_data:
         render_tab_data_methodology(schemes_df, metrics_df, active_fs, rf_rate, db_mtime)
+
+    active_profile_code = st.session_state.get("active_profile_code")
+    if active_profile_code is not None:
+        show_fund_profile_dialog(
+            scheme_code=int(active_profile_code),
+            full_metrics_df=metrics_df,
+            profiles_dict=profiles_dict,
+            managers_dict=managers_dict,
+            rf_rate=rf_rate,
+        )
 
 
 if __name__ == "__main__":

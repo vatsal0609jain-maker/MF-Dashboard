@@ -1,0 +1,221 @@
+{
+  "118955": {
+    "launch_date": "2013-01-01",
+    "expense_ratio_pct": 0.72,
+    "total_holdings": 54,
+    "aum_cr": 68420,
+    "manager_ids": ["roshi_jain"],
+    "is_sample_data": true,
+    "sectors": [
+      {
+        "sector": "Financial Services",
+        "weight_pct": 36.4,
+        "top_3_holdings": [
+          {"stock": "ICICI Bank Ltd.", "weight_pct": 9.4},
+          {"stock": "HDFC Bank Ltd.", "weight_pct": 8.9},
+          {"stock": "Axis Bank Ltd.", "weight_pct": 7.2}
+        ]
+      },
+      {
+        "sector": "Automobiles & Mobility",
+        "weight_pct": 14.8,
+        "top_3_holdings": [
+          {"stock": "Maruti Suzuki India Ltd.", "weight_pct": 4.9},
+          {"stock": "Hyundai Motor India Ltd.", "weight_pct": 3.6},
+          {"stock": "Eicher Motors Ltd.", "weight_pct": 2.9}
+        ]
+      },
+      {
+        "sector": "Healthcare & Pharma",
+        "weight_pct": 11.6,
+        "top_3_holdings": [
+          {"stock": "Cipla Ltd.", "weight_pct": 4.2},
+          {"stock": "Sun Pharmaceutical Industries", "weight_pct": 3.5},
+          {"stock": "Apollo Hospitals Enterprise", "weight_pct": 2.1}
+        ]
+      },
+      {
+        "sector": "Information Technology",
+        "weight_pct": 10.9,
+        "top_3_holdings": [
+          {"stock": "Infosys Ltd.", "weight_pct": 4.5},
+          {"stock": "HCL Technologies Ltd.", "weight_pct": 3.4},
+          {"stock": "Tech Mahindra Ltd.", "weight_pct": 2.0}
+        ]
+      },
+      {
+        "sector": "Capital Goods & Industrials",
+        "weight_pct": 9.5,
+        "top_3_holdings": [
+          {"stock": "Larsen & Toubro Ltd.", "weight_pct": 4.1},
+          {"stock": "Hindustan Aeronautics Ltd.", "weight_pct": 2.6},
+          {"stock": "Bharat Electronics Ltd.", "weight_pct": 1.8}
+        ]
+      },
+      {
+        "sector": "Telecom & Media",
+        "weight_pct": 6.4,
+        "top_3_holdings": [
+          {"stock": "Bharti Airtel Ltd.", "weight_pct": 5.1},
+          {"stock": "Indus Towers Ltd.", "weight_pct": 0.9},
+          {"stock": "Zee Entertainment Enterprises", "weight_pct": 0.4}
+        ]
+      },
+      {
+        "sector": "Energy, Cash & Others",
+        "weight_pct": 10.4,
+        "top_3_holdings": [
+          {"stock": "NTPC Ltd.", "weight_pct": 3.1},
+          {"stock": "TREPS / Net Cash Equivalents", "weight_pct": 5.2},
+          {"stock": "Coal India Ltd.", "weight_pct": 2.1}
+        ]
+      }
+    ]
+  },
+  "122639": {
+    "launch_date": "2013-05-24",
+    "expense_ratio_pct": 0.62,
+    "total_holdings": 34,
+    "aum_cr": 88650,
+    "manager_ids": ["rajeev_thakkar", "raunak_onkar"],
+    "is_sample_data": true,
+    "sectors": [
+      {
+        "sector": "Financial Services",
+        "weight_pct": 28.6,
+        "top_3_holdings": [
+          {"stock": "HDFC Bank Ltd.", "weight_pct": 8.1},
+          {"stock": "Bajaj Holdings & Investment", "weight_pct": 6.9},
+          {"stock": "ICICI Bank Ltd.", "weight_pct": 5.3}
+        ]
+      },
+      {
+        "sector": "Cash, Debt & Arbitrage",
+        "weight_pct": 19.2,
+        "top_3_holdings": [
+          {"stock": "TREPS & Overnight Reverse Repo", "weight_pct": 11.4},
+          {"stock": "Certificate of Deposits & T-Bills", "weight_pct": 5.1},
+          {"stock": "Equity Arbitrage Positions", "weight_pct": 2.7}
+        ]
+      },
+      {
+        "sector": "Global Technology (US)",
+        "weight_pct": 14.5,
+        "top_3_holdings": [
+          {"stock": "Alphabet Inc. (Class A)", "weight_pct": 5.4},
+          {"stock": "Microsoft Corporation", "weight_pct": 5.1},
+          {"stock": "Meta Platforms Inc.", "weight_pct": 4.0}
+        ]
+      },
+      {
+        "sector": "Energy & Utilities",
+        "weight_pct": 12.1,
+        "top_3_holdings": [
+          {"stock": "Coal India Ltd.", "weight_pct": 5.9},
+          {"stock": "Power Grid Corp. of India", "weight_pct": 5.2},
+          {"stock": "Indraprastha Gas Ltd.", "weight_pct": 1.0}
+        ]
+      },
+      {
+        "sector": "Consumer Staples",
+        "weight_pct": 9.8,
+        "top_3_holdings": [
+          {"stock": "ITC Ltd.", "weight_pct": 5.6},
+          {"stock": "ITC Hotels Ltd.", "weight_pct": 1.9},
+          {"stock": "Zydus Wellness Ltd.", "weight_pct": 1.2}
+        ]
+      },
+      {
+        "sector": "Information Technology (India)",
+        "weight_pct": 8.4,
+        "top_3_holdings": [
+          {"stock": "Infosys Ltd.", "weight_pct": 4.4},
+          {"stock": "HCL Technologies Ltd.", "weight_pct": 2.6},
+          {"stock": "Mphasis Ltd.", "weight_pct": 1.4}
+        ]
+      },
+      {
+        "sector": "Automobiles & Telecom",
+        "weight_pct": 7.4,
+        "top_3_holdings": [
+          {"stock": "Bharti Airtel Ltd.", "weight_pct": 3.8},
+          {"stock": "Maruti Suzuki India Ltd.", "weight_pct": 2.4},
+          {"stock": "Bajaj Auto Ltd.", "weight_pct": 1.2}
+        ]
+      }
+    ]
+  },
+  "148990": {
+    "launch_date": "2021-07-17",
+    "expense_ratio_pct": 0.78,
+    "total_holdings": 63,
+    "aum_cr": 18240,
+    "manager_ids": ["rajat_chandak"],
+    "is_sample_data": true,
+    "sectors": [
+      {
+        "sector": "Automobiles & Auto Ancillaries",
+        "weight_pct": 23.4,
+        "top_3_holdings": [
+          {"stock": "TVS Motor Company Ltd.", "weight_pct": 8.2},
+          {"stock": "Maruti Suzuki India Ltd.", "weight_pct": 6.4},
+          {"stock": "Mahindra & Mahindra Ltd.", "weight_pct": 4.7}
+        ]
+      },
+      {
+        "sector": "Financial Services",
+        "weight_pct": 21.8,
+        "top_3_holdings": [
+          {"stock": "ICICI Bank Ltd.", "weight_pct": 7.1},
+          {"stock": "HDFC Bank Ltd.", "weight_pct": 6.2},
+          {"stock": "State Bank of India", "weight_pct": 3.8}
+        ]
+      },
+      {
+        "sector": "Information Technology",
+        "weight_pct": 12.6,
+        "top_3_holdings": [
+          {"stock": "Infosys Ltd.", "weight_pct": 5.1},
+          {"stock": "Tata Consultancy Services", "weight_pct": 3.7},
+          {"stock": "Persistent Systems Ltd.", "weight_pct": 2.1}
+        ]
+      },
+      {
+        "sector": "Capital Goods & Infrastructure",
+        "weight_pct": 11.9,
+        "top_3_holdings": [
+          {"stock": "Larsen & Toubro Ltd.", "weight_pct": 4.9},
+          {"stock": "Cummins India Ltd.", "weight_pct": 2.8},
+          {"stock": "Siemens Ltd.", "weight_pct": 2.2}
+        ]
+      },
+      {
+        "sector": "Consumer Discretionary",
+        "weight_pct": 11.2,
+        "top_3_holdings": [
+          {"stock": "Avenue Supermarts Ltd.", "weight_pct": 4.3},
+          {"stock": "Trent Ltd.", "weight_pct": 3.4},
+          {"stock": "Titan Company Ltd.", "weight_pct": 2.3}
+        ]
+      },
+      {
+        "sector": "Healthcare & Pharma",
+        "weight_pct": 9.8,
+        "top_3_holdings": [
+          {"stock": "Sun Pharmaceutical Industries", "weight_pct": 4.1},
+          {"stock": "Max Healthcare Institute", "weight_pct": 2.9},
+          {"stock": "Dr. Reddy's Laboratories", "weight_pct": 1.8}
+        ]
+      },
+      {
+        "sector": "Energy, Telecom & Cash",
+        "weight_pct": 9.3,
+        "top_3_holdings": [
+          {"stock": "Bharti Airtel Ltd.", "weight_pct": 3.9},
+          {"stock": "Reliance Industries Ltd.", "weight_pct": 3.1},
+          {"stock": "TREPS / Cash Equivalents", "weight_pct": 2.3}
+        ]
+      }
+    ]
+  }
+}

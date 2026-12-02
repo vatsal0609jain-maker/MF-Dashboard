@@ -1,0 +1,115 @@
+{
+  "roshi_jain": {
+    "name": "Roshi Jain",
+    "amc": "HDFC",
+    "designation": "Senior Fund Manager – Equities",
+    "managing_since": "2022-07-29",
+    "total_experience_yrs": 21,
+    "education": [
+      "CFA Charterholder (CFA Institute, USA)",
+      "Chartered Accountant (ICAI)",
+      "PGDM (Finance), IIM Ahmedabad"
+    ],
+    "career_history": [
+      {
+        "period": "2021 – Present",
+        "organization": "HDFC Asset Management Company",
+        "role": "Senior Fund Manager – Equities (Flagship Flexi Cap & Focused Strategies)"
+      },
+      {
+        "period": "2005 – 2021",
+        "organization": "Franklin Templeton Asset Management (India)",
+        "role": "Vice President & Portfolio Manager – Indian Equities"
+      },
+      {
+        "period": "2003 – 2005",
+        "organization": "Goldman Sachs (London)",
+        "role": "Equity Research Associate"
+      }
+    ],
+    "investment_style": "Valuation-disciplined GARP and contrarian large-cap tilt. Focuses on businesses with durable return on equity, clean balance sheets, and mean-reverting earnings cycles while maintaining patience through temporary headwinds.",
+    "is_sample_data": true
+  },
+  "rajeev_thakkar": {
+    "name": "Rajeev Thakkar",
+    "amc": "Parag Parikh (PPFAS)",
+    "designation": "Chief Investment Officer & Director",
+    "managing_since": "2013-05-24",
+    "total_experience_yrs": 32,
+    "education": [
+      "Chartered Accountant (ICAI)",
+      "CFA Charterholder (CFA Institute, USA)",
+      "Cost & Management Accountant (ICMAI)",
+      "Graduated in Commerce, University of Mumbai"
+    ],
+    "career_history": [
+      {
+        "period": "2012 – Present",
+        "organization": "PPFAS Asset Management Pvt. Ltd.",
+        "role": "Chief Investment Officer & Equity Fund Manager"
+      },
+      {
+        "period": "2001 – 2012",
+        "organization": "Parag Parikh Financial Advisory Services Ltd.",
+        "role": "CEO & Portfolio Manager (PMS)"
+      },
+      {
+        "period": "1994 – 2001",
+        "organization": "Prime Securities & Merchant Banking",
+        "role": "Investment Banking & Corporate Finance"
+      }
+    ],
+    "investment_style": "Long-term bottom-up value investing inspired by Graham-Buffett principles. Emphasizes margin of safety, promoter governance, global technology franchises, low portfolio turnover, and willingness to hold cash when valuations overheat.",
+    "is_sample_data": true
+  },
+  "raunak_onkar": {
+    "name": "Raunak Onkar",
+    "amc": "Parag Parikh (PPFAS)",
+    "designation": "Head of Research & Co-Fund Manager (Overseas Equities)",
+    "managing_since": "2013-05-24",
+    "total_experience_yrs": 17,
+    "education": [
+      "MMS (Finance), University of Mumbai",
+      "B.Sc. (Information Technology), University of Mumbai"
+    ],
+    "career_history": [
+      {
+        "period": "2013 – Present",
+        "organization": "PPFAS Asset Management Pvt. Ltd.",
+        "role": "Dedicated Fund Manager for Overseas Investments & Head of Research"
+      },
+      {
+        "period": "2009 – 2013",
+        "organization": "Parag Parikh Financial Advisory Services Ltd.",
+        "role": "Equity Research Analyst – Technology & Global Franchises"
+      }
+    ],
+    "investment_style": "Focuses on capital-light global compounders with strong network effects, durable free cash flow generation, and disciplined capital allocation across US and developed-market leaders.",
+    "is_sample_data": true
+  },
+  "rajat_chandak": {
+    "name": "Rajat Chandak",
+    "amc": "ICICI Prudential",
+    "designation": "Senior Fund Manager – Equities",
+    "managing_since": "2021-07-17",
+    "total_experience_yrs": 18,
+    "education": [
+      "PGDM (Finance), IMT Ghaziabad",
+      "B.Com (Hons.), University of Calcutta"
+    ],
+    "career_history": [
+      {
+        "period": "2014 – Present",
+        "organization": "ICICI Prudential Asset Management Company",
+        "role": "Senior Fund Manager – Diversified & Flexi Cap Equity Funds"
+      },
+      {
+        "period": "2008 – 2014",
+        "organization": "ICICI Prudential Asset Management Company",
+        "role": "Senior Equity Research Analyst – Financials, Autos & Industrials"
+      }
+    ],
+    "investment_style": "Dynamic market-cap agnostic allocation anchored by ICICI Prudential's counter-cyclical valuation framework. Actively rotates across large, mid, and small caps based on earnings momentum and relative valuation spreads.",
+    "is_sample_data": true
+  }
+}
