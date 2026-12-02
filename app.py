@@ -2,9 +2,9 @@
 """
 Indian Equity Mutual Fund Analytics & Ranking Dashboard (Streamlit).
 
-Modern wealth-management UI: executive Fund House Matrix, focused category
-screener, side-by-side comparator, and monthly factsheet manager powered by
-MFapi.in + SQLite (`mf_data.db`). All calculations live in `compute_metrics.py`
+Modern wealth-management UI: Category Screener first, reactive Fund House Matrix,
+side-by-side comparator, and monthly factsheet manager powered by MFapi.in +
+SQLite (`mf_data.db`). All quantitative logic lives in `compute_metrics.py`
 and `fetch_data.py`; this module is presentation only.
 """
 
@@ -58,9 +58,9 @@ FACTSHEET_COLS = [
 ]
 
 # Wealth palette
-CANVAS = "#F8FAFC"
+CANVAS = "#E9EFF6"
 CARD = "#FFFFFF"
-BORDER = "#E2E8F0"
+BORDER = "#CBD5E1"
 TEXT = "#0F172A"
 BODY = "#334155"
 MUTED = "#475569"
@@ -85,37 +85,46 @@ CUSTOM_CSS = """
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 .stApp {
-    background-color: #F8FAFC;
+    background-color: #E9EFF6;
     font-family: 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
     color: #0F172A;
 }
 
 /* Keep content clear of Streamlit's fixed top header bar */
 .block-container {
-    padding-top: 4.75rem !important;
-    padding-bottom: 3.5rem;
-    padding-left: 2.25rem;
-    padding-right: 2.25rem;
+    padding-top: 4.35rem !important;
+    padding-bottom: 2.75rem;
+    padding-left: 2rem;
+    padding-right: 2rem;
     max-width: 1440px;
 }
 header[data-testid="stHeader"] {
-    background: rgba(248, 250, 252, 0.92);
-    backdrop-filter: blur(6px);
-    border-bottom: 1px solid #E2E8F0;
+    background: rgba(233, 239, 246, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid #CBD5E1;
 }
 
 /* Hide raw dataframe hover toolbars for a cleaner table surface */
 [data-testid="stElementToolbar"] { display: none !important; }
 
-/* Captions & inline code: high contrast, no pale-green pills */
-[data-testid="stCaptionContainer"], .stCaption { color: #475569 !important; }
-code {
+/* Main area captions & inline code: high contrast, no pale-green pills */
+[data-testid="stMain"] [data-testid="stCaptionContainer"],
+[data-testid="stMain"] .stCaption { color: #475569 !important; }
+[data-testid="stMain"] code {
     color: #0F172A !important;
     background: #F1F5F9 !important;
-    border: 1px solid #E2E8F0;
+    border: 1px solid #CBD5E1;
     border-radius: 4px;
     padding: 0.05rem 0.35rem;
     font-size: 0.85em;
+}
+
+/* Expander elevated card polish */
+[data-testid="stExpander"] {
+    background: #FFFFFF;
+    border: 1px solid #CBD5E1 !important;
+    border-radius: 12px !important;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
 }
 
 /* Multiselect tags (comparison picker): soft indigo chips instead of dark pills */
@@ -127,61 +136,66 @@ span[data-baseweb="tag"] {
 span[data-baseweb="tag"] span { color: #0F4C81 !important; font-weight: 500; }
 span[data-baseweb="tag"] svg { fill: #0F4C81 !important; }
 
-/* ---------- Header ---------- */
-.app-header {
+/* ---------- Compact Deep-Navy Header Banner ---------- */
+.app-banner {
     display: flex;
     justify-content: space-between;
-    align-items: flex-end;
+    align-items: center;
     flex-wrap: wrap;
     gap: 1rem;
-    margin-bottom: 1.75rem;
+    background: linear-gradient(135deg, #0F172A 0%, #1E3A5F 100%);
+    border: 1px solid #1E293B;
+    border-radius: 14px;
+    padding: 1.2rem 1.65rem;
+    margin-bottom: 1.15rem;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14);
 }
 .app-eyebrow {
-    font-size: 0.72rem;
+    font-size: 0.7rem;
     font-weight: 700;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: #0D9488;
-    margin-bottom: 0.35rem;
+    color: #38BDF8;
+    margin-bottom: 0.3rem;
 }
 .app-title {
-    font-size: 1.85rem;
+    font-size: 1.7rem;
     font-weight: 800;
-    color: #0F172A;
+    color: #FFFFFF;
     letter-spacing: -0.025em;
-    line-height: 1.25;
+    line-height: 1.22;
     margin: 0;
 }
 .app-subtitle {
-    font-size: 0.95rem;
-    color: #475569;
-    margin-top: 0.4rem;
-    line-height: 1.5;
+    font-size: 0.9rem;
+    color: #CBD5E1;
+    margin-top: 0.35rem;
+    line-height: 1.45;
 }
 .header-chip {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    background: #FFFFFF;
-    border: 1px solid #E2E8F0;
+    background: rgba(255, 255, 255, 0.10);
+    border: 1px solid rgba(255, 255, 255, 0.22);
     border-radius: 999px;
     padding: 0.45rem 0.95rem;
     font-size: 0.8rem;
     font-weight: 600;
-    color: #334155;
-    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    color: #F8FAFC;
+    white-space: nowrap;
 }
-.dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
 .dot-green { background: #10B981; }
 .dot-amber { background: #F59E0B; }
 
 /* ---------- KPI cards ---------- */
 .kpi-card {
     background: #FFFFFF;
-    border: 1px solid #E2E8F0;
-    border-radius: 14px;
-    padding: 1.15rem 1.35rem;
-    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 1px rgba(15, 23, 42, 0.02);
+    border: 1px solid #CBD5E1;
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
     position: relative;
     overflow: hidden;
 }
@@ -193,160 +207,183 @@ span[data-baseweb="tag"] svg { fill: #0F4C81 !important; }
     background: linear-gradient(180deg, #0F4C81 0%, #0D9488 100%);
 }
 .kpi-label {
-    font-size: 0.74rem;
-    font-weight: 600;
+    font-size: 0.72rem;
+    font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.06em;
     color: #475569;
 }
 .kpi-value {
-    font-size: 1.75rem;
+    font-size: 1.65rem;
     font-weight: 800;
     color: #0F172A;
     letter-spacing: -0.02em;
-    margin-top: 0.35rem;
+    margin-top: 0.3rem;
     line-height: 1.15;
 }
-.kpi-sub { font-size: 0.8rem; color: #475569; margin-top: 0.35rem; }
+.kpi-sub { font-size: 0.78rem; color: #475569; margin-top: 0.3rem; }
 
 /* ---------- Filter bar ---------- */
 .st-key-filter_bar {
     background: #FFFFFF;
-    border: 1px solid #E2E8F0;
-    border-radius: 14px;
-    padding: 1rem 1.25rem 0.85rem 1.25rem;
-    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
-    margin-top: 1.5rem;
-    margin-bottom: 1.25rem;
+    border: 1px solid #CBD5E1;
+    border-radius: 12px;
+    padding: 0.9rem 1.2rem 1rem 1.2rem;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    margin-top: 1.05rem;
+    margin-bottom: 1.05rem;
 }
 .filter-label {
-    font-size: 0.72rem;
+    font-size: 0.7rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.07em;
     color: #475569;
     margin-bottom: 0.35rem;
 }
-.filter-note { font-size: 0.78rem; color: #475569; margin-top: 0.4rem; }
 
 /* ---------- Card containers ---------- */
 [class*="st-key-card_"] {
     background: #FFFFFF;
-    border: 1px solid #E2E8F0;
+    border: 1px solid #CBD5E1;
     border-radius: 14px;
-    padding: 1.35rem 1.5rem 1.25rem 1.5rem;
-    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
-    margin-bottom: 1.25rem;
+    padding: 1.2rem 1.35rem 1.15rem 1.35rem;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    margin-bottom: 1.1rem;
 }
 .card-title {
-    font-size: 1.05rem;
+    font-size: 1.04rem;
     font-weight: 700;
     color: #0F172A;
     letter-spacing: -0.01em;
     margin: 0 0 0.2rem 0;
 }
 .card-sub {
-    font-size: 0.86rem;
+    font-size: 0.85rem;
     color: #475569;
-    margin-bottom: 0.9rem;
-    line-height: 1.5;
+    margin-bottom: 0.85rem;
+    line-height: 1.45;
 }
 .section-title {
-    font-size: 1.3rem;
+    font-size: 1.25rem;
     font-weight: 800;
     color: #0F172A;
     letter-spacing: -0.02em;
-    margin: 0.25rem 0 0.2rem 0;
+    line-height: 1.35;
+    margin: 0.15rem 0 0.2rem 0;
+    padding-top: 0.15rem;
+    overflow: visible;
 }
 .section-sub {
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     color: #475569;
-    margin-bottom: 1.1rem;
-    line-height: 1.5;
+    margin-bottom: 0.95rem;
+    line-height: 1.45;
 }
 
-/* ---------- Tabs (segmented control look) ---------- */
+/* ---------- Tabs (crisp white segmented bar; generous top clearance in panels) ---------- */
 .stTabs [data-baseweb="tab-list"] {
     gap: 0.25rem;
     background: #FFFFFF;
-    border: 1px solid #E2E8F0;
+    border: 1px solid #CBD5E1;
     border-radius: 12px;
     padding: 0.35rem;
-    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
 }
 .stTabs [data-baseweb="tab"] {
-    height: 2.55rem;
-    padding: 0 1.25rem;
+    height: 2.45rem;
+    padding: 0 1.15rem;
     border-radius: 8px;
     background: transparent;
     color: #475569;
     font-weight: 600;
-    font-size: 0.9rem;
+    font-size: 0.88rem;
 }
-.stTabs [data-baseweb="tab"]:hover { color: #0F172A; background: #F8FAFC; }
+.stTabs [data-baseweb="tab"]:hover { color: #0F172A; background: #F1F5F9; }
 .stTabs [aria-selected="true"] {
     background: #EFF6FF !important;
     color: #0F4C81 !important;
 }
 .stTabs [data-baseweb="tab-highlight"],
 .stTabs [data-baseweb="tab-border"] { display: none !important; }
-.stTabs [data-baseweb="tab-panel"] { padding-top: 1.75rem; }
+.stTabs [data-baseweb="tab-panel"] {
+    padding-top: 1.25rem !important;
+    overflow: visible !important;
+}
 
-/* ---------- Fund House Matrix ---------- */
+/* ---------- Fund House Matrix (responsive, zero right-edge clipping) ---------- */
 .matrix-wrapper {
+    width: 100%;
     overflow-x: auto;
-    border: 1px solid #E2E8F0;
-    border-radius: 12px;
+    border: 1px solid #CBD5E1;
+    border-radius: 10px;
     background: #FFFFFF;
 }
 .matrix-table {
     width: 100%;
+    table-layout: fixed;
     border-collapse: separate;
     border-spacing: 0;
-    font-size: 0.88rem;
+    font-size: 0.85rem;
 }
 .matrix-table th {
     background: #F8FAFC;
     color: #334155;
-    font-size: 0.74rem;
+    font-size: 0.71rem;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.06em;
-    padding: 0.85rem 0.75rem;
+    letter-spacing: 0.05em;
+    padding: 0.7rem 0.35rem;
+    text-align: center;
+    border-bottom: 1px solid #CBD5E1;
+    white-space: normal;
+    line-height: 1.25;
+}
+.matrix-table th:first-child { text-align: left; padding-left: 0.85rem; }
+.matrix-table td {
+    padding: 0.45rem 0.28rem;
     text-align: center;
     border-bottom: 1px solid #E2E8F0;
-    white-space: nowrap;
-}
-.matrix-table th:first-child { text-align: left; padding-left: 1.1rem; }
-.matrix-table td {
-    padding: 0.6rem 0.5rem;
-    text-align: center;
-    border-bottom: 1px solid #F1F5F9;
     vertical-align: middle;
 }
 .matrix-table tr:last-child td { border-bottom: none; }
 .matrix-amc {
     text-align: left !important;
-    padding-left: 1.1rem !important;
-    min-width: 200px;
-    white-space: nowrap;
+    padding-left: 0.85rem !important;
+    padding-right: 0.5rem !important;
+    white-space: normal;
+    word-wrap: break-word;
 }
-.amc-name { font-weight: 700; color: #0F172A; font-size: 0.92rem; }
-.amc-meta { font-size: 0.74rem; color: #475569; margin-top: 0.15rem; }
+.amc-name { font-weight: 700; color: #0F172A; font-size: 0.88rem; line-height: 1.25; }
+.amc-meta { font-size: 0.71rem; color: #475569; margin-top: 0.15rem; line-height: 1.25; }
+.matrix-scheme-cell {
+    text-align: left !important;
+    padding-left: 0.65rem !important;
+    padding-right: 0.65rem !important;
+    color: #0F172A;
+    font-weight: 600;
+    font-size: 0.86rem;
+    line-height: 1.3;
+    white-space: normal;
+    word-wrap: break-word;
+}
 .mx-cell {
-    border-radius: 10px;
-    padding: 0.55rem 0.4rem;
-    min-width: 128px;
-    line-height: 1.25;
+    border-radius: 8px;
+    padding: 0.45rem 0.22rem;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    line-height: 1.2;
 }
-.mx-main { font-size: 1rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.mx-main { font-size: 0.94rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 .mx-badge {
     display: inline-block;
-    margin-top: 0.3rem;
-    font-size: 0.68rem;
+    margin-top: 0.25rem;
+    font-size: 0.66rem;
     font-weight: 600;
-    padding: 0.12rem 0.55rem;
+    padding: 0.1rem 0.45rem;
     border-radius: 999px;
+    white-space: nowrap;
 }
 .mx-green { background: #ECFDF5; color: #047857; }
 .mx-green .mx-badge { background: #D1FAE5; color: #065F46; }
@@ -355,86 +392,110 @@ span[data-baseweb="tag"] svg { fill: #0F4C81 !important; }
 .mx-red { background: #FEF2F2; color: #B91C1C; }
 .mx-red .mx-badge { background: #FEE2E2; color: #991B1B; }
 .mx-grey { background: #F8FAFC; color: #64748B; }
-.mx-grey .mx-main { font-weight: 600; font-size: 0.9rem; }
-.mx-grey .mx-badge { background: #F1F5F9; color: #64748B; }
+.mx-grey .mx-main { font-weight: 600; font-size: 0.86rem; }
+.mx-grey .mx-badge { background: #E2E8F0; color: #475569; }
+
+.rank-pill {
+    display: inline-block;
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    background: #F1F5F9;
+    color: #0F172A;
+    font-weight: 700;
+    font-size: 0.8rem;
+    font-variant-numeric: tabular-nums;
+}
+.tier-pill {
+    display: inline-block;
+    padding: 0.22rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+.tier-out { background: #ECFDF5; color: #047857; }
+.tier-core { background: #EFF6FF; color: #0F4C81; }
+.tier-lag { background: #FEF2F2; color: #B91C1C; }
+.tier-new { background: #F1F5F9; color: #475569; }
 
 .legend-bar {
     display: flex;
     flex-wrap: wrap;
-    gap: 1.1rem;
+    gap: 0.9rem;
     align-items: center;
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     color: #334155;
-    margin: 0.5rem 0 0.9rem 0;
+    margin: 0.25rem 0 0 0;
 }
-.legend-pill { display: inline-flex; align-items: center; gap: 0.4rem; }
-.legend-dot { width: 12px; height: 12px; border-radius: 4px; display: inline-block; }
+.legend-pill { display: inline-flex; align-items: center; gap: 0.35rem; white-space: nowrap; }
+.legend-dot { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
 
 /* ---------- Methodology ---------- */
 .method-card {
-    background: #FFFFFF;
-    border: 1px solid #E2E8F0;
+    background: #F8FAFC;
+    border: 1px solid #CBD5E1;
     border-radius: 12px;
-    padding: 1.1rem 1.2rem;
+    padding: 1rem 1.1rem;
     height: 100%;
 }
-.method-weight { font-size: 1.6rem; font-weight: 800; color: #0F4C81; letter-spacing: -0.02em; }
-.method-title { font-size: 0.95rem; font-weight: 700; color: #0F172A; margin: 0.3rem 0 0.35rem 0; }
-.method-desc { font-size: 0.84rem; color: #334155; line-height: 1.55; }
-.method-heading { font-size: 1rem; font-weight: 700; color: #0F172A; margin: 1.4rem 0 0.75rem 0; }
+.method-weight { font-size: 1.55rem; font-weight: 800; color: #0F4C81; letter-spacing: -0.02em; }
+.method-title { font-size: 0.94rem; font-weight: 700; color: #0F172A; margin: 0.25rem 0 0.35rem 0; }
+.method-desc { font-size: 0.83rem; color: #334155; line-height: 1.5; }
+.method-heading { font-size: 0.98rem; font-weight: 700; color: #0F172A; margin: 1.25rem 0 0.65rem 0; }
 .formula-box {
     background: #F8FAFC;
-    border: 1px solid #E2E8F0;
+    border: 1px solid #CBD5E1;
     border-left: 4px solid #0F4C81;
     border-radius: 10px;
-    padding: 0.85rem 1.05rem;
-    margin-bottom: 0.8rem;
+    padding: 0.8rem 1rem;
+    margin-bottom: 0.7rem;
 }
-.formula-label { font-size: 0.8rem; font-weight: 700; color: #0F172A; margin-bottom: 0.35rem; }
+.formula-label { font-size: 0.79rem; font-weight: 700; color: #0F172A; margin-bottom: 0.3rem; }
 .formula {
     font-family: 'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace;
-    font-size: 0.86rem;
+    font-size: 0.84rem;
     color: #0F172A;
     background: #FFFFFF;
-    border: 1px solid #E2E8F0;
+    border: 1px solid #CBD5E1;
     border-radius: 6px;
-    padding: 0.5rem 0.7rem;
+    padding: 0.45rem 0.65rem;
     overflow-x: auto;
     white-space: nowrap;
 }
-.formula-note { font-size: 0.8rem; color: #334155; margin-top: 0.45rem; line-height: 1.5; }
-.gov-list { margin: 0; padding-left: 1.1rem; color: #334155; font-size: 0.88rem; line-height: 1.65; }
-.gov-list li { margin-bottom: 0.45rem; }
+.formula-note { font-size: 0.79rem; color: #334155; margin-top: 0.4rem; line-height: 1.45; }
+.gov-list { margin: 0; padding-left: 1.1rem; color: #334155; font-size: 0.86rem; line-height: 1.65; }
+.gov-list li { margin-bottom: 0.4rem; }
 .gov-list strong { color: #0F172A; }
 .gov-list a { color: #0F4C81; font-weight: 600; text-decoration: none; }
 
-/* ---------- Sidebar ---------- */
-section[data-testid="stSidebar"] { background-color: #FFFFFF; }
+/* ---------- Dark-Navy Sidebar ---------- */
 section[data-testid="stSidebar"] .block-container { padding-top: 2rem !important; }
-.sb-brand { font-size: 1.1rem; font-weight: 800; color: #0F172A; letter-spacing: -0.02em; }
-.sb-tag { font-size: 0.78rem; color: #475569; margin-top: 0.15rem; margin-bottom: 1.25rem; }
+section[data-testid="stSidebar"] [data-testid="stCaptionContainer"],
+section[data-testid="stSidebar"] .stCaption { color: #94A3B8 !important; }
+.sb-brand { font-size: 1.15rem; font-weight: 800; color: #FFFFFF; letter-spacing: -0.02em; }
+.sb-tag { font-size: 0.78rem; color: #94A3B8; margin-top: 0.15rem; margin-bottom: 1.2rem; }
 .sb-section {
-    font-size: 0.7rem;
+    font-size: 0.69rem;
     font-weight: 700;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: #475569;
+    color: #94A3B8;
     margin: 0.5rem 0 0.6rem 0;
 }
 .fresh-card {
-    background: #F8FAFC;
-    border: 1px solid #E2E8F0;
+    background: #1E293B;
+    border: 1px solid #334155;
     border-radius: 12px;
     padding: 0.9rem 1rem;
     font-size: 0.82rem;
-    color: #334155;
+    color: #E2E8F0;
 }
 .fresh-row { display: flex; justify-content: space-between; padding: 0.22rem 0; gap: 0.5rem; }
-.fresh-row span:first-child { color: #475569; }
-.fresh-row span:last-child { color: #0F172A; font-weight: 600; text-align: right; }
+.fresh-row span:first-child { color: #94A3B8; }
+.fresh-row span:last-child { color: #F8FAFC; font-weight: 600; text-align: right; }
 .fresh-status {
     display: flex; align-items: center; gap: 0.45rem;
-    font-weight: 700; color: #0F172A; margin-bottom: 0.45rem;
+    font-weight: 700; color: #F8FAFC; margin-bottom: 0.45rem;
 }
 </style>
 """
@@ -526,7 +587,7 @@ def table_height(n_rows: int, max_height: int = 720) -> int:
 
 
 # ---------------------------------------------------------------------------
-# Cached Data Loading & Dynamic Metrics
+# Cached Data Loading, Dynamic Metrics & Unified Filtering
 # ---------------------------------------------------------------------------
 
 def _file_mtime(path: Path) -> float:
@@ -595,7 +656,7 @@ def get_dynamic_metrics(rf_rate: float, db_mtime: float) -> pd.DataFrame:
     """
     Return fund_metrics adjusted for the active Risk-Free Rate.
     Uses precomputed SQLite values at the default Rf; otherwise re-runs the
-    compute_metrics risk + scoring functions (no calculation logic lives here).
+    compute_metrics risk + scoring functions.
     """
     data = load_database(db_mtime)
     base_metrics = data["fund_metrics"].copy()
@@ -665,6 +726,39 @@ def has_factsheet_values(df: pd.DataFrame) -> dict[str, bool]:
     }
 
 
+def apply_filters(
+    metrics_df: pd.DataFrame,
+    category_choice: str,
+    all_label: str,
+    selected_amcs: list[str],
+    selected_tiers: list[str],
+    search_text: str,
+    hide_new: bool,
+) -> pd.DataFrame:
+    """Apply all active filters uniformly across KPIs, Screener, Matrix, and Comparison."""
+    view = metrics_df.copy()
+    if category_choice != all_label:
+        view = view[view["category"] == category_choice]
+    view = view[view["amc"].isin(selected_amcs) & view["tier"].isin(selected_tiers)]
+    if hide_new:
+        view = view[view["rank_status"] == "Ranked"]
+    if search_text.strip():
+        q = search_text.strip().lower()
+        view = view[
+            view["scheme_name"].str.lower().str.contains(q, regex=False)
+            | view["amc"].str.lower().str.contains(q, regex=False)
+        ]
+
+    cat_rank_map = {cat: idx for idx, cat in enumerate(CATEGORY_ORDER)}
+    view["_cat_ord"] = view["category"].map(cat_rank_map).fillna(99)
+    view["_rank_sort"] = view["category_rank"].fillna(999)
+    return (
+        view.sort_values(by=["_cat_ord", "_rank_sort", "history_years", "amc"], ascending=[True, True, False, True])
+        .drop(columns=["_cat_ord", "_rank_sort"])
+        .reset_index(drop=True)
+    )
+
+
 # ---------------------------------------------------------------------------
 # Excel Export
 # ---------------------------------------------------------------------------
@@ -714,7 +808,7 @@ def build_excel_export(
         "New (<3Y)": (PatternFill("solid", fgColor="F1F5F9"), Font(name="Calibri", size=10, color="64748B")),
         "Core": (PatternFill("solid", fgColor="EFF6FF"), Font(name="Calibri", size=10, color="0F4C81")),
     }
-    thin_side = Side(style="thin", color="E2E8F0")
+    thin_side = Side(style="thin", color="CBD5E1")
     border = Border(left=thin_side, right=thin_side, top=thin_side, bottom=thin_side)
 
     headers = [label for _, label, _ in export_spec]
@@ -803,7 +897,7 @@ def _tier_styler(cols_to_tint: tuple[str, ...]) -> Callable[[pd.Series], list[st
 
 
 def build_screener_table(df: pd.DataFrame, include_factsheet: bool = True) -> tuple[Any, dict[str, Any]]:
-    """Return a (Styler, column_config) pair for the leaderboard tables."""
+    """Return a (Styler, column_config) pair for leaderboard tables."""
     fs_flags = has_factsheet_values(df) if include_factsheet else dict.fromkeys(
         ("aum_cr", "ter_pct", "internal_tag", "analyst_notes"), False
     )
@@ -882,7 +976,7 @@ def build_screener_table(df: pd.DataFrame, include_factsheet: bool = True) -> tu
 
 
 # ---------------------------------------------------------------------------
-# Filter Bar (popover checkbox menus with clean summary labels)
+# Filter Bar (popover checkbox menus + single category select + search)
 # ---------------------------------------------------------------------------
 
 def _set_all(keys: list[str], value: bool) -> None:
@@ -891,7 +985,7 @@ def _set_all(keys: list[str], value: bool) -> None:
 
 
 def checkbox_menu(label: str, items: list[str], key_prefix: str, noun_plural: str) -> list[str]:
-    """Compact popover checkbox menu that shows a summary label like 'All AMCs (10)'."""
+    """Compact popover checkbox menu that displays a concise summary like 'All AMCs (10)'."""
     keys = [f"{key_prefix}_{i}" for i in range(len(items))]
     for k in keys:
         st.session_state.setdefault(k, True)
@@ -917,13 +1011,13 @@ def checkbox_menu(label: str, items: list[str], key_prefix: str, noun_plural: st
     return selected
 
 
-def render_filter_bar(available_cats: list[str], available_amcs: list[str], universe_size: int) -> tuple[str, list[str], list[str], str]:
-    all_label = f"All Categories (Full {universe_size}-Fund Universe)"
+def render_filter_bar(available_cats: list[str], available_amcs: list[str]) -> tuple[str, list[str], list[str], str]:
+    all_label = f"All Categories ({len(available_cats)})"
     cat_options = available_cats + [all_label]
     default_idx = cat_options.index(DEFAULT_CATEGORY) if DEFAULT_CATEGORY in cat_options else 0
 
     with st.container(key="filter_bar"):
-        c1, c2, c3, c4 = st.columns([1.5, 1.15, 1.15, 1.4], gap="medium")
+        c1, c2, c3, c4 = st.columns([1.45, 1.15, 1.15, 1.4], gap="medium")
         with c1:
             st.markdown('<div class="filter-label">SEBI Category</div>', unsafe_allow_html=True)
             category_choice = st.selectbox(
@@ -939,33 +1033,103 @@ def render_filter_bar(available_cats: list[str], available_amcs: list[str], univ
             selected_tiers = checkbox_menu("Performance Tier", TIER_ORDER, "flt_tier", "Tiers")
         with c4:
             st.markdown('<div class="filter-label">Search Scheme</div>', unsafe_allow_html=True)
-            search_text = st.text_input(
+            st.text_input(
                 "Search Scheme",
                 placeholder="e.g. Parag Parikh, Quant, HDFC",
                 label_visibility="collapsed",
                 key="flt_search",
             )
-        st.markdown(
-            '<div class="filter-note">Category, tier and search drive the Category Screener. '
-            'Fund House selection also applies to the Fund House Matrix.</div>',
-            unsafe_allow_html=True,
-        )
     return category_choice, selected_amcs, selected_tiers, all_label
 
 
 # ---------------------------------------------------------------------------
-# Tab 1: Fund House Matrix (executive overview)
+# Tab 1: Category Screener (default first tab)
 # ---------------------------------------------------------------------------
 
-def build_amc_scorecard(metrics_df: pd.DataFrame, amcs: list[str]) -> pd.DataFrame:
+def render_tab_screener(
+    filtered_df: pd.DataFrame,
+    full_metrics_df: pd.DataFrame,
+    category_choice: str,
+    all_label: str,
+    selected_amcs: list[str],
+    rf_rate: float,
+) -> None:
+    is_all = category_choice == all_label
+    title = "All Categories — Peer Leaderboard" if is_all else f"{category_choice} Leaderboard"
+    section_header(
+        title,
+        f"{len(filtered_df)} scheme{'s' if len(filtered_df) != 1 else ''} shown · ranked within SEBI category · "
+        f"Rf {rf_rate:.1f}% p.a. · all schemes are Direct Plan – Growth.",
+    )
+
+    with st.container(key="card_screener"):
+        head_l, head_r = st.columns([3, 1.1], vertical_alignment="center")
+        with head_l:
+            if not filtered_df.empty and not is_all:
+                ranked = filtered_df[filtered_df["rank_status"] == "Ranked"].sort_values("category_rank")
+                if not ranked.empty:
+                    leader = ranked.iloc[0]
+                    st.markdown(
+                        f'<div class="card-sub" style="margin:0;">Category leader: '
+                        f'<strong style="color:#0F172A;">{html.escape(clean_scheme_label(leader["scheme_name"]))}</strong> '
+                        f'· Score {fmt_score(leader["composite_score"])} · 3Y Roll Mean {fmt_pct(leader["roll_3y_mean"])}</div>',
+                        unsafe_allow_html=True,
+                    )
+            if not any(has_factsheet_values(filtered_df).values()):
+                st.caption("Upload AUM, TER and internal tags in Data & Methodology to add those columns here.")
+        with head_r:
+            if not filtered_df.empty:
+                st.download_button(
+                    label="Export to Excel",
+                    data=build_excel_export(filtered_df, rf_rate, category_choice, selected_amcs),
+                    file_name=f"mf_screener_{datetime.now().strftime('%Y%m%d')}.xlsx",
+                    mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                    icon=":material/download:",
+                    width="stretch",
+                )
+
+        if filtered_df.empty:
+            st.info("No schemes match the current filters. Adjust the category, fund houses, tiers or search.")
+        else:
+            styler, col_cfg = build_screener_table(filtered_df)
+            st.dataframe(
+                styler,
+                hide_index=True,
+                width="stretch",
+                height=table_height(len(filtered_df)),
+                column_config=col_cfg,
+            )
+
+    with st.expander(f"Browse Full Mutual Fund Universe ({len(full_metrics_df)} Schemes)"):
+        st.caption("Complete tracked universe across all 5 SEBI categories, independent of the filters above.")
+        full_styler, full_cfg = build_screener_table(full_metrics_df, include_factsheet=False)
+        st.dataframe(
+            full_styler,
+            hide_index=True,
+            width="stretch",
+            height=table_height(len(full_metrics_df), 620),
+            column_config=full_cfg,
+        )
+
+
+# ---------------------------------------------------------------------------
+# Tab 2: Fund House Matrix (fully connected to all filters)
+# ---------------------------------------------------------------------------
+
+def build_amc_scorecard(filtered_df: pd.DataFrame) -> pd.DataFrame:
+    if filtered_df.empty:
+        return pd.DataFrame()
+    present_amcs = [a for a in AMC_ORDER if a in set(filtered_df["amc"])]
     rows: list[dict[str, Any]] = []
-    for amc in amcs:
-        sub = metrics_df[metrics_df["amc"] == amc]
+    for amc in present_amcs:
+        sub = filtered_df[filtered_df["amc"] == amc]
         ranked = sub[sub["rank_status"] == "Ranked"]
         best_cat = "—"
+        best_rank = np.nan
         if not ranked.empty:
             best = ranked.sort_values(["category_rank", "composite_score"], ascending=[True, False]).iloc[0]
-            best_cat = f"{best['category']} (Rank {int(best['category_rank'])})"
+            best_rank = float(best["category_rank"])
+            best_cat = f"{best['category']} (Rank {int(best_rank)})"
         rows.append(
             {
                 "AMC": amc,
@@ -974,31 +1138,98 @@ def build_amc_scorecard(metrics_df: pd.DataFrame, amcs: list[str]) -> pd.DataFra
                 "Core": int((ranked["tier"] == "Core").sum()),
                 "Laggard": int((ranked["tier"] == "Laggard").sum()),
                 "New (<3Y)": int((sub["tier"] == "New (<3Y)").sum()),
-                "Funds Tracked": len(sub),
+                "Funds Matched": len(sub),
                 "Strongest Category": best_cat,
+                "_best_rank": best_rank,
             }
         )
     df = pd.DataFrame(rows)
-    if df.empty:
-        return df
-    df = df.sort_values(["Avg Score", "Top Quartile"], ascending=False, na_position="last").reset_index(drop=True)
+    df = (
+        df.sort_values(["Avg Score", "_best_rank", "Top Quartile"], ascending=[False, True, False], na_position="last")
+        .drop(columns=["_best_rank"])
+        .reset_index(drop=True)
+    )
     df.insert(0, "Rank", range(1, len(df) + 1))
     return df
 
 
-def render_tab_matrix(metrics_df: pd.DataFrame, selected_amcs: list[str], rf_rate: float, hide_new: bool) -> None:
-    section_header(
-        "Fund House Matrix — Best of Every AMC",
-        f"Each AMC's flagship Direct-Growth scheme in every SEBI equity category, scored only against category peers "
-        f"(Rf {rf_rate:.1f}% p.a.). Hover a cell for the full scheme snapshot.",
-    )
+def _matrix_cell_style_and_text(
+    row: pd.Series, metric_choice: str
+) -> tuple[str, str, str, str]:
+    """Return (css_class, main_text, badge_text, tooltip) for a scheme cell."""
+    tier = str(row["tier"])
+    rank_val = row["category_rank"]
+    is_ranked = row["rank_status"] == "Ranked" and pd.notna(rank_val)
+    hist = float(row["history_years"])
 
-    if not selected_amcs:
-        st.info("Select at least one Fund House in the filter bar to populate the matrix.")
+    if not is_ranked:
+        css_cls = "mx-grey"
+    elif tier == "Outperformer" or int(rank_val) <= 2:
+        css_cls = "mx-green"
+    elif tier == "Laggard":
+        css_cls = "mx-red"
+    else:
+        css_cls = "mx-amber"
+
+    if not is_ranked:
+        if metric_choice == "Sharpe Ratio" and pd.notna(row["sharpe_3y"]):
+            main_txt, badge_txt = fmt_ratio(row["sharpe_3y"]), f"New · {hist:.1f}y"
+        else:
+            main_txt, badge_txt = "New", f"{hist:.1f} yrs"
+    else:
+        badge_txt = f"Rank {int(rank_val)}"
+        if metric_choice == "Composite Score & Rank":
+            main_txt = fmt_score(row["composite_score"])
+        elif metric_choice == "3Y CAGR (%)":
+            main_txt = fmt_pct(row["cagr_3y"])
+        elif metric_choice == "3Y Rolling Mean (%)":
+            main_txt = fmt_pct(row["roll_3y_mean"])
+        else:
+            main_txt = fmt_ratio(row["sharpe_3y"])
+
+    tooltip = (
+        f"{clean_scheme_label(row['scheme_name'])}\n"
+        f"{'Rank ' + str(int(rank_val)) if is_ranked else 'Unranked (<3Y)'} · {tier}\n"
+        f"1Y {fmt_pct(row['cagr_1y'])} · 3Y {fmt_pct(row['cagr_3y'])} · 5Y {fmt_pct(row['cagr_5y'])}\n"
+        f"Sharpe {fmt_ratio(row['sharpe_3y'])} · Max DD {fmt_pct(row['max_dd_3y'])}"
+    )
+    return css_cls, main_txt, badge_txt, tooltip
+
+
+def _tier_pill_html(tier: str) -> str:
+    cls_map = {
+        "Outperformer": "tier-out",
+        "Core": "tier-core",
+        "Laggard": "tier-lag",
+        "New (<3Y)": "tier-new",
+    }
+    return f'<span class="tier-pill {cls_map.get(tier, "tier-new")}">{html.escape(tier)}</span>'
+
+
+def render_tab_matrix(
+    filtered_df: pd.DataFrame,
+    category_choice: str,
+    all_label: str,
+    rf_rate: float,
+) -> None:
+    is_all = category_choice == all_label
+    if is_all:
+        section_header(
+            "Fund House Matrix — Best of Every AMC",
+            f"All 5 SEBI equity categories across matching fund houses, scored against category peers (Rf {rf_rate:.1f}% p.a.).",
+        )
+    else:
+        section_header(
+            f"Fund House Matrix — {category_choice}",
+            f"AMCs sorted by their rank in {category_choice} (Rf {rf_rate:.1f}% p.a.). Hover any metric cell for return & risk details.",
+        )
+
+    if filtered_df.empty:
+        st.info("No schemes match the current filters. Adjust the category, fund houses, tiers or search.")
         return
 
     with st.container(key="card_matrix"):
-        top_l, top_r = st.columns([2.2, 1])
+        top_l, top_r = st.columns([2.1, 1.2], vertical_alignment="center")
         with top_l:
             metric_choice = st.radio(
                 "Cell metric",
@@ -1010,7 +1241,7 @@ def render_tab_matrix(metrics_df: pd.DataFrame, selected_amcs: list[str], rf_rat
         with top_r:
             st.markdown(
                 """
-                <div class="legend-bar" style="justify-content:flex-end;margin:0.35rem 0 0 0;">
+                <div class="legend-bar" style="justify-content:flex-end;">
                     <span class="legend-pill"><span class="legend-dot" style="background:#D1FAE5;"></span>Top quartile / Rank 1–2</span>
                     <span class="legend-pill"><span class="legend-dot" style="background:#FEF3C7;"></span>Core</span>
                     <span class="legend-pill"><span class="legend-dot" style="background:#FEE2E2;"></span>Laggard</span>
@@ -1020,89 +1251,100 @@ def render_tab_matrix(metrics_df: pd.DataFrame, selected_amcs: list[str], rf_rat
                 unsafe_allow_html=True,
             )
 
-        scorecard_df = build_amc_scorecard(metrics_df, selected_amcs)
-        sc_lookup = scorecard_df.set_index("AMC").to_dict(orient="index") if not scorecard_df.empty else {}
-        ordered_amcs = scorecard_df["AMC"].tolist() if not scorecard_df.empty else selected_amcs
-        lookup = {(str(r["amc"]), str(r["category"])): r for _, r in metrics_df.iterrows()}
+        scorecard_df = build_amc_scorecard(filtered_df)
 
-        parts = ['<div class="matrix-wrapper"><table class="matrix-table"><thead><tr><th>Fund House</th>']
-        parts += [f"<th>{html.escape(cat)}</th>" for cat in CATEGORY_ORDER]
-        parts.append("</tr></thead><tbody>")
-
-        for amc in ordered_amcs:
-            sc = sc_lookup.get(amc, {})
-            avg = sc.get("Avg Score", np.nan)
-            meta = (
-                f"Avg score {avg:.1f} · {sc.get('Top Quartile', 0)} top-quartile"
-                if pd.notna(avg)
-                else "No ranked funds yet"
+        if not is_all:
+            # Focused single-category mode: sort strictly by rank within THAT selected category
+            cat_rows = filtered_df.copy()
+            cat_rows["_rank_sort"] = cat_rows["category_rank"].fillna(999)
+            cat_rows = cat_rows.sort_values(
+                ["_rank_sort", "composite_score", "history_years", "amc"],
+                ascending=[True, False, False, True],
             )
-            parts.append(
-                f'<tr><td class="matrix-amc"><div class="amc-name">{html.escape(amc)}</div>'
-                f'<div class="amc-meta">{html.escape(meta)}</div></td>'
-            )
-            for cat in CATEGORY_ORDER:
-                row = lookup.get((amc, cat))
-                if row is None:
-                    parts.append(
-                        '<td><div class="mx-cell mx-grey" title="Category not offered by this AMC">'
-                        '<div class="mx-main">—</div><div class="mx-badge">Not offered</div></div></td>'
-                    )
-                    continue
 
-                tier = str(row["tier"])
+            parts = [
+                '<div class="matrix-wrapper"><table class="matrix-table">'
+                '<colgroup><col style="width:21%;"><col style="width:36%;"><col style="width:13%;">'
+                '<col style="width:17%;"><col style="width:13%;"></colgroup>'
+                f'<thead><tr><th>Fund House</th><th>Scheme Name</th><th>Category Rank</th>'
+                f'<th>{html.escape(metric_choice)}</th><th>Tier</th></tr></thead><tbody>'
+            ]
+            for _, row in cat_rows.iterrows():
+                css_cls, main_txt, badge_txt, tooltip = _matrix_cell_style_and_text(row, metric_choice)
                 rank_val = row["category_rank"]
                 is_ranked = row["rank_status"] == "Ranked" and pd.notna(rank_val)
-                hist = float(row["history_years"])
-
-                if not is_ranked:
-                    css_cls = "mx-grey"
-                elif tier == "Outperformer" or int(rank_val) <= 2:
-                    css_cls = "mx-green"
-                elif tier == "Laggard":
-                    css_cls = "mx-red"
-                else:
-                    css_cls = "mx-amber"
-
-                if not is_ranked:
-                    if hide_new:
-                        main_txt, badge_txt = "—", "Hidden (<3Y)"
-                    elif metric_choice == "Sharpe Ratio" and pd.notna(row["sharpe_3y"]):
-                        main_txt, badge_txt = fmt_ratio(row["sharpe_3y"]), f"New · {hist:.1f} yrs"
-                    else:
-                        main_txt, badge_txt = "New", f"{hist:.1f} yrs track record"
-                else:
-                    badge_txt = f"Rank {int(rank_val)}"
-                    if metric_choice == "Composite Score & Rank":
-                        main_txt = fmt_score(row["composite_score"])
-                    elif metric_choice == "3Y CAGR (%)":
-                        main_txt = fmt_pct(row["cagr_3y"])
-                    elif metric_choice == "3Y Rolling Mean (%)":
-                        main_txt = fmt_pct(row["roll_3y_mean"])
-                    else:
-                        main_txt = fmt_ratio(row["sharpe_3y"])
-
-                tooltip = (
-                    f"{clean_scheme_label(row['scheme_name'])}\n"
-                    f"{'Rank ' + str(int(rank_val)) if is_ranked else 'Unranked (<3Y)'} · {tier}\n"
-                    f"1Y {fmt_pct(row['cagr_1y'])} · 3Y {fmt_pct(row['cagr_3y'])} · 5Y {fmt_pct(row['cagr_5y'])}\n"
-                    f"Sharpe {fmt_ratio(row['sharpe_3y'])} · Max DD {fmt_pct(row['max_dd_3y'])}"
+                rank_html = (
+                    f'<span class="rank-pill">Rank {int(rank_val)}</span>'
+                    if is_ranked
+                    else '<span class="rank-pill" style="color:#64748B;">Unranked</span>'
                 )
                 parts.append(
+                    f'<tr>'
+                    f'<td class="matrix-amc"><div class="amc-name">{html.escape(str(row["amc"]))}</div>'
+                    f'<div class="amc-meta">{float(row["history_years"]):.1f} yrs track record</div></td>'
+                    f'<td class="matrix-scheme-cell">{html.escape(clean_scheme_label(row["scheme_name"]))}</td>'
+                    f'<td>{rank_html}</td>'
                     f'<td><div class="mx-cell {css_cls}" title="{html.escape(tooltip)}">'
                     f'<div class="mx-main">{html.escape(main_txt)}</div>'
                     f'<div class="mx-badge">{html.escape(badge_txt)}</div></div></td>'
+                    f'<td>{_tier_pill_html(str(row["tier"]))}</td>'
+                    f'</tr>'
                 )
-            parts.append("</tr>")
-        parts.append("</tbody></table></div>")
-        st.markdown("".join(parts), unsafe_allow_html=True)
+            parts.append("</tbody></table></div>")
+            st.markdown("".join(parts), unsafe_allow_html=True)
+        else:
+            # All 5 categories mode: responsive fixed layout (19% AMC + 5 x 16.2% = 100%)
+            sc_lookup = scorecard_df.set_index("AMC").to_dict(orient="index") if not scorecard_df.empty else {}
+            ordered_amcs = scorecard_df["AMC"].tolist() if not scorecard_df.empty else []
+            lookup = {(str(r["amc"]), str(r["category"])): r for _, r in filtered_df.iterrows()}
+
+            parts = [
+                '<div class="matrix-wrapper"><table class="matrix-table">'
+                '<colgroup><col style="width:19%;">'
+                + "".join('<col style="width:16.2%;">' for _ in CATEGORY_ORDER)
+                + "</colgroup><thead><tr><th>Fund House</th>"
+            ]
+            parts += [f"<th>{html.escape(cat)}</th>" for cat in CATEGORY_ORDER]
+            parts.append("</tr></thead><tbody>")
+
+            for amc in ordered_amcs:
+                sc = sc_lookup.get(amc, {})
+                avg = sc.get("Avg Score", np.nan)
+                meta = (
+                    f"Avg {avg:.1f} · {sc.get('Top Quartile', 0)} top-Q"
+                    if pd.notna(avg)
+                    else "Unranked only"
+                )
+                parts.append(
+                    f'<tr><td class="matrix-amc"><div class="amc-name">{html.escape(amc)}</div>'
+                    f'<div class="amc-meta">{html.escape(meta)}</div></td>'
+                )
+                for cat in CATEGORY_ORDER:
+                    row = lookup.get((amc, cat))
+                    if row is None:
+                        parts.append(
+                            '<td><div class="mx-cell mx-grey" title="Filtered out or not offered">'
+                            '<div class="mx-main">—</div><div class="mx-badge">N.A.</div></div></td>'
+                        )
+                        continue
+                    css_cls, main_txt, badge_txt, tooltip = _matrix_cell_style_and_text(row, metric_choice)
+                    parts.append(
+                        f'<td><div class="mx-cell {css_cls}" title="{html.escape(tooltip)}">'
+                        f'<div class="mx-main">{html.escape(main_txt)}</div>'
+                        f'<div class="mx-badge">{html.escape(badge_txt)}</div></div></td>'
+                    )
+                parts.append("</tr>")
+            parts.append("</tbody></table></div>")
+            st.markdown("".join(parts), unsafe_allow_html=True)
 
     with st.container(key="card_scorecard"):
-        card_header(
-            "AMC Summary Scorecard",
-            "Fund houses ranked by average category-relative composite score across eligible (3Y+) schemes, "
-            "with the count of top-quartile funds.",
+        sc_title = "AMC Summary Scorecard" if is_all else f"AMC Scorecard — {category_choice}"
+        sc_sub = (
+            "Fund houses ranked by average category-relative composite score across matched (3Y+) schemes."
+            if is_all
+            else f"Fund houses ordered by {category_choice} category rank and composite score."
         )
+        card_header(sc_title, sc_sub)
         if scorecard_df.empty:
             st.info("No AMC data for the current selection.")
             return
@@ -1139,87 +1381,14 @@ def render_tab_matrix(metrics_df: pd.DataFrame, selected_amcs: list[str], rf_rat
                 "Core": st.column_config.Column("Core", width=70),
                 "Laggard": st.column_config.Column("Laggard", width=80),
                 "New (<3Y)": st.column_config.Column("New (<3Y)", width=92),
-                "Funds Tracked": st.column_config.Column("Funds Tracked", width=112),
+                "Funds Matched": st.column_config.Column("Funds Matched", width=116),
                 "Strongest Category": st.column_config.Column("Strongest Category", width=230),
             },
         )
 
 
 # ---------------------------------------------------------------------------
-# Tab 2: Category Screener
-# ---------------------------------------------------------------------------
-
-def render_tab_screener(
-    metrics_df: pd.DataFrame,
-    category_choice: str,
-    all_label: str,
-    selected_amcs: list[str],
-    selected_tiers: list[str],
-    search_text: str,
-    hide_new: bool,
-    rf_rate: float,
-) -> None:
-    is_all = category_choice == all_label
-    view = metrics_df.copy()
-    if not is_all:
-        view = view[view["category"] == category_choice]
-    view = view[view["amc"].isin(selected_amcs) & view["tier"].isin(selected_tiers)]
-    if hide_new:
-        view = view[view["rank_status"] == "Ranked"]
-    if search_text.strip():
-        q = search_text.strip().lower()
-        view = view[
-            view["scheme_name"].str.lower().str.contains(q, regex=False)
-            | view["amc"].str.lower().str.contains(q, regex=False)
-        ]
-
-    title = "Full Mutual Fund Universe" if is_all else f"{category_choice} Leaderboard"
-    section_header(
-        title,
-        f"{len(view)} scheme{'s' if len(view) != 1 else ''} shown · ranked within SEBI category · "
-        f"Rf {rf_rate:.1f}% p.a. · all schemes are Direct Plan – Growth.",
-    )
-
-    with st.container(key="card_screener"):
-        head_l, head_r = st.columns([3, 1.1], vertical_alignment="center")
-        with head_l:
-            if not view.empty and not is_all:
-                ranked = view[view["rank_status"] == "Ranked"].sort_values("category_rank")
-                if not ranked.empty:
-                    leader = ranked.iloc[0]
-                    st.markdown(
-                        f'<div class="card-sub" style="margin:0;">Category leader: '
-                        f'<strong style="color:#0F172A;">{html.escape(clean_scheme_label(leader["scheme_name"]))}</strong> '
-                        f'· Score {fmt_score(leader["composite_score"])} · 3Y Roll Mean {fmt_pct(leader["roll_3y_mean"])}</div>',
-                        unsafe_allow_html=True,
-                    )
-            if not any(has_factsheet_values(view).values()):
-                st.caption("Upload AUM, TER and internal tags in Data & Methodology to add those columns here.")
-        with head_r:
-            if not view.empty:
-                st.download_button(
-                    label="Export to Excel",
-                    data=build_excel_export(view, rf_rate, category_choice, selected_amcs),
-                    file_name=f"mf_screener_{datetime.now().strftime('%Y%m%d')}.xlsx",
-                    mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-                    icon=":material/download:",
-                    width="stretch",
-                )
-
-        if view.empty:
-            st.info("No schemes match the current filters. Adjust the category, fund houses, tiers or search.")
-        else:
-            styler, col_cfg = build_screener_table(view)
-            st.dataframe(styler, hide_index=True, width="stretch", height=table_height(len(view)), column_config=col_cfg)
-
-    with st.expander(f"Browse Full Mutual Fund Universe ({len(metrics_df)} Schemes)"):
-        st.caption("Complete tracked universe across all 5 SEBI categories, independent of the filters above.")
-        full_styler, full_cfg = build_screener_table(metrics_df, include_factsheet=False)
-        st.dataframe(full_styler, hide_index=True, width="stretch", height=table_height(len(metrics_df), 620), column_config=full_cfg)
-
-
-# ---------------------------------------------------------------------------
-# Tab 3: Fund Comparison
+# Tab 3: Fund Comparison (connected to active filters)
 # ---------------------------------------------------------------------------
 
 def _chart_layout(height: int, y_title: str, **y_kwargs: Any) -> dict[str, Any]:
@@ -1238,39 +1407,59 @@ def _chart_layout(height: int, y_title: str, **y_kwargs: Any) -> dict[str, Any]:
 
 
 def render_tab_comparison(
-    metrics_df: pd.DataFrame,
+    filtered_df: pd.DataFrame,
     nav_df: pd.DataFrame,
     calendar_df: pd.DataFrame,
     rolling_df: pd.DataFrame,
     cat_avg_df: pd.DataFrame,
+    filter_sig: tuple[Any, ...],
     rf_rate: float,
 ) -> None:
     section_header(
         "Side-by-Side Fund Comparison",
-        "Compare up to 4 schemes on wealth creation, rolling consistency, calendar-year returns and risk.",
+        "Compare up to 4 schemes from your active filter selection on wealth creation, rolling consistency, calendar returns and risk.",
     )
 
-    option_rows = metrics_df.sort_values(["category", "category_rank", "amc"])
+    if filtered_df.empty:
+        st.info("No schemes match the current filters. Adjust the category, fund houses, tiers or search to compare funds.")
+        return
+
+    option_rows = filtered_df.sort_values(["category", "category_rank", "amc"], na_position="last")
+    available_codes = option_rows["scheme_code"].astype(int).tolist()
     code_to_label = {
         int(r["scheme_code"]): f"{clean_scheme_label(r['scheme_name'])} · {r['category']}"
         for _, r in option_rows.iterrows()
     }
-    top3_flexi = (
-        metrics_df[(metrics_df["category"] == "Flexi Cap Fund") & (metrics_df["rank_status"] == "Ranked")]
-        .sort_values("category_rank")
-        .head(3)["scheme_code"]
-        .astype(int)
-        .tolist()
-    )
-    default_codes = top3_flexi or list(code_to_label)[:3]
+
+    # Smart defaults from the active filtered view: prefer top 3 ranked Flexi Cap if in view, else top 3 ranked overall
+    flexi_ranked = filtered_df[
+        (filtered_df["category"] == DEFAULT_CATEGORY) & (filtered_df["rank_status"] == "Ranked")
+    ].sort_values("category_rank")
+    if not flexi_ranked.empty:
+        default_codes = flexi_ranked.head(3)["scheme_code"].astype(int).tolist()
+    else:
+        ranked_any = filtered_df[filtered_df["rank_status"] == "Ranked"].sort_values(
+            ["category_rank", "composite_score"], ascending=[True, False]
+        )
+        default_codes = (
+            ranked_any.head(3)["scheme_code"].astype(int).tolist()
+            if not ranked_any.empty
+            else available_codes[:3]
+        )
+
+    # Sync comparison picker when filters change (while preserving user's manual picks across Rf slider changes)
+    prev_sig = st.session_state.get("_cmp_filter_sig")
+    current_picks = [c for c in st.session_state.get("compare_codes", []) if c in available_codes]
+    if prev_sig != filter_sig or not current_picks:
+        st.session_state["compare_codes"] = default_codes
+        st.session_state["_cmp_filter_sig"] = filter_sig
 
     with st.container(key="card_compare_picker"):
         sel_col, tf_col = st.columns([3.2, 1.3], gap="large")
         with sel_col:
             selected_codes = st.multiselect(
                 "Schemes to compare (up to 4)",
-                options=list(code_to_label),
-                default=default_codes,
+                options=available_codes,
                 max_selections=4,
                 format_func=lambda c: code_to_label[c],
                 key="compare_codes",
@@ -1288,7 +1477,7 @@ def render_tab_comparison(
         st.info("Select at least one scheme (2–4 recommended) to generate the comparison.")
         return
 
-    sel_metrics = metrics_df.set_index("scheme_code").loc[selected_codes].reset_index()
+    sel_metrics = filtered_df.set_index("scheme_code").loc[selected_codes].reset_index()
     short_names = {int(r["scheme_code"]): clean_scheme_label(r["scheme_name"]) for _, r in sel_metrics.iterrows()}
     color_map = {code: CHART_COLORS[i % len(CHART_COLORS)] for i, code in enumerate(selected_codes)}
 
@@ -1324,7 +1513,7 @@ def render_tab_comparison(
                 )
             )
         fig.add_hline(y=10_000, line_dash="dot", line_color="#CBD5E1", line_width=1)
-        fig.update_layout(**_chart_layout(400, "Value (₹)", tickprefix="₹", tickformat=",.0f"))
+        fig.update_layout(**_chart_layout(390, "Value (₹)", tickprefix="₹", tickformat=",.0f"))
         st.plotly_chart(fig, width="stretch", theme=None, config={"displayModeBar": False})
         if partial:
             st.caption(f"Rebased from launch for younger fund(s): {', '.join(partial)}.")
@@ -1366,7 +1555,7 @@ def render_tab_comparison(
                                 hovertemplate="<b>Category Avg</b><br>%{y:.2f}%<extra></extra>",
                             )
                         )
-                fig_r.update_layout(**_chart_layout(360, "3Y Rolling CAGR", ticksuffix="%"))
+                fig_r.update_layout(**_chart_layout(350, "3Y Rolling CAGR", ticksuffix="%"))
                 st.plotly_chart(fig_r, width="stretch", theme=None, config={"displayModeBar": False})
 
     with c3:
@@ -1397,12 +1586,11 @@ def render_tab_comparison(
                     )
                 )
             fig_c.add_hline(y=0, line_color="#CBD5E1", line_width=1)
-            layout = _chart_layout(360, "Annual Return", ticksuffix="%")
+            layout = _chart_layout(350, "Annual Return", ticksuffix="%")
             layout["hovermode"] = "closest"
             fig_c.update_layout(barmode="group", bargap=0.25, **layout)
             st.plotly_chart(fig_c, width="stretch", theme=None, config={"displayModeBar": False})
 
-    # Metrics table
     with st.container(key="card_compare_table"):
         card_header("Metrics & Factsheet Comparison", f"Risk ratios use Rf {rf_rate:.1f}% p.a.")
         fs_flags = has_factsheet_values(sel_metrics)
@@ -1487,7 +1675,6 @@ def render_tab_data_methodology(schemes_df: pd.DataFrame, active_fs: pd.DataFram
         "Merge monthly factsheet data, refresh NAVs from MFapi.in, and review the transparent scoring framework.",
     )
 
-    # --- A. Monthly Factsheet Merge ---
     with st.container(key="card_factsheet"):
         card_header(
             "A. Monthly Factsheet Merge",
@@ -1554,7 +1741,7 @@ def render_tab_data_methodology(schemes_df: pd.DataFrame, active_fs: pd.DataFram
                             st.cache_data.clear()
                             st.toast(f"Merged {len(matched)} scheme rows from {uploaded.name}")
                             st.rerun()
-                    except Exception as exc:  # noqa: BLE001 - surface any parse error to the user
+                    except Exception as exc:  # noqa: BLE001
                         st.error(f"Could not parse the uploaded CSV: {exc}")
 
             if any(has_factsheet_values(active_fs).values()):
@@ -1580,7 +1767,6 @@ def render_tab_data_methodology(schemes_df: pd.DataFrame, active_fs: pd.DataFram
                     },
                 )
 
-    # --- B. Live NAV Refresh ---
     with st.container(key="card_refresh"):
         card_header(
             "B. Live NAV Refresh",
@@ -1604,7 +1790,6 @@ def render_tab_data_methodology(schemes_df: pd.DataFrame, active_fs: pd.DataFram
                     status.update(label="Refresh failed", state="error")
                     st.error(f"Pipeline refresh error: {exc}")
 
-    # --- C. Methodology ---
     with st.container(key="card_method"):
         card_header(
             "C. Scoring Methodology",
@@ -1651,7 +1836,7 @@ def render_tab_data_methodology(schemes_df: pd.DataFrame, active_fs: pd.DataFram
         with g_col:
             st.markdown(
                 """
-                <div class="method-heading">Ranking Governance & Data Provenance</div>
+                <div class="method-heading">Ranking Governance &amp; Data Provenance</div>
                 <ul class="gov-list">
                     <li><strong>Minimum track record:</strong> only schemes with at least 3 years of NAV history are ranked.
                         Younger funds are labelled <strong>New (&lt;3Y)</strong> so short histories never distort rankings.</li>
@@ -1671,7 +1856,7 @@ def render_tab_data_methodology(schemes_df: pd.DataFrame, active_fs: pd.DataFram
 
 
 # ---------------------------------------------------------------------------
-# Sidebar & Header
+# Sidebar, Deep-Navy Header Banner & Reactive KPI Cards
 # ---------------------------------------------------------------------------
 
 def render_sidebar(schemes_df: pd.DataFrame, fund_metrics_raw: pd.DataFrame) -> tuple[float, bool]:
@@ -1694,10 +1879,10 @@ def render_sidebar(schemes_df: pd.DataFrame, fund_metrics_raw: pd.DataFrame) -> 
         hide_new = st.toggle(
             "Hide schemes with <3Y track record",
             value=False,
-            help="Removes New (<3Y) schemes from the screener and masks them in the matrix.",
+            help="Removes New (<3Y) schemes across the dashboard.",
         )
 
-        st.markdown('<div class="sb-section" style="margin-top:1.5rem;">Data Freshness</div>', unsafe_allow_html=True)
+        st.markdown('<div class="sb-section" style="margin-top:1.4rem;">Data Freshness</div>', unsafe_allow_html=True)
         latest_iso = str(schemes_df["latest_nav_date"].max())
         try:
             age_days = (date.today() - datetime.strptime(latest_iso, "%Y-%m-%d").date()).days
@@ -1716,7 +1901,7 @@ def render_sidebar(schemes_df: pd.DataFrame, fund_metrics_raw: pd.DataFrame) -> 
                     {'NAVs up to date' if is_fresh else 'Refresh recommended'}</div>
                 <div class="fresh-row"><span>Latest NAV</span><span>{fmt_date(latest_iso)}</span></div>
                 <div class="fresh-row"><span>Metrics computed</span><span>{computed}</span></div>
-                <div class="fresh-row"><span>Schemes tracked</span><span>{len(schemes_df)}</span></div>
+                <div class="fresh-row"><span>Universe size</span><span>{len(schemes_df)} funds</span></div>
                 <div class="fresh-row"><span>Source</span><span>AMFI · MFapi.in</span></div>
             </div>
             """,
@@ -1725,11 +1910,16 @@ def render_sidebar(schemes_df: pd.DataFrame, fund_metrics_raw: pd.DataFrame) -> 
     return rf_rate, hide_new
 
 
-def render_header_and_kpis(schemes_df: pd.DataFrame, metrics_df: pd.DataFrame) -> None:
+def render_header_and_kpis(
+    schemes_df: pd.DataFrame,
+    filtered_df: pd.DataFrame,
+    category_choice: str,
+    all_label: str,
+) -> None:
     latest_fmt = fmt_date(schemes_df["latest_nav_date"].max())
     st.markdown(
         f"""
-        <div class="app-header">
+        <div class="app-banner">
             <div>
                 <div class="app-eyebrow">Mutual Fund Research</div>
                 <div class="app-title">Indian Equity Fund Analytics &amp; Rankings</div>
@@ -1741,20 +1931,33 @@ def render_header_and_kpis(schemes_df: pd.DataFrame, metrics_df: pd.DataFrame) -
         unsafe_allow_html=True,
     )
 
-    total = len(schemes_df)
-    ranked = int((metrics_df["rank_status"] == "Ranked").sum())
-    outperf = int((metrics_df["tier"] == "Outperformer").sum())
+    total = len(filtered_df)
+    ranked = int((filtered_df["rank_status"] == "Ranked").sum())
+    amc_cnt = int(filtered_df["amc"].nunique()) if total > 0 else 0
+    cat_cnt = int(filtered_df["category"].nunique()) if total > 0 else 0
+    outperf = int((filtered_df["tier"] == "Outperformer").sum())
+
+    total_amcs_universe = int(schemes_df["amc"].nunique())
+    amc_sub = "All covered fund houses" if amc_cnt == total_amcs_universe else f"Filtered out of {total_amcs_universe}"
+    if cat_cnt == 0:
+        cat_sub = "No categories matched"
+    elif category_choice != all_label:
+        cat_sub = category_choice
+    else:
+        cat_sub = "Large · Flexi · Mid · Small · Multi"
+    outperf_sub = f"Within {category_choice}" if category_choice != all_label else "Across selected categories"
+
     kpis = [
-        ("Tracked Schemes", f"{total}", f"{ranked} ranked · {total - ranked} new (&lt;3Y)"),
-        ("AMCs Covered", f"{schemes_df['amc'].nunique()}", "Leading Indian fund houses"),
-        ("SEBI Categories", f"{schemes_df['category'].nunique()}", "Large · Flexi · Mid · Small · Multi"),
-        ("Top-Quartile Funds", f"{outperf}", f"Latest NAV {latest_fmt}"),
+        ("Tracked Schemes", f"{total}", f"{ranked} ranked · {total - ranked} new (<3Y)"),
+        ("AMCs Covered", f"{amc_cnt}", amc_sub),
+        ("SEBI Categories", f"{cat_cnt}", cat_sub),
+        ("Top-Quartile Funds", f"{outperf}", outperf_sub),
     ]
     cols = st.columns(4, gap="medium")
     for col, (label, value, sub) in zip(cols, kpis):
         col.markdown(
             f'<div class="kpi-card"><div class="kpi-label">{label}</div>'
-            f'<div class="kpi-value">{value}</div><div class="kpi-sub">{sub}</div></div>',
+            f'<div class="kpi-value">{value}</div><div class="kpi-sub">{html.escape(sub)}</div></div>',
             unsafe_allow_html=True,
         )
 
@@ -1779,27 +1982,45 @@ def main() -> None:
     rf_rate, hide_new = render_sidebar(schemes_df, data["fund_metrics"])
     metrics_df = merge_with_factsheet(get_dynamic_metrics(rf_rate, db_mtime), active_fs)
 
-    render_header_and_kpis(schemes_df, metrics_df)
-
     available_cats = [c for c in CATEGORY_ORDER if c in set(schemes_df["category"])]
     available_amcs = [a for a in AMC_ORDER if a in set(schemes_df["amc"])]
-    category_choice, selected_amcs, selected_tiers, all_label = render_filter_bar(
-        available_cats, available_amcs, len(schemes_df)
-    )
+
+    # Render filter bar first in sidebar/state or read active filter values cleanly:
+    # We render Header Banner + KPIs first, then Filter Bar — so read current filter widget state
+    # seamlessly or compute KPIs from the rendered filter values!
+    all_label = f"All Categories ({len(available_cats)})"
+    default_cat = DEFAULT_CATEGORY if DEFAULT_CATEGORY in available_cats else available_cats[0]
+    cur_cat = st.session_state.get("flt_category", default_cat)
+    cur_amcs = [
+        amc for i, amc in enumerate(available_amcs) if st.session_state.get(f"flt_amc_{i}", True)
+    ]
+    cur_tiers = [
+        tier for i, tier in enumerate(TIER_ORDER) if st.session_state.get(f"flt_tier_{i}", True)
+    ]
+    cur_search = st.session_state.get("flt_search", "") or ""
+
+    filtered_df = apply_filters(metrics_df, cur_cat, all_label, cur_amcs, cur_tiers, cur_search, hide_new)
+    render_header_and_kpis(schemes_df, filtered_df, cur_cat, all_label)
+
+    category_choice, selected_amcs, selected_tiers, all_label = render_filter_bar(available_cats, available_amcs)
     search_text = st.session_state.get("flt_search", "") or ""
 
-    tab_matrix, tab_screener, tab_compare, tab_data = st.tabs(
-        ["Fund House Matrix", "Category Screener", "Fund Comparison", "Data & Methodology"]
+    # Re-apply if widget interaction updated values on this rerun
+    filtered_df = apply_filters(metrics_df, category_choice, all_label, selected_amcs, selected_tiers, search_text, hide_new)
+    filter_sig = (category_choice, tuple(selected_amcs), tuple(selected_tiers), search_text.strip().lower(), hide_new)
+
+    tab_screener, tab_matrix, tab_compare, tab_data = st.tabs(
+        ["Category Screener", "Fund House Matrix", "Fund Comparison", "Data & Methodology"]
     )
-    with tab_matrix:
-        render_tab_matrix(metrics_df, selected_amcs, rf_rate, hide_new)
     with tab_screener:
-        render_tab_screener(
-            metrics_df, category_choice, all_label, selected_amcs, selected_tiers, search_text, hide_new, rf_rate
-        )
+        render_tab_screener(filtered_df, metrics_df, category_choice, all_label, selected_amcs, rf_rate)
+    with tab_matrix:
+        render_tab_matrix(filtered_df, category_choice, all_label, rf_rate)
     with tab_compare:
         rolling_df, cat_avg_df = get_rolling_3y_data(db_mtime)
-        render_tab_comparison(metrics_df, data["nav_history"], data["calendar_returns"], rolling_df, cat_avg_df, rf_rate)
+        render_tab_comparison(
+            filtered_df, data["nav_history"], data["calendar_returns"], rolling_df, cat_avg_df, filter_sig, rf_rate
+        )
     with tab_data:
         render_tab_data_methodology(schemes_df, active_fs)
 
