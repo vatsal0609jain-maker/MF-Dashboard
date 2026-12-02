@@ -18,12 +18,11 @@ from pathlib import Path
 from typing import Any, Callable
 
 import numpy as np
-import openpyxl
-from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
-from openpyxl.utils import get_column_letter
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
+import xlsxwriter
+from xlsxwriter.utility import xl_col_to_name
 
 import compute_metrics as cm
 import fetch_data as fd
@@ -596,7 +595,7 @@ def _file_mtime(path: Path) -> float:
 
 @st.cache_data(show_spinner=False)
 def load_database(db_mtime: float) -> dict[str, pd.DataFrame]:
-    """Load all 4 SQLite tables from mf_data.db (cached by file mtime)."""
+    """Load all 5 SQLite tables from mf_data.db (cached by file mtime)."""
     _ = db_mtime
     conn = sqlite3.connect(DB_PATH)
     try:
@@ -607,16 +606,28 @@ def load_database(db_mtime: float) -> dict[str, pd.DataFrame]:
         )
         fund_metrics = pd.read_sql_query("SELECT * FROM fund_metrics", conn)
         calendar_returns = pd.read_sql_query("SELECT * FROM calendar_returns", conn)
+        tables = {
+            r[0]
+            for r in conn.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall()
+        }
+        if "calculation_audit" in tables:
+            calculation_audit = pd.read_sql_query("SELECT * FROM calculation_audit", conn)
+        else:
+            calculation_audit = pd.DataFrame()
     finally:
         conn.close()
 
     nav_history["nav_date"] = pd.to_datetime(nav_history["nav_date"])
     nav_history["nav"] = nav_history["nav"].astype(float)
+    if calculation_audit.empty and not schemes.empty:
+        _, _, _, calculation_audit = cm.compute_all_metrics_with_audit(schemes, nav_history)
+
     return {
         "schemes": schemes,
         "nav_history": nav_history,
         "fund_metrics": fund_metrics,
         "calendar_returns": calendar_returns,
+        "calculation_audit": calculation_audit,
     }
 
 
@@ -760,126 +771,456 @@ def apply_filters(
 
 
 # ---------------------------------------------------------------------------
-# Excel Export
+# Auditable Multi-Sheet Excel Workbook Builder (xlsxwriter + @st.cache_data)
 # ---------------------------------------------------------------------------
 
-def build_excel_export(
-    df: pd.DataFrame,
-    rf_rate: float,
-    category_label: str,
-    selected_amcs: list[str],
-) -> bytes:
-    """Create a formatted Excel workbook (.xlsx) of the filtered screener view."""
-    wb = openpyxl.Workbook()
-    ws = wb.active
-    ws.title = "MF Screener"
+def _factsheet_signature(factsheet_df: pd.DataFrame | None) -> str:
+    """Compact deterministic cache key for factsheet edits."""
+    if factsheet_df is None or factsheet_df.empty:
+        return "empty"
+    cols = [c for c in ("scheme_code", "aum_cr", "ter_pct", "internal_tag", "analyst_notes") if c in factsheet_df.columns]
+    return str(pd.util.hash_pandas_object(factsheet_df[cols], index=False).sum())
 
-    fs_flags = has_factsheet_values(df)
-    export_spec: list[tuple[str, str, str]] = [
-        ("category_rank", "Category Rank", "rank"),
-        ("tier", "Tier", "text"),
+
+@st.cache_data(show_spinner=False)
+def build_auditable_excel_workbook(
+    scheme_codes: tuple[int, ...],
+    rf_rate: float,
+    db_mtime: float,
+    fs_sig: str,
+    _factsheet_df: pd.DataFrame | None = None,
+) -> bytes:
+    """
+    Build a 4-sheet auditable Excel workbook (.xlsx) in memory using xlsxwriter:
+      1. Summary_Metrics   — full return, rolling, risk, and ranking scorecard
+      2. Calculation_Audit — exact lookback dates/NAVs + live Excel verification formulas
+      3. Daily_NAVs        — wide daily NAV matrix (newest to oldest) for all exported schemes
+      4. Calendar_Returns  — annual returns (2021 to 2026 YTD)
+    """
+    _ = fs_sig  # participates in cache key
+    data = load_database(db_mtime)
+    metrics_full = merge_with_factsheet(get_dynamic_metrics(rf_rate, db_mtime), _factsheet_df)
+
+    code_list = list(scheme_codes)
+    metrics_df = (
+        metrics_full.set_index("scheme_code")
+        .reindex(code_list)
+        .dropna(subset=["scheme_name"])
+        .reset_index()
+    )
+    valid_codes = metrics_df["scheme_code"].astype(int).tolist()
+
+    audit_df = (
+        data["calculation_audit"]
+        .set_index("scheme_code")
+        .reindex(valid_codes)
+        .reset_index()
+    )
+    cal_df = (
+        data["calendar_returns"]
+        .set_index("scheme_code")
+        .reindex(valid_codes)
+        .reset_index()
+    )
+
+    buffer = io.BytesIO()
+    wb = xlsxwriter.Workbook(buffer, {"in_memory": True, "nan_inf_to_errors": False})
+
+    # Shared institutional formats
+    base_font = {"font_name": "Calibri", "font_size": 10, "font_color": "#0F172A"}
+    border_props = {"border": 1, "border_color": "#CBD5E1"}
+
+    fmt_header = wb.add_format(
+        {
+            "font_name": "Calibri",
+            "font_size": 10,
+            "bold": True,
+            "font_color": "#FFFFFF",
+            "bg_color": "#0F172A",
+            "align": "center",
+            "valign": "vcenter",
+            "text_wrap": True,
+            "border": 1,
+            "border_color": "#334155",
+        }
+    )
+
+    def _make_row_formats(bg: str | None) -> dict[str, Any]:
+        extra = {"bg_color": bg} if bg else {}
+        return {
+            "text": wb.add_format({**base_font, **border_props, **extra, "align": "left", "valign": "vcenter"}),
+            "center": wb.add_format({**base_font, **border_props, **extra, "align": "center", "valign": "vcenter"}),
+            "int": wb.add_format({**base_font, **border_props, **extra, "align": "right", "valign": "vcenter", "num_format": "#,##0"}),
+            "code": wb.add_format({**base_font, **border_props, **extra, "align": "center", "valign": "vcenter", "num_format": "0"}),
+            "nav": wb.add_format({**base_font, **border_props, **extra, "align": "right", "valign": "vcenter", "num_format": "#,##0.0000"}),
+            "pct": wb.add_format({**base_font, **border_props, **extra, "align": "right", "valign": "vcenter", "num_format": "0.00%"}),
+            "formula_pct": wb.add_format(
+                {**base_font, **border_props, "bg_color": "#F0F9FF", "font_color": "#0F4C81", "align": "right", "valign": "vcenter", "num_format": "0.00%"}
+            ),
+            "ratio": wb.add_format({**base_font, **border_props, **extra, "align": "right", "valign": "vcenter", "num_format": "0.00"}),
+            "score": wb.add_format({**base_font, **border_props, **extra, "align": "right", "valign": "vcenter", "num_format": "0.0"}),
+            "blank": wb.add_format({**base_font, **border_props, **extra, "align": "center", "valign": "vcenter"}),
+        }
+
+    row_fmts = (_make_row_formats(None), _make_row_formats("#F8FAFC"))
+
+    tier_cell_fmts = {
+        "Outperformer": (
+            wb.add_format({**base_font, **border_props, "bold": True, "bg_color": "#ECFDF5", "font_color": "#047857", "align": "center", "valign": "vcenter"}),
+            wb.add_format({**base_font, **border_props, "bold": True, "bg_color": "#ECFDF5", "font_color": "#047857", "align": "right", "valign": "vcenter", "num_format": "0.0"}),
+        ),
+        "Core": (
+            wb.add_format({**base_font, **border_props, "bg_color": "#EFF6FF", "font_color": "#0F4C81", "align": "center", "valign": "vcenter"}),
+            wb.add_format({**base_font, **border_props, "bg_color": "#EFF6FF", "font_color": "#0F4C81", "align": "right", "valign": "vcenter", "num_format": "0.0"}),
+        ),
+        "Laggard": (
+            wb.add_format({**base_font, **border_props, "bold": True, "bg_color": "#FEF2F2", "font_color": "#B91C1C", "align": "center", "valign": "vcenter"}),
+            wb.add_format({**base_font, **border_props, "bold": True, "bg_color": "#FEF2F2", "font_color": "#B91C1C", "align": "right", "valign": "vcenter", "num_format": "0.0"}),
+        ),
+        "New (<3Y)": (
+            wb.add_format({**base_font, **border_props, "bg_color": "#F1F5F9", "font_color": "#64748B", "align": "center", "valign": "vcenter"}),
+            wb.add_format({**base_font, **border_props, "bg_color": "#F1F5F9", "font_color": "#64748B", "align": "center", "valign": "vcenter"}),
+        ),
+    }
+
+    # ------------------------------------------------------------------
+    # Sheet 1: Summary_Metrics
+    # ------------------------------------------------------------------
+    ws_sum = wb.add_worksheet("Summary_Metrics")
+    fs_flags = has_factsheet_values(metrics_df)
+    summary_spec: list[tuple[str, str, str]] = [
+        ("category_rank", "Rank", "code"),
+        ("tier", "Tier", "tier"),
         ("amc", "AMC", "text"),
         ("scheme_name", "Scheme Name", "text"),
+        ("scheme_code", "Scheme Code", "code"),
         ("category", "SEBI Category", "text"),
+        ("latest_nav_date", "Latest NAV Date", "center"),
+        ("latest_nav", "Latest NAV", "nav"),
+        ("ret_1m", "1M (%)", "pct"),
+        ("ret_3m", "3M (%)", "pct"),
+        ("ret_6m", "6M (%)", "pct"),
         ("cagr_1y", "1Y CAGR (%)", "pct"),
         ("cagr_3y", "3Y CAGR (%)", "pct"),
         ("cagr_5y", "5Y CAGR (%)", "pct"),
-        ("roll_3y_mean", "3Y Roll Mean (%)", "pct"),
+        ("cagr_10y", "10Y CAGR (%)", "pct"),
+        ("roll_3y_mean", "3Y Rolling Mean (%)", "pct"),
         ("roll_3y_beat_cat_pct", "% Beat Category", "pct"),
-        ("sharpe_3y", "Sharpe (3Y)", "ratio"),
-        ("sortino_3y", "Sortino (3Y)", "ratio"),
-        ("max_dd_3y", "Max Drawdown 3Y (%)", "pct"),
+        ("volatility_3y", "Volatility (%)", "pct"),
+        ("sharpe_3y", "Sharpe", "ratio"),
+        ("sortino_3y", "Sortino", "ratio"),
+        ("max_dd_3y", "Max Drawdown (%)", "pct"),
         ("composite_score", "Composite Score", "score"),
     ]
     if fs_flags["aum_cr"]:
-        export_spec.append(("aum_cr", "AUM (₹ Cr)", "aum"))
+        summary_spec.append(("aum_cr", "AUM (₹ Cr)", "int"))
     if fs_flags["ter_pct"]:
-        export_spec.append(("ter_pct", "TER (%)", "pct"))
+        summary_spec.append(("ter_pct", "TER (%)", "pct"))
     if fs_flags["internal_tag"]:
-        export_spec.append(("internal_tag", "Internal Tag", "text"))
+        summary_spec.append(("internal_tag", "Internal Tag", "center"))
 
-    header_fill = PatternFill("solid", fgColor="0F4C81")
-    header_font = Font(name="Calibri", size=10, bold=True, color="FFFFFF")
-    body_font = Font(name="Calibri", size=10, color="0F172A")
-    zebra_fill = PatternFill("solid", fgColor="F8FAFC")
-    tier_fmt = {
-        "Outperformer": (PatternFill("solid", fgColor="ECFDF5"), Font(name="Calibri", size=10, bold=True, color="047857")),
-        "Laggard": (PatternFill("solid", fgColor="FEF2F2"), Font(name="Calibri", size=10, bold=True, color="B91C1C")),
-        "New (<3Y)": (PatternFill("solid", fgColor="F1F5F9"), Font(name="Calibri", size=10, color="64748B")),
-        "Core": (PatternFill("solid", fgColor="EFF6FF"), Font(name="Calibri", size=10, color="0F4C81")),
-    }
-    thin_side = Side(style="thin", color="CBD5E1")
-    border = Border(left=thin_side, right=thin_side, top=thin_side, bottom=thin_side)
+    ws_sum.set_row(0, 28)
+    sum_widths = [len(lbl) + 3 for _, lbl, _ in summary_spec]
+    for c_idx, (_, lbl, _) in enumerate(summary_spec):
+        ws_sum.write(0, c_idx, lbl, fmt_header)
 
-    headers = [label for _, label, _ in export_spec]
-    ws.append(headers)
-    ws.row_dimensions[1].height = 26
-    for col_idx in range(1, len(headers) + 1):
-        cell = ws.cell(row=1, column=col_idx)
-        cell.fill = header_fill
-        cell.font = header_font
-        cell.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
-        cell.border = border
-
-    number_formats = {"pct": '0.00"%"', "ratio": "0.00", "score": "0.0", "aum": "0", "rank": "0"}
-    for row_idx, (_, row) in enumerate(df.iterrows(), start=2):
-        ws.row_dimensions[row_idx].height = 20
+    for r_offset, (_, row) in enumerate(metrics_df.iterrows(), start=1):
+        ws_sum.set_row(r_offset, 20)
+        fmts = row_fmts[r_offset % 2]
         tier = str(row.get("tier", ""))
-        for col_idx, (col_key, _label, fmt_type) in enumerate(export_spec, start=1):
+        for c_idx, (col_key, _, kind) in enumerate(summary_spec):
             val = row.get(col_key)
-            cell = ws.cell(row=row_idx, column=col_idx)
-            cell.font = body_font
-            cell.border = border
-            if row_idx % 2 == 1:
-                cell.fill = zebra_fill
-
-            if fmt_type in number_formats:
+            if kind == "tier":
+                tfmt = tier_cell_fmts.get(tier, (fmts["center"], fmts["score"]))[0]
+                ws_sum.write(r_offset, c_idx, tier, tfmt)
+                sum_widths[c_idx] = max(sum_widths[c_idx], len(tier) + 3)
+            elif kind == "score":
+                sfmt = tier_cell_fmts.get(tier, (fmts["center"], fmts["score"]))[1]
                 if pd.isna(val):
-                    cell.value = "—"
+                    ws_sum.write_blank(r_offset, c_idx, None, sfmt)
                 else:
-                    cell.value = int(val) if fmt_type == "rank" else float(val)
-                    cell.number_format = number_formats[fmt_type]
-                cell.alignment = Alignment(
-                    horizontal="center" if fmt_type == "rank" else "right", vertical="center"
-                )
+                    ws_sum.write_number(r_offset, c_idx, float(val), sfmt)
+            elif kind == "pct":
+                if pd.isna(val):
+                    ws_sum.write_blank(r_offset, c_idx, None, fmts["blank"])
+                else:
+                    ws_sum.write_number(r_offset, c_idx, float(val) / 100.0, fmts["pct"])
+            elif kind in ("nav", "ratio", "int", "code"):
+                if pd.isna(val):
+                    ws_sum.write_blank(r_offset, c_idx, None, fmts["blank"])
+                else:
+                    num = int(val) if kind in ("int", "code") else float(val)
+                    ws_sum.write_number(r_offset, c_idx, num, fmts[kind])
             else:
-                cell.value = fmt_text(val)
-                cell.alignment = Alignment(
-                    horizontal="center" if col_key in ("tier", "internal_tag") else "left",
-                    vertical="center",
-                )
+                txt = "" if pd.isna(val) else str(val).strip()
+                ws_sum.write(r_offset, c_idx, txt, fmts[kind])
+                sum_widths[c_idx] = max(sum_widths[c_idx], len(txt) + 3)
 
-            if col_key in ("tier", "composite_score") and tier in tier_fmt:
-                cell.fill, cell.font = tier_fmt[tier]
+    for c_idx, w in enumerate(sum_widths):
+        ws_sum.set_column(c_idx, c_idx, min(max(w, 11), 54))
+    ws_sum.freeze_panes(1, 0)
+    ws_sum.autofilter(0, 0, max(len(metrics_df), 1), len(summary_spec) - 1)
 
-    ws.freeze_panes = "A2"
-    ws.auto_filter.ref = f"A1:{get_column_letter(len(headers))}{len(df) + 1}"
-    for col_idx, (_k, label, _f) in enumerate(export_spec, start=1):
-        max_len = len(label)
-        for r_idx in range(2, len(df) + 2):
-            v = ws.cell(row=r_idx, column=col_idx).value
-            if v is not None:
-                max_len = max(max_len, len(str(v)))
-        ws.column_dimensions[get_column_letter(col_idx)].width = min(max(max_len + 4, 12), 60)
+    # ------------------------------------------------------------------
+    # Sheet 2: Calculation_Audit (with LIVE Excel verification formulas)
+    # ------------------------------------------------------------------
+    ws_aud = wb.add_worksheet("Calculation_Audit")
+    horizons: tuple[tuple[str, str, bool], ...] = (
+        ("1m", "1M", False),
+        ("3m", "3M", False),
+        ("6m", "6M", False),
+        ("1y", "1Y", True),
+        ("3y", "3Y", True),
+        ("5y", "5Y", True),
+        ("10y", "10Y", True),
+    )
 
-    meta_ws = wb.create_sheet("Export Metadata")
-    meta_rows = [
-        ("Report", "Indian Equity Mutual Fund Screener Export"),
-        ("Generated At", datetime.now().strftime("%Y-%m-%d %H:%M:%S")),
-        ("Risk-Free Rate Used", f"{rf_rate:.1f}% p.a."),
-        ("Schemes Exported", len(df)),
-        ("Category View", category_label),
-        ("Selected AMCs", ", ".join(selected_amcs)),
-        ("Source", "AMFI / MFapi.in (Direct Plan - Growth)"),
+    aud_headers: list[str] = [
+        "Scheme Code",
+        "AMC",
+        "Scheme Name",
+        "SEBI Category",
+        "Latest NAV Date",
+        "Latest NAV",
     ]
-    for idx, (k, v) in enumerate(meta_rows, start=1):
-        meta_ws.cell(row=idx, column=1, value=k).font = Font(bold=True, color="0F172A")
-        meta_ws.cell(row=idx, column=2, value=v)
-    meta_ws.column_dimensions["A"].width = 24
-    meta_ws.column_dimensions["B"].width = 80
+    for _, h_lbl, _ in horizons:
+        aud_headers.extend(
+            [
+                f"{h_lbl} Start Date",
+                f"{h_lbl} Start NAV",
+                f"{h_lbl} Days",
+                f"{h_lbl} Python (%)",
+                f"{h_lbl} Excel Formula",
+            ]
+        )
+    aud_headers.extend(
+        [
+            "3Y DD Peak Date",
+            "3Y DD Peak NAV",
+            "3Y DD Trough Date",
+            "3Y DD Trough NAV",
+            "3Y Max DD Python (%)",
+            "3Y Max DD Excel Formula",
+        ]
+    )
 
-    buffer = io.BytesIO()
-    wb.save(buffer)
+    ws_aud.set_row(0, 30)
+    aud_widths = [len(h) + 3 for h in aud_headers]
+    for c_idx, h in enumerate(aud_headers):
+        ws_aud.write(0, c_idx, h, fmt_header)
+
+    latest_nav_col_letter = xl_col_to_name(5)  # Column F
+
+    for r_offset, (_, row) in enumerate(audit_df.iterrows(), start=1):
+        excel_row = r_offset + 1
+        ws_aud.set_row(r_offset, 20)
+        fmts = row_fmts[r_offset % 2]
+
+        code_val = int(row["scheme_code"])
+        amc_txt = "" if pd.isna(row.get("amc")) else str(row["amc"])
+        name_txt = "" if pd.isna(row.get("scheme_name")) else str(row["scheme_name"])
+        cat_txt = "" if pd.isna(row.get("category")) else str(row["category"])
+        latest_dt = "" if pd.isna(row.get("latest_nav_date")) else str(row["latest_nav_date"])
+        latest_nav = row.get("latest_nav")
+
+        ws_aud.write_number(r_offset, 0, code_val, fmts["code"])
+        ws_aud.write(r_offset, 1, amc_txt, fmts["text"])
+        ws_aud.write(r_offset, 2, name_txt, fmts["text"])
+        ws_aud.write(r_offset, 3, cat_txt, fmts["text"])
+        ws_aud.write(r_offset, 4, latest_dt, fmts["center"])
+        if pd.notna(latest_nav) and float(latest_nav) > 0:
+            ws_aud.write_number(r_offset, 5, float(latest_nav), fmts["nav"])
+        else:
+            ws_aud.write_blank(r_offset, 5, None, fmts["blank"])
+
+        aud_widths[1] = max(aud_widths[1], len(amc_txt) + 3)
+        aud_widths[2] = max(aud_widths[2], len(name_txt) + 3)
+        aud_widths[3] = max(aud_widths[3], len(cat_txt) + 3)
+
+        col_cursor = 6
+        for h_key, _, is_cagr in horizons:
+            s_date = row.get(f"start_date_{h_key}")
+            s_nav = row.get(f"start_nav_{h_key}")
+            days_val = row.get(f"actual_days_{h_key}")
+            py_ret = row.get(f"return_pct_{h_key}")
+
+            start_nav_col_letter = xl_col_to_name(col_cursor + 1)
+            days_col_letter = xl_col_to_name(col_cursor + 2)
+
+            if pd.notna(s_date) and str(s_date).strip():
+                ws_aud.write(r_offset, col_cursor, str(s_date), fmts["center"])
+            else:
+                ws_aud.write_blank(r_offset, col_cursor, None, fmts["blank"])
+
+            has_start_nav = pd.notna(s_nav) and float(s_nav) > 0
+            if has_start_nav:
+                ws_aud.write_number(r_offset, col_cursor + 1, float(s_nav), fmts["nav"])
+            else:
+                ws_aud.write_blank(r_offset, col_cursor + 1, None, fmts["blank"])
+
+            has_days = pd.notna(days_val) and float(days_val) > 0
+            if has_days:
+                ws_aud.write_number(r_offset, col_cursor + 2, int(days_val), fmts["int"])
+            else:
+                ws_aud.write_blank(r_offset, col_cursor + 2, None, fmts["blank"])
+
+            if pd.notna(py_ret):
+                ws_aud.write_number(r_offset, col_cursor + 3, float(py_ret) / 100.0, fmts["pct"])
+            else:
+                ws_aud.write_blank(r_offset, col_cursor + 3, None, fmts["blank"])
+
+            has_latest = pd.notna(latest_nav) and float(latest_nav) > 0
+            if has_latest and has_start_nav and (not is_cagr or has_days):
+                if is_cagr:
+                    formula = (
+                        f"=({latest_nav_col_letter}{excel_row}/{start_nav_col_letter}{excel_row})"
+                        f"^(365.25/{days_col_letter}{excel_row})-1"
+                    )
+                else:
+                    formula = f"=({latest_nav_col_letter}{excel_row}/{start_nav_col_letter}{excel_row})-1"
+                cached = float(py_ret) / 100.0 if pd.notna(py_ret) else None
+                ws_aud.write_formula(r_offset, col_cursor + 4, formula, fmts["formula_pct"], cached)
+            else:
+                ws_aud.write_blank(r_offset, col_cursor + 4, None, fmts["blank"])
+
+            col_cursor += 5
+
+        # 3Y Max Drawdown Peak/Trough audit + live formula
+        peak_dt = row.get("dd_3y_peak_date")
+        peak_nav = row.get("dd_3y_peak_nav")
+        trough_dt = row.get("dd_3y_trough_date")
+        trough_nav = row.get("dd_3y_trough_nav")
+        py_dd = row.get("dd_3y_max_dd_pct")
+
+        peak_col_letter = xl_col_to_name(col_cursor + 1)
+        trough_col_letter = xl_col_to_name(col_cursor + 3)
+
+        if pd.notna(peak_dt) and str(peak_dt).strip():
+            ws_aud.write(r_offset, col_cursor, str(peak_dt), fmts["center"])
+        else:
+            ws_aud.write_blank(r_offset, col_cursor, None, fmts["blank"])
+
+        has_peak = pd.notna(peak_nav) and float(peak_nav) > 0
+        if has_peak:
+            ws_aud.write_number(r_offset, col_cursor + 1, float(peak_nav), fmts["nav"])
+        else:
+            ws_aud.write_blank(r_offset, col_cursor + 1, None, fmts["blank"])
+
+        if pd.notna(trough_dt) and str(trough_dt).strip():
+            ws_aud.write(r_offset, col_cursor + 2, str(trough_dt), fmts["center"])
+        else:
+            ws_aud.write_blank(r_offset, col_cursor + 2, None, fmts["blank"])
+
+        has_trough = pd.notna(trough_nav) and float(trough_nav) > 0
+        if has_trough:
+            ws_aud.write_number(r_offset, col_cursor + 3, float(trough_nav), fmts["nav"])
+        else:
+            ws_aud.write_blank(r_offset, col_cursor + 3, None, fmts["blank"])
+
+        if pd.notna(py_dd):
+            ws_aud.write_number(r_offset, col_cursor + 4, float(py_dd) / 100.0, fmts["pct"])
+        else:
+            ws_aud.write_blank(r_offset, col_cursor + 4, None, fmts["blank"])
+
+        if has_peak and has_trough:
+            dd_formula = f"=({trough_col_letter}{excel_row}/{peak_col_letter}{excel_row})-1"
+            cached_dd = float(py_dd) / 100.0 if pd.notna(py_dd) else None
+            ws_aud.write_formula(r_offset, col_cursor + 5, dd_formula, fmts["formula_pct"], cached_dd)
+        else:
+            ws_aud.write_blank(r_offset, col_cursor + 5, None, fmts["blank"])
+
+    for c_idx, w in enumerate(aud_widths):
+        ws_aud.set_column(c_idx, c_idx, min(max(w, 12), 48))
+    ws_aud.freeze_panes(1, 0)
+    ws_aud.autofilter(0, 0, max(len(audit_df), 1), len(aud_headers) - 1)
+
+    # ------------------------------------------------------------------
+    # Sheet 3: Daily_NAVs (wide matrix, newest to oldest)
+    # ------------------------------------------------------------------
+    ws_nav = wb.add_worksheet("Daily_NAVs")
+    nav_sub = data["nav_history"][data["nav_history"]["scheme_code"].isin(valid_codes)].copy()
+
+    nav_headers = ["NAV_Date"]
+    code_order_present: list[int] = []
+    meta_by_code = metrics_df.set_index("scheme_code").to_dict(orient="index")
+    for code in valid_codes:
+        m = meta_by_code[code]
+        nav_headers.append(f"{m['amc']} - {m['scheme_name']} [{code}]")
+        code_order_present.append(code)
+
+    ws_nav.set_row(0, 32)
+    for c_idx, h in enumerate(nav_headers):
+        ws_nav.write(0, c_idx, h, fmt_header)
+
+    if not nav_sub.empty:
+        pivoted = nav_sub.pivot(index="nav_date", columns="scheme_code", values="nav")
+        pivoted = pivoted.reindex(columns=code_order_present).sort_index(ascending=False)
+
+        date_strs = pivoted.index.strftime("%Y-%m-%d").tolist()
+        nav_fmt_plain = wb.add_format({"font_name": "Calibri", "font_size": 10, "font_color": "#0F172A", "num_format": "#,##0.0000", "align": "right"})
+        date_fmt_plain = wb.add_format({"font_name": "Calibri", "font_size": 10, "font_color": "#0F172A", "align": "center"})
+
+        ws_nav.write_column(1, 0, date_strs, date_fmt_plain)
+        values_mat = pivoted.to_numpy(dtype=float)
+        n_dates = len(date_strs)
+        for c_offset in range(len(code_order_present)):
+            col_vals = values_mat[:, c_offset]
+            excel_col = c_offset + 1
+            for r_idx in range(n_dates):
+                v = col_vals[r_idx]
+                if not np.isnan(v):
+                    ws_nav.write_number(r_idx + 1, excel_col, float(v), nav_fmt_plain)
+
+    ws_nav.set_column(0, 0, 14)
+    for c_idx in range(1, len(nav_headers)):
+        ws_nav.set_column(c_idx, c_idx, min(max(len(nav_headers[c_idx]) // 2 + 12, 22), 36))
+    ws_nav.freeze_panes(1, 1)
+
+    # ------------------------------------------------------------------
+    # Sheet 4: Calendar_Returns (2021 to 2026 YTD)
+    # ------------------------------------------------------------------
+    ws_cal = wb.add_worksheet("Calendar_Returns")
+    cal_spec: list[tuple[str, str, str]] = [
+        ("scheme_code", "Scheme Code", "code"),
+        ("amc", "AMC", "text"),
+        ("scheme_name", "Scheme Name", "text"),
+        ("category", "SEBI Category", "text"),
+        ("ret_2021", "2021", "pct"),
+        ("ret_2022", "2022", "pct"),
+        ("ret_2023", "2023", "pct"),
+        ("ret_2024", "2024", "pct"),
+        ("ret_2025", "2025", "pct"),
+        ("ret_2026_ytd", "2026 YTD", "pct"),
+    ]
+
+    ws_cal.set_row(0, 28)
+    cal_widths = [len(lbl) + 3 for _, lbl, _ in cal_spec]
+    for c_idx, (_, lbl, _) in enumerate(cal_spec):
+        ws_cal.write(0, c_idx, lbl, fmt_header)
+
+    for r_offset, (_, row) in enumerate(cal_df.iterrows(), start=1):
+        ws_cal.set_row(r_offset, 20)
+        fmts = row_fmts[r_offset % 2]
+        for c_idx, (col_key, _, kind) in enumerate(cal_spec):
+            val = row.get(col_key)
+            if kind == "code":
+                ws_cal.write_number(r_offset, c_idx, int(val), fmts["code"])
+            elif kind == "pct":
+                if pd.isna(val):
+                    ws_cal.write_blank(r_offset, c_idx, None, fmts["blank"])
+                else:
+                    ws_cal.write_number(r_offset, c_idx, float(val) / 100.0, fmts["pct"])
+            else:
+                txt = "" if pd.isna(val) else str(val).strip()
+                ws_cal.write(r_offset, c_idx, txt, fmts["text"])
+                cal_widths[c_idx] = max(cal_widths[c_idx], len(txt) + 3)
+
+    for c_idx, w in enumerate(cal_widths):
+        ws_cal.set_column(c_idx, c_idx, min(max(w, 12), 54))
+    ws_cal.freeze_panes(1, 0)
+    ws_cal.autofilter(0, 0, max(len(cal_df), 1), len(cal_spec) - 1)
+
+    wb.close()
     return buffer.getvalue()
 
 
@@ -907,6 +1248,9 @@ def build_screener_table(df: pd.DataFrame, include_factsheet: bool = True) -> tu
         "amc": "AMC",
         "scheme_label": "Scheme",
         "category": "SEBI Category",
+        "ret_1m": "1M (%)",
+        "ret_3m": "3M (%)",
+        "ret_6m": "6M (%)",
         "cagr_1y": "1Y CAGR",
         "cagr_3y": "3Y CAGR",
         "cagr_5y": "5Y CAGR",
@@ -932,6 +1276,9 @@ def build_screener_table(df: pd.DataFrame, include_factsheet: bool = True) -> tu
 
     fmt_map: dict[str, Any] = {
         "Rank": fmt_rank,
+        "1M (%)": fmt_pct,
+        "3M (%)": fmt_pct,
+        "6M (%)": fmt_pct,
         "1Y CAGR": fmt_pct,
         "3Y CAGR": fmt_pct,
         "5Y CAGR": fmt_pct,
@@ -954,23 +1301,26 @@ def build_screener_table(df: pd.DataFrame, include_factsheet: bool = True) -> tu
     )
 
     col_cfg: dict[str, Any] = {
-        "Rank": st.column_config.Column("Rank", width=62),
-        "Tier": st.column_config.Column("Tier", width=118),
-        "AMC": st.column_config.Column("AMC", width=170),
-        "Scheme": st.column_config.Column("Scheme", width=300),
-        "SEBI Category": st.column_config.Column("SEBI Category", width=136),
-        "1Y CAGR": st.column_config.Column("1Y CAGR", width=88),
-        "3Y CAGR": st.column_config.Column("3Y CAGR", width=88),
-        "5Y CAGR": st.column_config.Column("5Y CAGR", width=88),
-        "3Y Roll Mean": st.column_config.Column("3Y Roll Mean", width=110, help="Mean of daily 3Y rolling CAGR over the last 5 years"),
-        "% Beat Cat": st.column_config.Column("% Beat Cat", width=96, help="% of 3Y rolling observations beating the category average"),
-        "Sharpe": st.column_config.Column("Sharpe", width=74),
-        "Sortino": st.column_config.Column("Sortino", width=78),
-        "Max DD 3Y": st.column_config.Column("Max DD 3Y", width=98),
-        "Score": st.column_config.Column("Score", width=72, help="Category-relative composite score (0–100)"),
-        "AUM (₹ Cr)": st.column_config.Column("AUM (₹ Cr)", width=112),
-        "TER": st.column_config.Column("TER", width=74),
-        "Internal Tag": st.column_config.Column("Internal Tag", width=130),
+        "Rank": st.column_config.Column("Rank", width=60),
+        "Tier": st.column_config.Column("Tier", width=116),
+        "AMC": st.column_config.Column("AMC", width=166),
+        "Scheme": st.column_config.Column("Scheme", width=290),
+        "SEBI Category": st.column_config.Column("SEBI Category", width=132),
+        "1M (%)": st.column_config.Column("1M (%)", width=80, help="1-Month simple absolute return"),
+        "3M (%)": st.column_config.Column("3M (%)", width=80, help="3-Month simple absolute return"),
+        "6M (%)": st.column_config.Column("6M (%)", width=80, help="6-Month simple absolute return"),
+        "1Y CAGR": st.column_config.Column("1Y CAGR", width=86),
+        "3Y CAGR": st.column_config.Column("3Y CAGR", width=86),
+        "5Y CAGR": st.column_config.Column("5Y CAGR", width=86),
+        "3Y Roll Mean": st.column_config.Column("3Y Roll Mean", width=108, help="Mean of daily 3Y rolling CAGR over the last 5 years"),
+        "% Beat Cat": st.column_config.Column("% Beat Cat", width=94, help="% of 3Y rolling observations beating the category average"),
+        "Sharpe": st.column_config.Column("Sharpe", width=72),
+        "Sortino": st.column_config.Column("Sortino", width=76),
+        "Max DD 3Y": st.column_config.Column("Max DD 3Y", width=96),
+        "Score": st.column_config.Column("Score", width=70, help="Category-relative composite score (0–100)"),
+        "AUM (₹ Cr)": st.column_config.Column("AUM (₹ Cr)", width=110),
+        "TER": st.column_config.Column("TER", width=72),
+        "Internal Tag": st.column_config.Column("Internal Tag", width=128),
     }
     return styler, {k: v for k, v in col_cfg.items() if k in display_df.columns}
 
@@ -1051,8 +1401,9 @@ def render_tab_screener(
     full_metrics_df: pd.DataFrame,
     category_choice: str,
     all_label: str,
-    selected_amcs: list[str],
     rf_rate: float,
+    db_mtime: float,
+    active_fs: pd.DataFrame,
 ) -> None:
     is_all = category_choice == all_label
     title = "All Categories — Peer Leaderboard" if is_all else f"{category_choice} Leaderboard"
@@ -1063,7 +1414,7 @@ def render_tab_screener(
     )
 
     with st.container(key="card_screener"):
-        head_l, head_r = st.columns([3, 1.1], vertical_alignment="center")
+        head_l, head_r = st.columns([2.4, 1.5], vertical_alignment="center")
         with head_l:
             if not filtered_df.empty and not is_all:
                 ranked = filtered_df[filtered_df["rank_status"] == "Ranked"].sort_values("category_rank")
@@ -1076,13 +1427,22 @@ def render_tab_screener(
                         unsafe_allow_html=True,
                     )
             if not any(has_factsheet_values(filtered_df).values()):
-                st.caption("Upload AUM, TER and internal tags in Data & Methodology to add those columns here.")
+                st.caption("Optional: upload AUM, TER and internal tags in Data & Methodology to include them here.")
         with head_r:
             if not filtered_df.empty:
+                filtered_codes = tuple(filtered_df["scheme_code"].astype(int).tolist())
+                fs_sig = _factsheet_signature(active_fs)
+                safe_slug = (
+                    "all_categories"
+                    if is_all
+                    else category_choice.lower().replace(" ", "_")
+                )
                 st.download_button(
-                    label="Export to Excel",
-                    data=build_excel_export(filtered_df, rf_rate, category_choice, selected_amcs),
-                    file_name=f"mf_screener_{datetime.now().strftime('%Y%m%d')}.xlsx",
+                    label="Export Filtered Funds + Full NAVs (.xlsx)",
+                    data=lambda: build_auditable_excel_workbook(
+                        filtered_codes, rf_rate, db_mtime, fs_sig, active_fs
+                    ),
+                    file_name=f"mf_audit_{safe_slug}_{datetime.now().strftime('%Y%m%d')}.xlsx",
                     mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
                     icon=":material/download:",
                     width="stretch",
@@ -1608,7 +1968,9 @@ def render_tab_comparison(
             ("Latest NAV", lambda r: fmt_nav(r["latest_nav"])),
             ("NAV Date", lambda r: fmt_date(r["latest_nav_date"])),
             ("Track Record", lambda r: f"{float(r['history_years']):.2f} yrs"),
-            ("6M Return", lambda r: fmt_pct(r["ret_6m"])),
+            ("1M (%)", lambda r: fmt_pct(r["ret_1m"])),
+            ("3M (%)", lambda r: fmt_pct(r["ret_3m"])),
+            ("6M (%)", lambda r: fmt_pct(r["ret_6m"])),
             ("1Y CAGR", lambda r: fmt_pct(r["cagr_1y"])),
             ("3Y CAGR", lambda r: fmt_pct(r["cagr_3y"])),
             ("5Y CAGR", lambda r: fmt_pct(r["cagr_5y"])),
@@ -1646,7 +2008,7 @@ def render_tab_comparison(
             comp_df.style.set_properties(subset=["Metric"], **{"font-weight": "600", "color": TEXT}),
             hide_index=True,
             width="stretch",
-            height=table_height(len(comp_df), 860),
+            height=table_height(len(comp_df), 920),
             column_config=cfg,
         )
 
@@ -1669,17 +2031,83 @@ def _blank_factsheet(schemes_df: pd.DataFrame) -> pd.DataFrame:
     )
 
 
-def render_tab_data_methodology(schemes_df: pd.DataFrame, active_fs: pd.DataFrame) -> None:
+def render_tab_data_methodology(
+    schemes_df: pd.DataFrame,
+    full_metrics_df: pd.DataFrame,
+    active_fs: pd.DataFrame,
+    rf_rate: float,
+    db_mtime: float,
+) -> None:
     section_header(
         "Data Management & Methodology",
-        "Merge monthly factsheet data, refresh NAVs from MFapi.in, and review the transparent scoring framework.",
+        "Export the full auditable NAV workbook with live Excel formulas, refresh NAVs from MFapi.in, and inspect the scoring framework.",
     )
 
-    with st.container(key="card_factsheet"):
+    # --- A. Master NAV & Audit Workbook Export ---
+    with st.container(key="card_master_export"):
         card_header(
-            "A. Monthly Factsheet Merge",
-            "Download the pre-filled template, add AUM (₹ Cr), TER (%), internal tags and analyst notes, then upload. "
-            "The Category Screener and Fund Comparison update instantly.",
+            "A. Master NAV & Audit Workbook Export",
+            f"Download a self-contained 4-sheet Excel workbook covering all {len(full_metrics_df)} tracked Direct-Growth schemes, "
+            f"exact lookback dates/NAVs with live Excel verification formulas, complete daily NAV history, and calendar-year returns.",
+        )
+        ex_l, ex_r = st.columns([2.1, 1.5], vertical_alignment="center")
+        with ex_l:
+            st.markdown(
+                """
+                <ul class="gov-list" style="margin-bottom:0;">
+                    <li><strong>Summary_Metrics:</strong> Rank, Tier, 1M / 3M / 6M / 1Y–10Y returns, 3Y rolling stats, volatility, Sharpe, Sortino, Max DD &amp; score.</li>
+                    <li><strong>Calculation_Audit:</strong> Exact Start Date, Start NAV, Calendar Days, Python Output &amp; <strong>live Excel formulas</strong> for every horizon and 3Y Max Drawdown.</li>
+                    <li><strong>Daily_NAVs:</strong> Wide historical daily NAV matrix (newest to oldest) for independent verification.</li>
+                    <li><strong>Calendar_Returns:</strong> Annual returns from 2021 through 2026 YTD.</li>
+                </ul>
+                """,
+                unsafe_allow_html=True,
+            )
+        with ex_r:
+            all_codes = tuple(full_metrics_df["scheme_code"].astype(int).tolist())
+            fs_sig = _factsheet_signature(active_fs)
+            st.download_button(
+                label=f"Export Full {len(full_metrics_df)}-Fund Master NAV & Audit Workbook (.xlsx)",
+                data=lambda: build_auditable_excel_workbook(
+                    all_codes, rf_rate, db_mtime, fs_sig, active_fs
+                ),
+                file_name=f"mf_master_audit_{len(full_metrics_df)}funds_{datetime.now().strftime('%Y%m%d')}.xlsx",
+                mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                type="primary",
+                icon=":material/table_view:",
+                width="stretch",
+            )
+            st.caption(f"Includes Rf = {rf_rate:.1f}% p.a. · Generated on demand and cached for instant repeat downloads.")
+
+    # --- B. Live NAV Refresh ---
+    with st.container(key="card_refresh"):
+        card_header(
+            "B. Live NAV Refresh",
+            "Re-runs the MFapi.in discovery and NAV pipeline (fetch_data.py) and the ranking engine (compute_metrics.py). "
+            "Takes about a minute because requests are politely rate-limited.",
+        )
+        if st.button("Refresh Latest NAVs from MFapi.in", type="secondary", icon=":material/refresh:"):
+            with st.status("Refreshing NAVs and recalculating metrics…", expanded=True) as status:
+                try:
+                    st.write("Step 1 of 3 — Fetching latest NAV histories from MFapi.in")
+                    records = fd.run_pipeline()
+                    st.write(f"Verified {len(records)} active Direct-Growth schemes.")
+                    st.write("Step 2 of 3 — Recomputing returns, audit trail, rolling metrics, risk ratios and ranks")
+                    fm_df, _ = cm.run_metrics_engine(db_path=DB_PATH, rf_rate=cm.DEFAULT_RF_RATE)
+                    st.write(f"Updated metrics & audit records for {len(fm_df)} schemes.")
+                    st.write("Step 3 of 3 — Clearing cache and reloading")
+                    st.cache_data.clear()
+                    status.update(label="Refresh complete", state="complete", expanded=False)
+                    st.rerun()
+                except Exception as exc:  # noqa: BLE001
+                    status.update(label="Refresh failed", state="error")
+                    st.error(f"Pipeline refresh error: {exc}")
+
+    # --- Optional: Monthly AUM / TER Factsheet Upload (tucked in expander) ---
+    with st.expander("Optional: Upload Monthly AUM / TER Factsheet Data"):
+        st.caption(
+            "Download the pre-filled CSV template, add AUM (₹ Cr), TER (%), internal tags and analyst notes, then upload. "
+            "The Category Screener, Fund Comparison, and Excel exports update automatically."
         )
         col_dl, col_up = st.columns([1, 2], gap="large")
         with col_dl:
@@ -1767,29 +2195,9 @@ def render_tab_data_methodology(schemes_df: pd.DataFrame, active_fs: pd.DataFram
                     },
                 )
 
-    with st.container(key="card_refresh"):
-        card_header(
-            "B. Live NAV Refresh",
-            "Re-runs the MFapi.in discovery and NAV pipeline (fetch_data.py) and the ranking engine (compute_metrics.py). "
-            "Takes about a minute because requests are politely rate-limited.",
-        )
-        if st.button("Refresh Latest NAVs from MFapi.in", type="primary", icon=":material/refresh:"):
-            with st.status("Refreshing NAVs and recalculating metrics…", expanded=True) as status:
-                try:
-                    st.write("Step 1 of 3 — Fetching latest NAV histories from MFapi.in")
-                    records = fd.run_pipeline()
-                    st.write(f"Verified {len(records)} active Direct-Growth schemes.")
-                    st.write("Step 2 of 3 — Recomputing returns, rolling metrics, risk ratios and ranks")
-                    fm_df, _ = cm.run_metrics_engine(db_path=DB_PATH, rf_rate=cm.DEFAULT_RF_RATE)
-                    st.write(f"Updated metrics for {len(fm_df)} schemes.")
-                    st.write("Step 3 of 3 — Clearing cache and reloading")
-                    st.cache_data.clear()
-                    status.update(label="Refresh complete", state="complete", expanded=False)
-                    st.rerun()
-                except Exception as exc:  # noqa: BLE001
-                    status.update(label="Refresh failed", state="error")
-                    st.error(f"Pipeline refresh error: {exc}")
+    st.markdown("<div style='height:0.65rem;'></div>", unsafe_allow_html=True)
 
+    # --- C. Scoring Methodology ---
     with st.container(key="card_method"):
         card_header(
             "C. Scoring Methodology",
@@ -1812,15 +2220,15 @@ def render_tab_data_methodology(schemes_df: pd.DataFrame, active_fs: pd.DataFram
         f_col, g_col = st.columns([1.15, 1], gap="large")
         with f_col:
             formulas = [
+                ("Short-term absolute returns (1M, 3M, 6M)",
+                 "Return = ((NAV_end ÷ NAV_start) − 1) × 100",
+                 "Exact 1-, 3-, and 6-month calendar look-backs matched to the nearest prior NAV within a 10-day tolerance."),
                 ("Point-to-point CAGR (1Y, 3Y, 5Y, 10Y)",
                  "CAGR = ((NAV_end ÷ NAV_start) ^ (365.25 ÷ actual_days) − 1) × 100",
-                 "Exact calendar look-back, matched to the nearest prior NAV within a 10-day tolerance. 6M uses a simple absolute return."),
-                ("Annualised volatility",
-                 "σ_ann = stdev(daily returns) × √252 × 100",
-                 "Computed on the trailing 3 years of daily NAVs (minimum 1 year of data)."),
+                 "Annualised geometric return using exact calendar days; independently verified in Calculation_Audit."),
                 ("Sharpe and Sortino ratios",
                  "Sharpe = (R_3Y − Rf) ÷ σ_ann      Sortino = (R_3Y − Rf) ÷ σ_downside",
-                 "Downside deviation uses only daily returns falling below the daily risk-free rate."),
+                 "Annualised volatility uses √252 daily scaling; downside deviation uses only daily returns below daily Rf."),
                 ("Composite score",
                  "Score = 0.30·P(Roll Mean) + 0.25·P(% Beat) + 0.25·P(Sharpe) + 0.20·P(Max DD)",
                  "P(·) is the 0–100 percentile rank within the SEBI category. Rank 1 = highest score."),
@@ -2013,7 +2421,9 @@ def main() -> None:
         ["Category Screener", "Fund House Matrix", "Fund Comparison", "Data & Methodology"]
     )
     with tab_screener:
-        render_tab_screener(filtered_df, metrics_df, category_choice, all_label, selected_amcs, rf_rate)
+        render_tab_screener(
+            filtered_df, metrics_df, category_choice, all_label, rf_rate, db_mtime, active_fs
+        )
     with tab_matrix:
         render_tab_matrix(filtered_df, category_choice, all_label, rf_rate)
     with tab_compare:
@@ -2022,7 +2432,7 @@ def main() -> None:
             filtered_df, data["nav_history"], data["calendar_returns"], rolling_df, cat_avg_df, filter_sig, rf_rate
         )
     with tab_data:
-        render_tab_data_methodology(schemes_df, active_fs)
+        render_tab_data_methodology(schemes_df, metrics_df, active_fs, rf_rate, db_mtime)
 
 
 if __name__ == "__main__":

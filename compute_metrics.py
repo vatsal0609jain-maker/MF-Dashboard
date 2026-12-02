@@ -3,13 +3,14 @@
 Quantitative Mutual Fund Metrics & Category Ranking Engine.
 
 Reads `schemes` and `nav_history` from `mf_data.db`, computes:
-  1. Point-to-point returns (6M absolute; 1Y, 3Y, 5Y, 10Y CAGR)
+  1. Point-to-point returns (1M, 3M, 6M absolute; 1Y, 3Y, 5Y, 10Y CAGR) + exact audit trail
   2. 3-Year daily rolling returns over the trailing 5 years & % beating category average
-  3. Trailing 3-Year risk & downside metrics (Volatility, Sharpe, Sortino, Max Drawdown)
+  3. Trailing 3-Year risk & downside metrics (Volatility, Sharpe, Sortino, Max Drawdown + peak/trough audit)
   4. Calendar-year returns (2021–2025 & 2026 YTD)
   5. Category-relative composite scores (0–100), ranks, and performance tiers
 
-Persists outputs to SQLite (`fund_metrics`, `calendar_returns`) and `metrics_summary.csv`.
+Persists outputs to SQLite (`fund_metrics`, `calendar_returns`, `calculation_audit`)
+and `metrics_summary.csv`.
 All risk-adjusted & ranking functions accept configurable `rf_rate` and `weights` so
 downstream UIs (e.g., Streamlit sliders) can recompute dynamically.
 """
@@ -19,7 +20,7 @@ from __future__ import annotations
 import sqlite3
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Mapping
+from typing import Any, Mapping
 
 import numpy as np
 import pandas as pd
@@ -43,6 +44,17 @@ MIN_RISK_DAYS: int = 365
 MIN_RANK_HISTORY_YEARS: float = 3.0
 
 CALENDAR_YEARS: tuple[int, ...] = (2021, 2022, 2023, 2024, 2025, 2026)
+
+# (horizon_key, metrics_column, calendar_offset, annualize)
+HORIZON_SPECS: tuple[tuple[str, str, pd.DateOffset, bool], ...] = (
+    ("1m", "ret_1m", pd.DateOffset(months=1), False),
+    ("3m", "ret_3m", pd.DateOffset(months=3), False),
+    ("6m", "ret_6m", pd.DateOffset(months=6), False),
+    ("1y", "cagr_1y", pd.DateOffset(years=1), True),
+    ("3y", "cagr_3y", pd.DateOffset(years=3), True),
+    ("5y", "cagr_5y", pd.DateOffset(years=5), True),
+    ("10y", "cagr_10y", pd.DateOffset(years=10), True),
+)
 
 CATEGORY_ORDER: tuple[str, ...] = (
     "Large Cap Fund",
@@ -128,48 +140,51 @@ def _find_prior_nav_index(
 
 
 # ---------------------------------------------------------------------------
-# 1. Point-to-Point Returns
+# 1. Point-to-Point Returns (1M, 3M, 6M Absolute; 1Y, 3Y, 5Y, 10Y CAGR) + Audit
 # ---------------------------------------------------------------------------
 
-def compute_point_to_point_returns(
+def compute_point_to_point_with_audit(
     dates: pd.DatetimeIndex,
     navs: np.ndarray,
     tolerance_days: int = LOOKBACK_TOLERANCE_DAYS,
-) -> dict[str, float]:
+) -> tuple[dict[str, float], dict[str, Any]]:
     """
-    Compute 6M absolute return (%) and 1Y, 3Y, 5Y, 10Y annualized CAGR (%)
-    as of the scheme's latest_nav_date.
+    Compute 1M, 3M, 6M simple absolute returns (%) and 1Y, 3Y, 5Y, 10Y annualized
+    CAGRs (%) as of each scheme's latest_nav_date, along with the full audit trail
+    (start_date, start_nav, actual_days, computed_return_pct) for every horizon.
     """
-    result = {
-        "ret_6m": np.nan,
-        "cagr_1y": np.nan,
-        "cagr_3y": np.nan,
-        "cagr_5y": np.nan,
-        "cagr_10y": np.nan,
+    p2p: dict[str, float] = {col: np.nan for _, col, _, _ in HORIZON_SPECS}
+    audit: dict[str, Any] = {
+        "latest_nav_date": None,
+        "latest_nav": np.nan,
     }
-    if len(dates) < 2:
-        return result
+    for h_key, _, _, _ in HORIZON_SPECS:
+        audit[f"start_date_{h_key}"] = None
+        audit[f"start_nav_{h_key}"] = np.nan
+        audit[f"actual_days_{h_key}"] = np.nan
+        audit[f"return_pct_{h_key}"] = np.nan
 
-    date_days = _to_epoch_days(dates)
+    if len(dates) == 0:
+        return p2p, audit
+
     end_ts = dates[-1]
     end_nav = float(navs[-1])
+    audit["latest_nav_date"] = end_ts.strftime("%Y-%m-%d")
+    audit["latest_nav"] = end_nav
 
-    lookbacks: tuple[tuple[str, pd.DateOffset, bool], ...] = (
-        ("ret_6m", pd.DateOffset(months=6), False),
-        ("cagr_1y", pd.DateOffset(years=1), True),
-        ("cagr_3y", pd.DateOffset(years=3), True),
-        ("cagr_5y", pd.DateOffset(years=5), True),
-        ("cagr_10y", pd.DateOffset(years=10), True),
-    )
+    if len(dates) < 2:
+        return p2p, audit
 
-    for col, offset, annualize in lookbacks:
+    date_days = _to_epoch_days(dates)
+
+    for h_key, col, offset, annualize in HORIZON_SPECS:
         target_ts = end_ts - offset
         idx = _find_prior_nav_index(date_days, target_ts, tolerance_days=tolerance_days)
         if idx is None:
             continue
         start_ts = dates[idx]
         start_nav = float(navs[idx])
-        actual_days = (end_ts - start_ts).days
+        actual_days = int((end_ts - start_ts).days)
         if start_nav <= 0 or actual_days <= 0:
             continue
 
@@ -177,9 +192,28 @@ def compute_point_to_point_returns(
             val = ((end_nav / start_nav) ** (DAYS_PER_YEAR / actual_days) - 1.0) * 100.0
         else:
             val = (end_nav / start_nav - 1.0) * 100.0
-        result[col] = float(val)
 
-    return result
+        val_f = float(val)
+        p2p[col] = val_f
+        audit[f"start_date_{h_key}"] = start_ts.strftime("%Y-%m-%d")
+        audit[f"start_nav_{h_key}"] = start_nav
+        audit[f"actual_days_{h_key}"] = actual_days
+        audit[f"return_pct_{h_key}"] = val_f
+
+    return p2p, audit
+
+
+def compute_point_to_point_returns(
+    dates: pd.DatetimeIndex,
+    navs: np.ndarray,
+    tolerance_days: int = LOOKBACK_TOLERANCE_DAYS,
+) -> dict[str, float]:
+    """
+    Compute 1M, 3M, 6M absolute returns (%) and 1Y, 3Y, 5Y, 10Y annualized CAGR (%)
+    as of the scheme's latest_nav_date.
+    """
+    p2p, _ = compute_point_to_point_with_audit(dates, navs, tolerance_days=tolerance_days)
+    return p2p
 
 
 # ---------------------------------------------------------------------------
@@ -324,20 +358,21 @@ def summarize_rolling_3y(rolling_df: pd.DataFrame) -> pd.DataFrame:
 
 
 # ---------------------------------------------------------------------------
-# 3. Trailing 3-Year Risk & Downside Metrics
+# 3. Trailing 3-Year Risk & Downside Metrics (+ Max Drawdown Peak/Trough Audit)
 # ---------------------------------------------------------------------------
 
-def compute_trailing_3y_risk_metrics(
+def compute_trailing_3y_risk_with_audit(
     dates: pd.DatetimeIndex,
     navs: np.ndarray,
     rf_rate: float = DEFAULT_RF_RATE,
     window_years: int = RISK_WINDOW_YEARS,
     min_days: int = MIN_RISK_DAYS,
     tolerance_days: int = LOOKBACK_TOLERANCE_DAYS,
-) -> dict[str, float]:
+) -> tuple[dict[str, float], dict[str, Any]]:
     """
     Compute trailing 3-year annualized volatility, downside deviation,
-    Sharpe ratio, Sortino ratio, and Max Drawdown (%).
+    Sharpe ratio, Sortino ratio, and Max Drawdown (%), plus exact Peak/Trough
+    dates and NAVs for the 3Y Max Drawdown audit trail.
 
     Requires at least `min_days` (1Y) of calendar history; otherwise returns NaN.
     `rf_rate` is annualized percentage (e.g., 5.9 for 5.9% p.a.).
@@ -350,8 +385,15 @@ def compute_trailing_3y_risk_metrics(
         "sortino_3y": np.nan,
         "max_dd_3y": np.nan,
     }
+    dd_audit: dict[str, Any] = {
+        "dd_3y_peak_date": None,
+        "dd_3y_peak_nav": np.nan,
+        "dd_3y_trough_date": None,
+        "dd_3y_trough_nav": np.nan,
+        "dd_3y_max_dd_pct": np.nan,
+    }
     if len(dates) < 2:
-        return result
+        return result, dd_audit
 
     end_ts = dates[-1]
     date_days = _to_epoch_days(dates)
@@ -369,22 +411,22 @@ def compute_trailing_3y_risk_metrics(
     slice_dates = dates[start_idx:]
     slice_navs = navs[start_idx:]
     if len(slice_dates) < 2:
-        return result
+        return result, dd_audit
     actual_days = (slice_dates[-1] - slice_dates[0]).days
     if actual_days < min_days or len(slice_navs) < 30:
-        return result
+        return result, dd_audit
 
     # Annualized return over this trailing window (equals 3Y CAGR when >= 3Y history)
     start_nav = float(slice_navs[0])
     end_nav = float(slice_navs[-1])
     if start_nav <= 0 or end_nav <= 0:
-        return result
+        return result, dd_audit
     ann_return_pct = ((end_nav / start_nav) ** (DAYS_PER_YEAR / actual_days) - 1.0) * 100.0
 
     # Daily simple returns
     daily_returns = np.diff(slice_navs) / slice_navs[:-1]
     if len(daily_returns) < 2:
-        return result
+        return result, dd_audit
 
     # Annualized volatility (%)
     vol_ann_pct = float(np.std(daily_returns, ddof=1) * np.sqrt(TRADING_DAYS_PER_YEAR) * 100.0)
@@ -400,10 +442,12 @@ def compute_trailing_3y_risk_metrics(
     sharpe = (ann_return_pct - rf_rate) / vol_ann_pct if vol_ann_pct > 0 else np.nan
     sortino = (ann_return_pct - rf_rate) / downside_dev_ann_pct if downside_dev_ann_pct > 0 else np.nan
 
-    # Max Drawdown over trailing 3Y (negative %)
+    # Max Drawdown over trailing 3Y (negative %) + exact peak & trough dates/NAVs
     running_max = np.maximum.accumulate(slice_navs)
     drawdowns_pct = (slice_navs / running_max - 1.0) * 100.0
-    max_dd_pct = float(np.min(drawdowns_pct))
+    trough_pos = int(np.argmin(drawdowns_pct))
+    peak_pos = int(np.argmax(slice_navs[: trough_pos + 1]))
+    max_dd_pct = float(drawdowns_pct[trough_pos])
 
     result.update(
         {
@@ -415,7 +459,39 @@ def compute_trailing_3y_risk_metrics(
             "max_dd_3y": max_dd_pct,
         }
     )
-    return result
+    dd_audit.update(
+        {
+            "dd_3y_peak_date": slice_dates[peak_pos].strftime("%Y-%m-%d"),
+            "dd_3y_peak_nav": float(slice_navs[peak_pos]),
+            "dd_3y_trough_date": slice_dates[trough_pos].strftime("%Y-%m-%d"),
+            "dd_3y_trough_nav": float(slice_navs[trough_pos]),
+            "dd_3y_max_dd_pct": max_dd_pct,
+        }
+    )
+    return result, dd_audit
+
+
+def compute_trailing_3y_risk_metrics(
+    dates: pd.DatetimeIndex,
+    navs: np.ndarray,
+    rf_rate: float = DEFAULT_RF_RATE,
+    window_years: int = RISK_WINDOW_YEARS,
+    min_days: int = MIN_RISK_DAYS,
+    tolerance_days: int = LOOKBACK_TOLERANCE_DAYS,
+) -> dict[str, float]:
+    """
+    Compute trailing 3-year annualized volatility, downside deviation,
+    Sharpe ratio, Sortino ratio, and Max Drawdown (%).
+    """
+    risk, _ = compute_trailing_3y_risk_with_audit(
+        dates,
+        navs,
+        rf_rate=rf_rate,
+        window_years=window_years,
+        min_days=min_days,
+        tolerance_days=tolerance_days,
+    )
+    return risk
 
 
 # ---------------------------------------------------------------------------
@@ -559,18 +635,18 @@ def compute_category_scores_and_ranks(
 
 
 # ---------------------------------------------------------------------------
-# End-to-End Reusable Calculation Function (Supports Dynamic Rf / Weights)
+# End-to-End Reusable Calculation Functions (Supports Dynamic Rf / Weights)
 # ---------------------------------------------------------------------------
 
-def compute_all_metrics(
+def compute_all_metrics_with_audit(
     schemes_df: pd.DataFrame,
     nav_df: pd.DataFrame,
     rf_rate: float = DEFAULT_RF_RATE,
     weights: Mapping[str, float] = DEFAULT_SCORE_WEIGHTS,
-) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, pd.DataFrame]:
     """
-    Compute full `fund_metrics`, `calendar_returns`, and daily `rolling_3y` DataFrames
-    for a given `rf_rate` (% p.a.) and scoring `weights`.
+    Compute full `fund_metrics`, `calendar_returns`, daily `rolling_3y`, and
+    `calculation_audit` DataFrames for a given `rf_rate` (% p.a.) and `weights`.
     """
     rolling_df, _cat_avg_df = compute_rolling_3y_series(schemes_df, nav_df)
     roll_summary_df = summarize_rolling_3y(rolling_df)
@@ -578,6 +654,7 @@ def compute_all_metrics(
     p2p_rows: list[dict[str, float | int]] = []
     risk_rows: list[dict[str, float | int]] = []
     cal_rows: list[dict[str, float | int | str]] = []
+    audit_rows: list[dict[str, Any]] = []
 
     scheme_meta_map = schemes_df.set_index("scheme_code").to_dict(orient="index")
 
@@ -586,11 +663,11 @@ def compute_all_metrics(
         dates = pd.DatetimeIndex(grp["nav_date"])
         navs = grp["nav"].to_numpy(dtype=float)
 
-        p2p = compute_point_to_point_returns(dates, navs)
+        p2p, p2p_audit = compute_point_to_point_with_audit(dates, navs)
         p2p["scheme_code"] = code
         p2p_rows.append(p2p)
 
-        risk = compute_trailing_3y_risk_metrics(dates, navs, rf_rate=rf_rate)
+        risk, dd_audit = compute_trailing_3y_risk_with_audit(dates, navs, rf_rate=rf_rate)
         risk["scheme_code"] = code
         risk_rows.append(risk)
 
@@ -605,9 +682,20 @@ def compute_all_metrics(
         cal_row.update(cal)
         cal_rows.append(cal_row)
 
+        audit_row: dict[str, Any] = {
+            "scheme_code": code,
+            "amc": meta["amc"],
+            "category": meta["category"],
+            "scheme_name": meta["scheme_name"],
+        }
+        audit_row.update(p2p_audit)
+        audit_row.update(dd_audit)
+        audit_rows.append(audit_row)
+
     p2p_df = pd.DataFrame(p2p_rows)
     risk_df = pd.DataFrame(risk_rows)
     calendar_df = pd.DataFrame(cal_rows)
+    audit_df = pd.DataFrame(audit_rows)
 
     fund_metrics_df = (
         schemes_df[
@@ -641,15 +729,28 @@ def compute_all_metrics(
         .reset_index(drop=True)
     )
 
-    # Match calendar_df ordering to fund_metrics_df
+    # Match calendar_df and audit_df ordering to fund_metrics_df
     order_codes = fund_metrics_df["scheme_code"].tolist()
-    calendar_df = (
-        calendar_df.set_index("scheme_code")
-        .loc[order_codes]
-        .reset_index()
-    )
+    calendar_df = calendar_df.set_index("scheme_code").loc[order_codes].reset_index()
+    audit_df = audit_df.set_index("scheme_code").loc[order_codes].reset_index()
 
-    return fund_metrics_df, calendar_df, rolling_df
+    return fund_metrics_df, calendar_df, rolling_df, audit_df
+
+
+def compute_all_metrics(
+    schemes_df: pd.DataFrame,
+    nav_df: pd.DataFrame,
+    rf_rate: float = DEFAULT_RF_RATE,
+    weights: Mapping[str, float] = DEFAULT_SCORE_WEIGHTS,
+) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+    """
+    Compute full `fund_metrics`, `calendar_returns`, and daily `rolling_3y` DataFrames
+    for a given `rf_rate` (% p.a.) and scoring `weights`.
+    """
+    fm, cal, roll, _audit = compute_all_metrics_with_audit(
+        schemes_df, nav_df, rf_rate=rf_rate, weights=weights
+    )
+    return fm, cal, roll
 
 
 # ---------------------------------------------------------------------------
@@ -659,10 +760,14 @@ def compute_all_metrics(
 def save_outputs(
     fund_metrics_df: pd.DataFrame,
     calendar_df: pd.DataFrame,
+    audit_df: pd.DataFrame | None = None,
     db_path: Path = DB_PATH,
     summary_csv: Path = METRICS_SUMMARY_CSV,
 ) -> None:
-    """Save `fund_metrics` and `calendar_returns` to SQLite and export `metrics_summary.csv`."""
+    """
+    Save `fund_metrics`, `calendar_returns`, and `calculation_audit` to SQLite
+    and export `metrics_summary.csv`.
+    """
     computed_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
     fm_out = fund_metrics_df.copy()
@@ -673,7 +778,7 @@ def save_outputs(
 
     # Round float metrics cleanly for readable storage while preserving high precision
     float_cols_2 = [
-        "ret_6m", "cagr_1y", "cagr_3y", "cagr_5y", "cagr_10y",
+        "ret_1m", "ret_3m", "ret_6m", "cagr_1y", "cagr_3y", "cagr_5y", "cagr_10y",
         "roll_3y_mean", "roll_3y_median", "roll_3y_min", "roll_3y_max",
         "roll_3y_beat_cat_pct", "ann_return_3y_window", "volatility_3y",
         "downside_dev_3y", "max_dd_3y", "pct_roll_3y_mean", "pct_roll_3y_beat",
@@ -692,12 +797,24 @@ def save_outputs(
     for c in cal_ret_cols:
         cal_out[c] = cal_out[c].round(2)
 
+    audit_out = None
+    if audit_df is not None:
+        audit_out = audit_df.copy()
+        audit_out["computed_at"] = computed_at
+        # Keep full NAV precision in audit table; round computed returns to 4 decimals for audit reconciliation
+        for c in audit_out.columns:
+            if c.startswith("return_pct_") or c == "dd_3y_max_dd_pct":
+                audit_out[c] = audit_out[c].round(4)
+
     conn = sqlite3.connect(db_path)
     try:
         conn.execute("PRAGMA foreign_keys = ON;")
+        conn.execute("PRAGMA journal_mode = DELETE;")
         with conn:
             fm_out.to_sql("fund_metrics", conn, if_exists="replace", index=False)
             cal_out.to_sql("calendar_returns", conn, if_exists="replace", index=False)
+            if audit_out is not None:
+                audit_out.to_sql("calculation_audit", conn, if_exists="replace", index=False)
             conn.executescript(
                 """
                 CREATE UNIQUE INDEX IF NOT EXISTS idx_fund_metrics_code
@@ -710,18 +827,20 @@ def save_outputs(
                     ON calendar_returns(scheme_code);
                 CREATE INDEX IF NOT EXISTS idx_calendar_returns_cat
                     ON calendar_returns(category);
+                CREATE UNIQUE INDEX IF NOT EXISTS idx_calculation_audit_code
+                    ON calculation_audit(scheme_code);
                 """
             )
     finally:
         conn.close()
 
     # Export combined audit-friendly CSV (fund_metrics + calendar returns)
-    audit_df = fm_out.merge(
+    export_df = fm_out.merge(
         cal_out[["scheme_code"] + cal_ret_cols],
         on="scheme_code",
         how="left",
     )
-    audit_df.to_csv(summary_csv, index=False)
+    export_df.to_csv(summary_csv, index=False)
 
 
 # ---------------------------------------------------------------------------
@@ -735,15 +854,15 @@ def _fmt(val: float | int | None, decimals: int = 2, suffix: str = "") -> str:
 
 
 def print_report(fund_metrics_df: pd.DataFrame) -> None:
-    print("\n" + "=" * 145)
+    print("\n" + "=" * 155)
     print(
         f"QUANTITATIVE METRICS & RANKING ENGINE COMPLETE — "
         f"{len(fund_metrics_df)} schemes processed (Rf = {fund_metrics_df['rf_rate_used'].iloc[0]:.1f}% p.a.)"
     )
-    print("=" * 145)
+    print("=" * 155)
 
     print("\nTOP 3 RANKED SCHEMES BY SEBI CATEGORY")
-    print("-" * 145)
+    print("-" * 155)
 
     for cat in CATEGORY_ORDER:
         cat_df = fund_metrics_df[
@@ -754,20 +873,21 @@ def print_report(fund_metrics_df: pd.DataFrame) -> None:
         n_ranked = len(cat_df)
         print(f"\n[{cat}]  (Ranked: {n_ranked}/{n_total})")
         header = (
-            f"  {'Rank':<4} | {'AMC':<18} | {'Scheme':<48} | {'1Y':>7} | {'3Y':>7} | "
-            f"{'5Y':>7} | {'3Y Roll':>8} | {'Beat%':>6} | {'Sharpe':>6} | {'MaxDD':>7} | {'Score':>6}"
+            f"  {'Rank':<4} | {'AMC':<18} | {'Scheme':<40} | {'1M':>7} | {'3M':>7} | {'6M':>7} | "
+            f"{'1Y':>7} | {'3Y':>7} | {'5Y':>7} | {'3Y Roll':>8} | {'Sharpe':>6} | {'MaxDD':>7} | {'Score':>6}"
         )
         print(header)
         print("  " + "-" * (len(header) - 2))
         for _, row in top3.iterrows():
             short_name = str(row["scheme_name"])
-            if len(short_name) > 48:
-                short_name = short_name[:45] + "..."
+            if len(short_name) > 40:
+                short_name = short_name[:37] + "..."
             print(
-                f"  #{int(row['category_rank']):<3} | {row['amc']:<18} | {short_name:<48} | "
-                f"{_fmt(row['cagr_1y'], 2, '%'):>7} | {_fmt(row['cagr_3y'], 2, '%'):>7} | "
-                f"{_fmt(row['cagr_5y'], 2, '%'):>7} | {_fmt(row['roll_3y_mean'], 2, '%'):>8} | "
-                f"{_fmt(row['roll_3y_beat_cat_pct'], 1, '%'):>6} | {_fmt(row['sharpe_3y'], 2):>6} | "
+                f"  {int(row['category_rank']):<4} | {row['amc']:<18} | {short_name:<40} | "
+                f"{_fmt(row['ret_1m'], 2, '%'):>7} | {_fmt(row['ret_3m'], 2, '%'):>7} | "
+                f"{_fmt(row['ret_6m'], 2, '%'):>7} | {_fmt(row['cagr_1y'], 2, '%'):>7} | "
+                f"{_fmt(row['cagr_3y'], 2, '%'):>7} | {_fmt(row['cagr_5y'], 2, '%'):>7} | "
+                f"{_fmt(row['roll_3y_mean'], 2, '%'):>8} | {_fmt(row['sharpe_3y'], 2):>6} | "
                 f"{_fmt(row['max_dd_3y'], 2, '%'):>7} | {_fmt(row['composite_score'], 1):>6}"
             )
 
@@ -775,24 +895,24 @@ def print_report(fund_metrics_df: pd.DataFrame) -> None:
     new_df = fund_metrics_df[fund_metrics_df["tier"] == "New (<3Y)"].sort_values(
         ["category", "history_years"], ascending=[True, False]
     )
-    print("\n" + "=" * 145)
+    print("\n" + "=" * 155)
     print(f"SCHEMES MARKED 'New (<3Y)' / 'Unranked (<3Y)' ({len(new_df)} schemes)")
-    print("-" * 145)
+    print("-" * 155)
     if new_df.empty:
         print("  None")
     else:
         hdr = (
-            f"  {'Code':<7} | {'AMC':<20} | {'Category':<15} | {'Scheme Name':<52} | "
-            f"{'History':>7} | {'1Y CAGR':>8} | {'Vol 3Y':>7} | {'Tier':<10}"
+            f"  {'Code':<7} | {'AMC':<20} | {'Category':<15} | {'Scheme Name':<46} | "
+            f"{'History':>7} | {'1M':>7} | {'3M':>7} | {'6M':>7} | {'1Y':>7}"
         )
         print(hdr)
         print("  " + "-" * (len(hdr) - 2))
         for _, row in new_df.iterrows():
             print(
                 f"  {int(row['scheme_code']):<7} | {row['amc']:<20} | {row['category']:<15} | "
-                f"{str(row['scheme_name']):<52} | {row['history_years']:>6.2f}y | "
-                f"{_fmt(row['cagr_1y'], 2, '%'):>8} | {_fmt(row['volatility_3y'], 2, '%'):>7} | "
-                f"{row['tier']:<10}"
+                f"{str(row['scheme_name']):<46} | {row['history_years']:>6.2f}y | "
+                f"{_fmt(row['ret_1m'], 2, '%'):>7} | {_fmt(row['ret_3m'], 2, '%'):>7} | "
+                f"{_fmt(row['ret_6m'], 2, '%'):>7} | {_fmt(row['cagr_1y'], 2, '%'):>7}"
             )
     print()
 
@@ -807,10 +927,10 @@ def run_metrics_engine(
     weights: Mapping[str, float] = DEFAULT_SCORE_WEIGHTS,
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
     schemes_df, nav_df = load_data(db_path)
-    fund_metrics_df, calendar_df, _rolling_df = compute_all_metrics(
+    fund_metrics_df, calendar_df, _rolling_df, audit_df = compute_all_metrics_with_audit(
         schemes_df, nav_df, rf_rate=rf_rate, weights=weights
     )
-    save_outputs(fund_metrics_df, calendar_df, db_path=db_path)
+    save_outputs(fund_metrics_df, calendar_df, audit_df=audit_df, db_path=db_path)
     print_report(fund_metrics_df)
     return fund_metrics_df, calendar_df
 
