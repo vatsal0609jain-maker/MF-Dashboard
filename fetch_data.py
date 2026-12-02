@@ -60,6 +60,7 @@ class CategoryConfig:
     name: str
     sebi_category: str
     search_terms: tuple[str, ...]
+    category_regex: str
 
 
 TARGET_AMCS: tuple[AMCConfig, ...] = (
@@ -73,6 +74,13 @@ TARGET_AMCS: tuple[AMCConfig, ...] = (
     AMCConfig("Parag Parikh (PPFAS)", ("Parag Parikh",), ("ppfas", "parag parikh")),
     AMCConfig("DSP", ("DSP",), ("dsp",)),
     AMCConfig("Motilal Oswal", ("Motilal Oswal",), ("motilal oswal",)),
+    AMCConfig("Invesco Mutual Fund", ("Invesco India",), ("invesco",)),
+    AMCConfig("Bandhan Mutual Fund", ("Bandhan",), ("bandhan",)),
+    AMCConfig("Aditya Birla Sun Life (ABSL)", ("Aditya Birla Sun Life",), ("aditya birla",)),
+    AMCConfig("WhiteOak Capital", ("WhiteOak Capital",), ("whiteoak",)),
+    AMCConfig("Tata Mutual Fund", ("Tata",), ("tata",)),
+    AMCConfig("UTI Mutual Fund", ("UTI",), ("uti",)),
+    AMCConfig("Mirae Asset", ("Mirae Asset",), ("mirae asset",)),
 )
 
 TARGET_CATEGORIES: tuple[CategoryConfig, ...] = (
@@ -80,26 +88,49 @@ TARGET_CATEGORIES: tuple[CategoryConfig, ...] = (
         name="Large Cap Fund",
         sebi_category="Equity Scheme - Large Cap Fund",
         search_terms=("Large Cap",),
+        category_regex=r"equity schemes?\s*-\s*large cap fund",
     ),
     CategoryConfig(
         name="Flexi Cap Fund",
         sebi_category="Equity Scheme - Flexi Cap Fund",
         search_terms=("Flexi Cap", "Flexicap"),
+        category_regex=r"equity schemes?\s*-\s*flexi cap fund",
     ),
     CategoryConfig(
         name="Mid Cap Fund",
         sebi_category="Equity Scheme - Mid Cap Fund",
         search_terms=("Mid Cap", "Midcap"),
+        category_regex=r"equity schemes?\s*-\s*mid cap fund",
     ),
     CategoryConfig(
         name="Small Cap Fund",
         sebi_category="Equity Scheme - Small Cap Fund",
         search_terms=("Small Cap", "Smallcap"),
+        category_regex=r"equity schemes?\s*-\s*small cap fund",
     ),
     CategoryConfig(
         name="Multi Cap Fund",
         sebi_category="Equity Scheme - Multi Cap Fund",
         search_terms=("Multi Cap", "Multicap"),
+        category_regex=r"equity schemes?\s*-\s*multi cap fund",
+    ),
+    CategoryConfig(
+        name="Large & Mid Cap Fund",
+        sebi_category="Equity Scheme - Large & Mid Cap Fund",
+        search_terms=("Large & Mid Cap", "Large and Mid Cap", "Large & Midcap", "Large and Midcap"),
+        category_regex=r"equity schemes?\s*-\s*large\s*(?:&|and)\s*mid\s*cap fund",
+    ),
+    CategoryConfig(
+        name="Focused Fund",
+        sebi_category="Equity Scheme - Focused Fund",
+        search_terms=("Focused",),
+        category_regex=r"equity schemes?\s*-\s*focused fund",
+    ),
+    CategoryConfig(
+        name="Multi Asset Allocation Fund",
+        sebi_category="Hybrid Scheme - Multi Asset Allocation",
+        search_terms=("Multi Asset", "Multi-Asset"),
+        category_regex=r"hybrid schemes?\s*-\s*multi asset allocation(?:\s+fund)?",
     ),
 )
 
@@ -120,14 +151,10 @@ EXCLUDED_KEYWORDS: tuple[str, ...] = (
     "payout",
     "reinvestment",
     "bse",
-    "large & mid",
-    "large and mid",
     "mid & small",
     "mid and small",
-    "focused",
     "elss",
     "tax saver",
-    "hybrid",
     "arbitrage",
     "global",
     "overseas",
@@ -136,6 +163,8 @@ EXCLUDED_KEYWORDS: tuple[str, ...] = (
     "close ended",
     "interval",
     "liquid",
+    "passive",
+    "omni",
 )
 
 logging.basicConfig(
@@ -236,10 +265,19 @@ def _normalize_text(text: str) -> str:
     return re.sub(r"\s+", " ", text or "").strip().lower()
 
 
-def _is_excluded_name(scheme_name: str) -> bool:
+def _is_excluded_name(scheme_name: str, category: CategoryConfig | None = None) -> bool:
     name_l = _normalize_text(scheme_name)
     for kw in EXCLUDED_KEYWORDS:
         if kw in name_l:
+            return True
+    if category is not None:
+        if category.name != "Large & Mid Cap Fund" and (
+            "large & mid" in name_l or "large and mid" in name_l
+        ):
+            return True
+        if category.name != "Focused Fund" and "focused" in name_l:
+            return True
+        if category.name != "Multi Asset Allocation Fund" and "multi asset" in name_l:
             return True
     return False
 
@@ -272,8 +310,7 @@ def _matches_amc(meta: dict[str, Any], amc: AMCConfig) -> bool:
 
 def _matches_category(meta: dict[str, Any], category: CategoryConfig) -> bool:
     raw_cat = _normalize_text(str(meta.get("scheme_category", "")))
-    expected_suffix = _normalize_text(category.name)
-    return bool(re.fullmatch(rf"equity schemes?\s*-\s*{re.escape(expected_suffix)}", raw_cat))
+    return bool(re.fullmatch(category.category_regex, raw_cat))
 
 
 def _is_open_ended(meta: dict[str, Any]) -> bool:
@@ -304,7 +341,7 @@ def discover_candidate_codes(
                 name = item.get("schemeName", "")
                 if code is None or not name:
                     continue
-                if _is_excluded_name(name):
+                if _is_excluded_name(name, category):
                     continue
                 raw_matches[int(code)] = name
 

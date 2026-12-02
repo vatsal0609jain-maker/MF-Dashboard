@@ -62,6 +62,9 @@ CATEGORY_ORDER: tuple[str, ...] = (
     "Mid Cap Fund",
     "Small Cap Fund",
     "Multi Cap Fund",
+    "Large & Mid Cap Fund",
+    "Focused Fund",
+    "Multi Asset Allocation Fund",
 )
 
 DEFAULT_SCORE_WEIGHTS: dict[str, float] = {

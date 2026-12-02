@@ -329,7 +329,16 @@ span[data-baseweb="tag"] svg { fill: #0F4C81 !important; }
     border-spacing: 0;
     font-size: 0.85rem;
 }
-.matrix-table th {
+.matrix-table-wide {
+    width: max-content;
+    min-width: 100%;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 0.84rem;
+}
+.matrix-table th,
+.matrix-table-wide th {
     background: #F8FAFC;
     color: #334155;
     font-size: 0.71rem;
@@ -342,14 +351,33 @@ span[data-baseweb="tag"] svg { fill: #0F4C81 !important; }
     white-space: normal;
     line-height: 1.25;
 }
-.matrix-table th:first-child { text-align: left; padding-left: 0.85rem; }
-.matrix-table td {
+.matrix-table th:first-child,
+.matrix-table-wide th:first-child { text-align: left; padding-left: 0.85rem; }
+.matrix-table td,
+.matrix-table-wide td {
     padding: 0.45rem 0.28rem;
     text-align: center;
     border-bottom: 1px solid #E2E8F0;
     vertical-align: middle;
 }
-.matrix-table tr:last-child td { border-bottom: none; }
+.matrix-table tr:last-child td,
+.matrix-table-wide tr:last-child td { border-bottom: none; }
+.matrix-table-wide th:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 3;
+    background: #F8FAFC;
+    border-right: 2px solid #CBD5E1;
+    box-shadow: 2px 0 6px rgba(15, 23, 42, 0.06);
+}
+.matrix-table-wide td.matrix-amc {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    background: #FFFFFF;
+    border-right: 2px solid #CBD5E1;
+    box-shadow: 2px 0 6px rgba(15, 23, 42, 0.06);
+}
 .matrix-amc {
     text-align: left !important;
     padding-left: 0.85rem !important;
@@ -1465,13 +1493,13 @@ def build_auditable_excel_workbook(
 
 
 # ---------------------------------------------------------------------------
-# Fund Profile Modal State Helpers (Reopen-Loop-Free)
+# Fund Profile Modal State Helpers (Reopen-Loop-Free & Fragment-Safe)
 # ---------------------------------------------------------------------------
 
 def _close_fund_profile() -> None:
     """Clear active modal state and reset table selection keys to prevent reopen loops."""
-    st.session_state["active_profile_code"] = None
-    st.session_state["profile_active_manager"] = None
+    st.session_state["active_profile_scheme"] = None
+    st.session_state["active_manager_id"] = None
     st.session_state["profile_last_bar_sector"] = None
     st.session_state["last_sel_screener"] = None
     st.session_state["last_sel_risk"] = None
@@ -1480,9 +1508,20 @@ def _close_fund_profile() -> None:
 
 def _open_fund_profile(scheme_code: int) -> None:
     """Open the Fund Profile modal for `scheme_code` with fresh sector/manager sub-state."""
-    st.session_state["active_profile_code"] = int(scheme_code)
-    st.session_state["profile_active_manager"] = None
+    st.session_state["active_profile_scheme"] = int(scheme_code)
+    st.session_state["active_manager_id"] = None
     st.session_state["profile_last_bar_sector"] = None
+
+
+def _toggle_manager_record(manager_id: str) -> None:
+    """Fragment-safe callback inside @st.dialog — toggles manager card without closing the modal."""
+    cur = st.session_state.get("active_manager_id")
+    st.session_state["active_manager_id"] = None if cur == manager_id else manager_id
+
+
+def _hide_manager_record() -> None:
+    """Fragment-safe callback to collapse the manager record back to the Fund Summary."""
+    st.session_state["active_manager_id"] = None
 
 
 def _handle_table_row_click(event: Any, view_df: pd.DataFrame, state_key: str) -> None:
@@ -1820,7 +1859,10 @@ def render_tab_screener(
             _handle_table_row_click(ev, filtered_df, "last_sel_screener")
 
     with st.expander(f"Browse Full Mutual Fund Universe ({len(full_metrics_df)} Schemes)"):
-        st.caption("Complete tracked universe across all 5 SEBI categories, independent of the filters above.")
+        st.caption(
+            f"Complete tracked universe across all {full_metrics_df['category'].nunique()} SEBI categories, "
+            "independent of the filters above."
+        )
         full_styler, full_cfg = build_screener_table(full_metrics_df, show_category=True)
         st.dataframe(
             full_styler,
@@ -2104,12 +2146,15 @@ def show_fund_profile_dialog(
             unsafe_allow_html=True,
         )
 
-    # --- Section C: Fund Manager Section (In-Place Expandable Record — NO nested dialog) ---
+    # --- Section C: Fund Manager Section (Fragment-Safe In-Place Toggle — NO nested dialog, NO bare st.rerun()) ---
     st.markdown('<div class="profile-sec-hdr">Fund Manager Record</div>', unsafe_allow_html=True)
     manager_ids = [str(m) for m in (profile.get("manager_ids") or []) if str(m) in managers_dict]
 
     if manager_ids:
-        active_mgr_id = st.session_state.get("profile_active_manager")
+        active_mgr_id = st.session_state.get("active_manager_id")
+        if active_mgr_id not in manager_ids:
+            active_mgr_id = None
+
         btn_cols = st.columns(min(len(manager_ids), 3), gap="small")
         for idx, m_id in enumerate(manager_ids):
             mgr = managers_dict[m_id]
@@ -2120,16 +2165,15 @@ def show_fund_profile_dialog(
                 else f"View Fund Manager Record → {mgr['name']}"
             )
             with btn_cols[idx % len(btn_cols)]:
-                if st.button(
+                st.button(
                     btn_label,
                     key=f"mgr_btn_{scheme_code}_{m_id}",
                     type="primary" if is_open else "secondary",
+                    on_click=_toggle_manager_record,
+                    args=(m_id,),
                     width="stretch",
-                ):
-                    st.session_state["profile_active_manager"] = None if is_open else m_id
-                    st.rerun()
+                )
 
-        active_mgr_id = st.session_state.get("profile_active_manager")
         if active_mgr_id and active_mgr_id in managers_dict:
             mgr = managers_dict[active_mgr_id]
             edu_html = "".join(
@@ -2145,7 +2189,7 @@ def show_fund_profile_dialog(
                 for c in (mgr.get("career_history") or [])
             )
 
-            # Find other tracked schemes in fund_profiles.json managed by this manager
+            # Find all other tracked schemes in fund_profiles.json managed by this manager
             other_schemes: list[str] = []
             for p_code, p_obj in profiles_dict.items():
                 if str(p_code) != code_str and active_mgr_id in (p_obj.get("manager_ids") or []):
@@ -2179,13 +2223,21 @@ def show_fund_profile_dialog(
                 """,
                 unsafe_allow_html=True,
             )
+
+            st.markdown("<div style='height:0.45rem;'></div>", unsafe_allow_html=True)
+            st.button(
+                "← Back to Fund Summary (Hide Manager Record)",
+                key=f"hide_mgr_{scheme_code}_{active_mgr_id}",
+                on_click=_hide_manager_record,
+                type="secondary",
+            )
     else:
         st.markdown(
             """
-            <div class="empty-state-box">
-                <div class="empty-state-title">Fund Manager record not yet uploaded for this scheme</div>
-                Link a manager ID in <code>fund_profiles.json</code> and add their credentials in
-                <code>fund_managers.json</code> to display education, investment philosophy, and career history here.
+            <div style="display:inline-flex;align-items:center;gap:0.45rem;padding:0.45rem 0.85rem;
+                        background:#F1F5F9;border:1px solid #CBD5E1;border-radius:8px;
+                        color:#475569;font-size:0.83rem;font-weight:600;margin-top:0.25rem;">
+                Fund Manager profile pending upload
             </div>
             """,
             unsafe_allow_html=True,
@@ -2303,7 +2355,8 @@ def render_tab_matrix(
     if is_all:
         section_header(
             "Fund House Matrix — Best of Every AMC",
-            f"All 5 SEBI equity categories across matching fund houses, scored against category peers (Rf {rf_rate:.1f}% p.a.).",
+            f"All {len(CATEGORY_ORDER)} SEBI categories across matching fund houses, scored against category peers "
+            f"(Rf {rf_rate:.1f}% p.a.). Scroll horizontally to compare all categories; Fund House stays pinned.",
         )
     else:
         section_header(
@@ -2380,15 +2433,15 @@ def render_tab_matrix(
             parts.append("</tbody></table></div>")
             st.markdown("".join(parts), unsafe_allow_html=True)
         else:
-            # All 5 categories mode: responsive fixed layout (19% AMC + 5 x 16.2% = 100%)
+            # All-categories wide mode (8 categories): horizontally scrollable with sticky left Fund House column
             sc_lookup = scorecard_df.set_index("AMC").to_dict(orient="index") if not scorecard_df.empty else {}
             ordered_amcs = scorecard_df["AMC"].tolist() if not scorecard_df.empty else []
             lookup = {(str(r["amc"]), str(r["category"])): r for _, r in filtered_df.iterrows()}
 
             parts = [
-                '<div class="matrix-wrapper"><table class="matrix-table">'
-                '<colgroup><col style="width:19%;">'
-                + "".join('<col style="width:16.2%;">' for _ in CATEGORY_ORDER)
+                '<div class="matrix-wrapper"><table class="matrix-table-wide">'
+                '<colgroup><col style="width:210px;">'
+                + "".join('<col style="width:124px;">' for _ in CATEGORY_ORDER)
                 + "</colgroup><thead><tr><th>Fund House</th>"
             ]
             parts += [f"<th>{html.escape(cat)}</th>" for cat in CATEGORY_ORDER]
@@ -3079,7 +3132,7 @@ def render_header_and_kpis(
     elif category_choice != all_label:
         cat_sub = category_choice
     else:
-        cat_sub = "Large · Flexi · Mid · Small · Multi"
+        cat_sub = f"All {cat_cnt} equity & hybrid categories"
     outperf_sub = f"Within {category_choice}" if category_choice != all_label else "Across selected categories"
 
     kpis = [
@@ -3171,10 +3224,10 @@ def main() -> None:
     with tab_data:
         render_tab_data_methodology(schemes_df, metrics_df, active_fs, rf_rate, db_mtime)
 
-    active_profile_code = st.session_state.get("active_profile_code")
-    if active_profile_code is not None:
+    active_profile_scheme = st.session_state.get("active_profile_scheme")
+    if active_profile_scheme is not None:
         show_fund_profile_dialog(
-            scheme_code=int(active_profile_code),
+            scheme_code=int(active_profile_scheme),
             full_metrics_df=metrics_df,
             profiles_dict=profiles_dict,
             managers_dict=managers_dict,
