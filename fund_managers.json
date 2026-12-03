@@ -1,34 +1,3324 @@
 {
-  "roshi_jain": {
-    "name": "Roshi Jain",
-    "amc": "HDFC",
-    "designation": "Senior Fund Manager – Equities",
-    "managing_since": "2022-07-29",
-    "total_experience_yrs": 21,
+  "aatur_shah": {
+    "name": "Aatur Shah",
+    "amc": "ICICI Prudential",
+    "designation": "Fund Manager",
+    "managing_since": "2025-04-21",
+    "total_experience_yrs": null,
     "education": [
-      "CFA Charterholder (CFA Institute, USA)",
-      "Chartered Accountant (ICAI)",
-      "PGDM (Finance), IIM Ahmedabad"
+      "Chartered Accountant, Chartered Financial Analyst (CFA) and B.Com."
+    ],
+    "experience_summary": "He has over 10 years of experience in ICICI Prudentail AMC as Product Development & Strategy team and Research Analyst.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      120591
+    ],
+    "scheme_tenures": {
+      "120591": {
+        "since": "2025-04-21",
+        "role": "Fund Manager"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/icici-prudential-small-cap-fund-direct-growth"
+  },
+  "abhinav_khandelwal": {
+    "name": "Abhinav Khandelwal",
+    "amc": "Aditya Birla Sun Life (ABSL)",
+    "designation": "Comanage",
+    "managing_since": "2024-10-31",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Khandelwal is Chartered Accountant, B.com"
+    ],
+    "experience_summary": "Prior to joining Aditya Birla Sun Life AMC Ltd he has worked with Mahindra Mutual Fund, Canara Robeco Mutual Fund, Aegon life Insurance Company as Fund Manager, Asian Market Securities as Equity Analyst and Systematix Shares & Stocks as Equity Analyst.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      119556,
+      148921
+    ],
+    "scheme_tenures": {
+      "119556": {
+        "since": "2024-10-31",
+        "role": "Comanage"
+      },
+      "148921": {
+        "since": "2024-10-31",
+        "role": "Comanage"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/birla-sun-life-small-midcap-fund-direct-growth"
+  },
+  "abhinav_sharma": {
+    "name": "Abhinav Sharma",
+    "amc": "Tata Mutual Fund",
+    "designation": "Fund Manager – Primary",
+    "managing_since": "2023-04-05",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Sharma holds B.Tech degree from IIT Kharagpur & PGDCM from IIM Calcutta."
+    ],
+    "experience_summary": "Prior to joining Tata Mutual Fund he has worked with Taurus mutual fund, ING Vysya Life Insurance as Sr. Manager (Investments), Edelweiss Securities as Manager (Research & Investments) & ICICI Lombard General Insurance as Investment Manager.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      119160
+    ],
+    "scheme_tenures": {
+      "119160": {
+        "since": "2023-04-05",
+        "role": "Fund Manager – Primary"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/tata-large-cap-fund-direct-growth"
+  },
+  "abhiroop_mukherjee": {
+    "name": "Abhiroop Mukherjee",
+    "amc": "Motilal Oswal",
+    "designation": "Fund Manager – Debt Component",
+    "managing_since": null,
+    "total_experience_yrs": null,
+    "education": [],
+    "experience_summary": "",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      127042
+    ],
+    "scheme_tenures": {
+      "127042": {
+        "since": null,
+        "role": "Fund Manager – Debt Component"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD",
+    "source_url": "https://groww.in/mutual-funds/motilal-oswal-most-focused-midcap-30-fund-direct-growth"
+  },
+  "abhishek_bisen": {
+    "name": "Abhishek Bisen",
+    "amc": "Kotak Mahindra",
+    "designation": "Fund Manager for debt investment of the Scheme",
+    "managing_since": "2021-09-29",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Bisen is a BA and MBA in Finance."
+    ],
+    "experience_summary": "Prior to joining Kotak AMC, he was working with Securities Trading Corporation Of India Ltd where he was looking at Sales & Trading of Fixed Income Products apart from doing Portfolio Advisory. His earlier assignments also include 2 years of merchant banking experience with a leading merchant banking firm.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      149185,
+      152064
+    ],
+    "scheme_tenures": {
+      "149185": {
+        "since": "2021-09-29",
+        "role": "Fund Manager for debt investment of the Scheme"
+      },
+      "152064": {
+        "since": "2023-08-31",
+        "role": "Fund Manager – Primary"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/kotak-multi-cap-fund-direct-growth"
+  },
+  "abhishek_ghosh": {
+    "name": "Abhishek Ghosh",
+    "amc": "DSP",
+    "designation": "Comanage, Equity and Overseas portion",
+    "managing_since": "2022-09-01",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Ghosh is a MBA Finance, BE (Electronics)"
+    ],
+    "experience_summary": "Prior to joining DSP Mutual Fund, he has worked with Motilal Oswal Securities, IDFC securities Ltd, BNP Paribas, B&K Securities, Edelweiss Securities.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      119071
+    ],
+    "scheme_tenures": {
+      "119071": {
+        "since": "2022-09-01",
+        "role": "Comanage, Equity and Overseas portion"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/dsp-blackrock-small-and-midcap-fund-direct-growth"
+  },
+  "aditya_bagul": {
+    "name": "Aditya Bagul",
+    "amc": "Tata Mutual Fund",
+    "designation": "Fund Manager",
+    "managing_since": "2023-10-03",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Bagul has done B.Com, CA and CFA"
+    ],
+    "experience_summary": "Prior to joining Tata Mutual Fund, he has worked with Axis Capital Ltd., Ambit Capital and Reliance Capital",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      144546
+    ],
+    "scheme_tenures": {
+      "144546": {
+        "since": "2023-10-03",
+        "role": "Fund Manager"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/tata-flexi-cap-fund-direct-growth"
+  },
+  "aditya_khemani": {
+    "name": "Aditya Khemani",
+    "amc": "Invesco Mutual Fund",
+    "designation": "FM 1 - Aditya Khemani - Primary",
+    "managing_since": "2023-11-09",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Khemani has done B.Com (Hons) and PGDM from IIM, Lucknow."
+    ],
+    "experience_summary": "Prior to joining Invesco Mutual Fund, He was associated with Motilal Oswal Mutual Fund, HSBC AMC, SBI Mutual Fund, ICICI Prudential AMC and Morgan Stanley Advantage Services.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      120357,
+      120403,
+      145137,
+      147704
+    ],
+    "scheme_tenures": {
+      "120403": {
+        "since": "2023-11-09",
+        "role": "FM 1 - Aditya Khemani - Primary"
+      },
+      "145137": {
+        "since": "2023-11-09",
+        "role": "Aditya Khemani - Co Fund Manager"
+      },
+      "147704": {
+        "since": null,
+        "role": "Fund Manager – Equity Component"
+      },
+      "120357": {
+        "since": "2023-11-09",
+        "role": "FM 1 - Aditya Khemani - Primary"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/invesco-india-mid-cap-fund-direct-growth"
+  },
+  "aditya_pagaria": {
+    "name": "Aditya Pagaria",
+    "amc": "Axis",
+    "designation": "Fund Manager",
+    "managing_since": "2024-06-01",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Pagaria is a Bachelor in Management Studies and holds a Post Graduate Diploma in Business Management from Institute Of Technology And Management, SK Somaiya College."
+    ],
+    "experience_summary": "Prior to joining Axis AMC he was associated with ICICI Prudential AMC (Nov 2011-Jul 2016) as Fund Manager - Fixed Income Operations.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      120524
+    ],
+    "scheme_tenures": {
+      "120524": {
+        "since": "2024-06-01",
+        "role": "Fund Manager"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/axis-multi-asset-allocation-direct-plan-growth"
+  },
+  "aishwarya_agarwal": {
+    "name": "Aishwarya Agarwal",
+    "amc": "Nippon India",
+    "designation": "FM 1 Primary",
+    "managing_since": null,
+    "total_experience_yrs": null,
+    "education": [],
+    "experience_summary": "",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      118678
+    ],
+    "scheme_tenures": {
+      "118678": {
+        "since": null,
+        "role": "FM 1 Primary"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD",
+    "source_url": "https://groww.in/mutual-funds/nippon-india-vision-large-mid-cap-direct-growth"
+  },
+  "aishwarya_dhar": {
+    "name": "Aishwarya Dhar",
+    "amc": "Parag Parikh (PPFAS)",
+    "designation": "Fund Manager – Debt",
+    "managing_since": "2025-09-01",
+    "total_experience_yrs": null,
+    "education": [
+      "MBA - Finance"
+    ],
+    "experience_summary": "Prior to joining the PPFAS MF, she was associated with TATA AIA Life Insurance Co. Ltd, ManipalCigna Health Insurance Co. Ltd,",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      122639,
+      154155
+    ],
+    "scheme_tenures": {
+      "154155": {
+        "since": "2026-01-19",
+        "role": "Fund Manager – Debt"
+      },
+      "122639": {
+        "since": "2025-09-01",
+        "role": "Fund Manager – Debt"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/parag-parikh-large-cap-fund-direct-growth"
+  },
+  "ajay_khandelwal": {
+    "name": "Ajay Khandelwal",
+    "amc": "Motilal Oswal",
+    "designation": "Fund Manager – Equity Component",
+    "managing_since": "2023-02-06",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Khandelwal is MBA & Bachelor of Engineering."
+    ],
+    "experience_summary": "Prior to joining Motilal Oswal Mutual Fund, he has worked with Canara Robeco Mutual Fund, BOI AXA Mutual Fund, B&K Securities and Infosys.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      152237,
+      152354,
+      152651
+    ],
+    "scheme_tenures": {
+      "152354": {
+        "since": "2023-02-06",
+        "role": "Fund Manager – Equity Component"
+      },
+      "152237": {
+        "since": "2023-12-26",
+        "role": "Fund Manager – Equity Component"
+      },
+      "152651": {
+        "since": null,
+        "role": "Fund Manager – Equity Component"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD",
+    "source_url": "https://groww.in/mutual-funds/motilal-oswal-large-cap-fund-direct-growth"
+  },
+  "ajay_tyagi": {
+    "name": "Ajay Tyagi",
+    "amc": "UTI Mutual Fund",
+    "designation": "Fund Manager – Primary",
+    "managing_since": "2016-01-01",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr Tyagi has done CFA Charterholder from The CFA Institute, USA and Masters in Finance from Delhi University."
+    ],
+    "experience_summary": "He has been working in equity research in UTI since 2000. He has also worked as Assistant Fund Manager in the Offshore Funds division.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      120662
+    ],
+    "scheme_tenures": {
+      "120662": {
+        "since": "2016-01-01",
+        "role": "Fund Manager – Primary"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/uti-equity-fund-direct-growth"
+  },
+  "akash_shah": {
+    "name": "Akash Shah",
+    "amc": "UTI Mutual Fund",
+    "designation": "Assistant Fund Manager",
+    "managing_since": "2026-01-12",
+    "total_experience_yrs": null,
+    "education": [],
+    "experience_summary": "",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      120662
+    ],
+    "scheme_tenures": {
+      "120662": {
+        "since": "2026-01-12",
+        "role": "Assistant Fund Manager"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD",
+    "source_url": "https://groww.in/mutual-funds/uti-equity-fund-direct-growth"
+  },
+  "akhil_kakkar": {
+    "name": "Akhil Kakkar",
+    "amc": "ICICI Prudential",
+    "designation": "Fund Manager",
+    "managing_since": "2024-01-22",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Kakkar is B.Tech (IIT Roorkee) and PGDM (Finance)"
+    ],
+    "experience_summary": "Prior to Joining ICICI Prudential Mutual Fund he has worked with Kotak Mahindra Bank in Debt Capital Markets, SBI Capital Markets in Project Advisory & Structured Finance and Goldman Sachs Services Pvt Ltd as Analyst Developer.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      120334
+    ],
+    "scheme_tenures": {
+      "120334": {
+        "since": "2024-01-22",
+        "role": "Fund Manager"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/icici-prudential-multi-asset-allocation-fund-direct-growth"
+  },
+  "akhil_thakker": {
+    "name": "Akhil Thakker",
+    "amc": "Axis",
+    "designation": "Fund Manager",
+    "managing_since": null,
+    "total_experience_yrs": null,
+    "education": [],
+    "experience_summary": "",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      120524
+    ],
+    "scheme_tenures": {
+      "120524": {
+        "since": null,
+        "role": "Fund Manager"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD",
+    "source_url": "https://groww.in/mutual-funds/axis-multi-asset-allocation-direct-plan-growth"
+  },
+  "amar_kalkundrikar": {
+    "name": "Amar Kalkundrikar",
+    "amc": "HDFC",
+    "designation": "Fund Manager of the scheme",
+    "managing_since": "2025-09-01",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Kalkundrikar has done B.Com, CA, CFA, and MBA from Columbia Business School."
+    ],
+    "experience_summary": "Prior to joining HDFC Asset Management Company Limited, he has worked with Nippon India Mutual Fund, and HDFC AMC. He worked with multiple roles at HDFC MF.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      118950,
+      149368
+    ],
+    "scheme_tenures": {
+      "149368": {
+        "since": "2025-09-01",
+        "role": "Fund Manager of the scheme"
+      },
+      "118950": {
+        "since": "2026-02-01",
+        "role": "Fund Manager of the scheme"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD",
+    "source_url": "https://groww.in/mutual-funds/hdfc-multi-cap-fund-direct-growth"
+  },
+  "amber_singhania": {
+    "name": "Amber Singhania",
+    "amc": "Nippon India",
+    "designation": "Fund Manager – Primary",
+    "managing_since": "2026-03-11",
+    "total_experience_yrs": null,
+    "education": [
+      "MMS Finance (Mumbai University)"
+    ],
+    "experience_summary": "Prior to joining the Nippon India AMC, he was associated with Asian Markets Securities Pvt. Ltd.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      148457
+    ],
+    "scheme_tenures": {
+      "148457": {
+        "since": "2026-03-11",
+        "role": "Fund Manager – Primary"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/nippon-india-multi-asset-allocation-fund-direct-growth"
+  },
+  "amey_sathe": {
+    "name": "Amey Sathe",
+    "amc": "Invesco Mutual Fund",
+    "designation": "Comanage",
+    "managing_since": "2025-11-04",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Sathe is MMS & CFA"
+    ],
+    "experience_summary": "Prior to joining Invesco Mutual Fund he has worked withTATA AMC, JM Financial Institutional Securities Ltd as Assistant Vice President Equity Research, CARE Ratings as Deputy Manager and HDFC Securities in Equity research.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      153047
+    ],
+    "scheme_tenures": {
+      "153047": {
+        "since": "2025-11-04",
+        "role": "Comanage"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/invesco-india-multi-asset-allocation-fund-direct-growth"
+  },
+  "amit_ganatra": {
+    "name": "Amit Ganatra",
+    "amc": "HDFC",
+    "designation": "Fund Manager of the Scheme",
+    "managing_since": "2026-02-01",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Ganatra holds a Commerce degree and is a Charted Accountant. He is also a Chartered Financial Analyst from AIMR."
+    ],
+    "experience_summary": "Prior to joining the HDFC AMC, he has worked with Invesco Asset Management (India) Pvt. Ltd, HDFC Mutual Fund, DBS Cholamandalam AMC Pvt. Ltd. and Fidelity.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      118955
+    ],
+    "scheme_tenures": {
+      "118955": {
+        "since": "2026-02-01",
+        "role": "Fund Manager of the Scheme"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth"
+  },
+  "amit_somani": {
+    "name": "Amit Somani",
+    "amc": "Tata Mutual Fund",
+    "designation": "Assistant Fund Manager",
+    "managing_since": "2026-06-01",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr.Somani is a B.Com, PGDBM and CFA."
+    ],
+    "experience_summary": "Prior to joining Tata Asset Management Ltd in 2010 he has worked with Fidelity Investments Netscribes Pvt. ltd, SPA Capital and Khandwala Securities.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      148053
+    ],
+    "scheme_tenures": {
+      "148053": {
+        "since": "2026-06-01",
+        "role": "Assistant Fund Manager"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/tata-multi-asset-allocation-fund-direct-growth"
+  },
+  "anand_sharma": {
+    "name": "Anand Sharma",
+    "amc": "Tata Mutual Fund",
+    "designation": "Fund Manager – Primary",
+    "managing_since": null,
+    "total_experience_yrs": null,
+    "education": [],
+    "experience_summary": "",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      144546,
+      147757
+    ],
+    "scheme_tenures": {
+      "144546": {
+        "since": null,
+        "role": "Fund Manager – Primary"
+      },
+      "147757": {
+        "since": null,
+        "role": "Fund Manager – Primary"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD",
+    "source_url": "https://groww.in/mutual-funds/tata-flexi-cap-fund-direct-growth"
+  },
+  "anil_bamboli": {
+    "name": "Anil Bamboli",
+    "amc": "HDFC",
+    "designation": "Fund Manager – Debt",
+    "managing_since": "2005-08-17",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Bamboli is a CFA from Association for Investment Management and Research, U.S.A, Masters in Management Studies (Finance) and a Graduate in Cost and Works Accountant from ICWAI."
+    ],
+    "experience_summary": "Prior to joining HDFC AMC he has worked with SBI Fund Management for 11 years.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      119131
+    ],
+    "scheme_tenures": {
+      "119131": {
+        "since": "2005-08-17",
+        "role": "Fund Manager – Debt"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/hdfc-multi-asset-allocation-fund-direct-growth"
+  },
+  "anil_ghelani": {
+    "name": "Anil Ghelani",
+    "amc": "DSP",
+    "designation": "Commodity Portion",
+    "managing_since": "2026-11-01",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Ghelani has done B. Com., CFA & CA"
+    ],
+    "experience_summary": "Prior to joining DSP Mutual Fund he has worked with IL&FS, S. R. Batliboi, V. C. Shah & Co.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      152056
+    ],
+    "scheme_tenures": {
+      "152056": {
+        "since": "2026-11-01",
+        "role": "Commodity Portion"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/dsp-multi-asset-allocation-fund-direct-growth"
+  },
+  "anish_tawakley": {
+    "name": "Anish Tawakley",
+    "amc": "DSP",
+    "designation": "Mr. Anish Tawakley - Primary (Equity and Overseas portion)",
+    "managing_since": "2026-05-16",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Tawakley has done PGDM (MBA) from IIM Bangalore and B. Tech (Mechanical Engineering) from IIT Delhi"
+    ],
+    "experience_summary": "Prior joining to DSP MF, he has worked with ICICI AMC, Barclays India - Equity Research, Credit Suisse India - Equity research - Indian financial services sector,",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      119250
+    ],
+    "scheme_tenures": {
+      "119250": {
+        "since": "2026-05-16",
+        "role": "Mr. Anish Tawakley - Primary (Equity and Overseas portion)"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/dsp-large-cap-fund-direct-growth"
+  },
+  "ankit_jain": {
+    "name": "Ankit Jain",
+    "amc": "Mirae Asset",
+    "designation": "Fund Manager – Primary",
+    "managing_since": "2019-01-31",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Jain is a B.Tech (ICT) and MBA (Finance)."
+    ],
+    "experience_summary": "Prior to joining Mirae Asset Mutual Fund (Sep. 7, 2015) as a Research Analyst he was associated with Equirus Securities Pvt Ltd. and Infosys Ltd. He has more than 5 years of professional experience and his primary responsibility includes Investment Analysis and Fund Management.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      118834,
+      147445,
+      151810
+    ],
+    "scheme_tenures": {
+      "147445": {
+        "since": "2019-07-29",
+        "role": "Fund Manager – Primary"
+      },
+      "151810": {
+        "since": "2023-08-21",
+        "role": "Fund Manager – Primary"
+      },
+      "118834": {
+        "since": "2019-01-31",
+        "role": "Fund Manager"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/mirae-asset-midcap-fund-direct-growth"
+  },
+  "ankit_pande": {
+    "name": "Ankit Pande",
+    "amc": "Quant",
+    "designation": "Co manage",
+    "managing_since": "2020-05-10",
+    "total_experience_yrs": null,
+    "education": [],
+    "experience_summary": "",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      120821,
+      120823,
+      120826,
+      120828,
+      120834,
+      120841,
+      120843,
+      150440
+    ],
+    "scheme_tenures": {
+      "150440": {
+        "since": "2022-08-10",
+        "role": "Co manage"
+      },
+      "120843": {
+        "since": "2020-05-10",
+        "role": "Co manage"
+      },
+      "120841": {
+        "since": "2023-05-10",
+        "role": "Co manage"
+      },
+      "120828": {
+        "since": "2020-05-10",
+        "role": "Co manage"
+      },
+      "120823": {
+        "since": "2020-05-10",
+        "role": "Co manage"
+      },
+      "120826": {
+        "since": "2020-05-10",
+        "role": "Co manage"
+      },
+      "120834": {
+        "since": "2020-05-10",
+        "role": "Co-manage"
+      },
+      "120821": {
+        "since": "2020-05-10",
+        "role": "Co-manage"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD",
+    "source_url": "https://groww.in/mutual-funds/quant-large-cap-fund-direct-growth"
+  },
+  "ankush_sood": {
+    "name": "Ankush Sood",
+    "amc": "Motilal Oswal",
+    "designation": "Fund Manager – International Equity",
+    "managing_since": "2021-08-25",
+    "total_experience_yrs": null,
+    "education": [],
+    "experience_summary": "",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      122389,
+      129046,
+      147704,
+      152237,
+      152354
+    ],
+    "scheme_tenures": {
+      "152354": {
+        "since": "2023-02-06",
+        "role": "Fund Manager – International Equity"
+      },
+      "129046": {
+        "since": "2021-08-25",
+        "role": "Fund Manager – Foreign Securities"
+      },
+      "152237": {
+        "since": "2023-12-26",
+        "role": "Fund Manager – International Equity"
+      },
+      "147704": {
+        "since": "2022-11-07",
+        "role": "Fund Manager – Foreign Securities"
+      },
+      "122389": {
+        "since": "2022-11-07",
+        "role": "Fund Manager – Foreign Securities"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD",
+    "source_url": "https://groww.in/mutual-funds/motilal-oswal-large-cap-fund-direct-growth"
+  },
+  "antariksha_banerjee": {
+    "name": "Antariksha Banerjee",
+    "amc": "ICICI Prudential",
+    "designation": "Fund Manager",
+    "managing_since": "2026-06-15",
+    "total_experience_yrs": null,
+    "education": [
+      "PGDM (MBA) S. P. Jain Institute of Management & Research, Mumbai"
+    ],
+    "experience_summary": "He joined ICICI Prudential AMC, he has been part of the Research team of the AMC.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      120334
+    ],
+    "scheme_tenures": {
+      "120334": {
+        "since": "2026-06-15",
+        "role": "Fund Manager"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/icici-prudential-multi-asset-allocation-fund-direct-growth"
+  },
+  "anup_upadhyay": {
+    "name": "Anup Upadhyay",
+    "amc": "SBI",
+    "designation": "Fund Manager",
+    "managing_since": "2024-12-01",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Upadhyay has done B.Tech, PGDM and CFA"
+    ],
+    "experience_summary": "Prior to joining SBI Mutual Fund, he has worked with TCS",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      119718
+    ],
+    "scheme_tenures": {
+      "119718": {
+        "since": "2024-12-01",
+        "role": "Fund Manager"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/sbi-flexicap-fund-direct-growth"
+  },
+  "aparna_karnik": {
+    "name": "Aparna Karnik",
+    "amc": "DSP",
+    "designation": "Primary Equity",
+    "managing_since": "2023-09-27",
+    "total_experience_yrs": null,
+    "education": [
+      "Ms. Karnik is a Masters in Management Studies."
+    ],
+    "experience_summary": "Prior to joining DSP Mutual Fund, she has worked with CRISIL Ratings.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      152056
+    ],
+    "scheme_tenures": {
+      "152056": {
+        "since": "2023-09-27",
+        "role": "Primary Equity"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/dsp-multi-asset-allocation-fund-direct-growth"
+  },
+  "arun_agarwal": {
+    "name": "Arun Agarwal",
+    "amc": "HDFC",
+    "designation": "Fund Manager – Arbitrage",
+    "managing_since": "2020-08-24",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Agarwal is a B.Com. and Chartered Accountant"
+    ],
+    "experience_summary": "Prior to joining HDFC Asset Management Company Limited, he has worked with SBI Funds Management Pvt. Ltd., ICICI Bank Limited, UTI Asset Management Pvt. Ltd.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      119131
+    ],
+    "scheme_tenures": {
+      "119131": {
+        "since": "2020-08-24",
+        "role": "Fund Manager – Arbitrage"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/hdfc-multi-asset-allocation-fund-direct-growth"
+  },
+  "ashish_agrawal": {
+    "name": "Ashish Agrawal",
+    "amc": "WhiteOak Capital",
+    "designation": "Fund Manager - Arbitrage Transactions",
+    "managing_since": "2025-01-06",
+    "total_experience_yrs": null,
+    "education": [
+      "PGDBM in Finance from Institute of Management Technology, Ghaziabad and Bachelor of Commerce from University of Lucknow"
+    ],
+    "experience_summary": "Prior to joining Whiteoak Capital AMC, he was working with Motilal Owal Asset Management Co. Ltd from 2016 till date. Citigroup Global Markets Ltd from 2010 to 2016",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      150346,
+      150584,
+      150797,
+      151745,
+      152071,
+      152226
+    ],
+    "scheme_tenures": {
+      "150797": {
+        "since": "2025-01-06",
+        "role": "Fund Manager - Arbitrage Transactions"
+      },
+      "150346": {
+        "since": "2025-01-06",
+        "role": "Fund Manager - Arbitrage Transactions"
+      },
+      "150584": {
+        "since": "2025-01-06",
+        "role": "Fund Manager - Arbitrage Transactions"
+      },
+      "152071": {
+        "since": "2025-01-06",
+        "role": "Fund Manager - Arbitrage Transactions"
+      },
+      "152226": {
+        "since": "2025-01-06",
+        "role": "Fund Manager - Arbitrage Transactions"
+      },
+      "151745": {
+        "since": "2025-01-06",
+        "role": "Fund Manager - Arbitrage Transactions"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/whiteoak-capital-large-cap-fund-direct-growth"
+  },
+  "ashish_naik": {
+    "name": "Ashish Naik",
+    "amc": "Axis",
+    "designation": "Fund Manager",
+    "managing_since": "2016-06-22",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Naik is a B.E from Mumbai University and MBA from XLRI, Jamshedpur."
+    ],
+    "experience_summary": "Prior to joining Axis Mutual Fund he was associated with organizations such as Goldman Sachs and has over 7 years of experience as an Equity Analyst.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      120524
+    ],
+    "scheme_tenures": {
+      "120524": {
+        "since": "2016-06-22",
+        "role": "Fund Manager"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/axis-multi-asset-allocation-direct-plan-growth"
+  },
+  "atul_bhole": {
+    "name": "Atul Bhole",
+    "amc": "Kotak Mahindra",
+    "designation": "FM 1 Primary",
+    "managing_since": "2022-01-01",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Bhole is a B.Com (H), Chartered Accountant and MMS."
+    ],
+    "experience_summary": "Prior to joining Kotak Mahindra Mutual Fund he has worked with DSP Mutual Fund Tata Mutual Fund, JP Morgan Services Pvt. Ltd. and SBI Treasury.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      119775
+    ],
+    "scheme_tenures": {
+      "119775": {
+        "since": "2022-01-01",
+        "role": "FM 1 Primary"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/kotak-mid-cap-fund-direct-growth"
+  },
+  "atul_mehra": {
+    "name": "Atul Mehra",
+    "amc": "Motilal Oswal",
+    "designation": "Fund Manager – Equity Component",
+    "managing_since": "2023-02-06",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Mehra has done B.Com, Master's Degree in Accounting and CFA"
+    ],
+    "experience_summary": "Prior to joining Motilal Oswal Mutual Fund, he has worked with Edelweiss Capital Ltd",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      152354,
+      152651
+    ],
+    "scheme_tenures": {
+      "152354": {
+        "since": "2023-02-06",
+        "role": "Fund Manager – Equity Component"
+      },
+      "152651": {
+        "since": "2024-05-28",
+        "role": "Fund Manager – Equity Component"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/motilal-oswal-large-cap-fund-direct-growth"
+  },
+  "ayusha_kumbhat": {
+    "name": "Ayusha Kumbhat",
+    "amc": "Quant",
+    "designation": "Co manage",
+    "managing_since": "2025-02-19",
+    "total_experience_yrs": null,
+    "education": [
+      "CFA Level III, BSc (Hons) in Economics, MSc in Behavioural & Experimental Economics"
+    ],
+    "experience_summary": "She is working with Quant Mutual fund as Research Analyst for the past 15 months, specializing in investment research.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      120821,
+      120823,
+      120826,
+      120828,
+      120834,
+      120841,
+      120843,
+      150440
+    ],
+    "scheme_tenures": {
+      "150440": {
+        "since": "2025-02-19",
+        "role": "Co manage"
+      },
+      "120843": {
+        "since": "2025-02-19",
+        "role": "Fund Manager"
+      },
+      "120841": {
+        "since": "2025-02-19",
+        "role": "Co manage"
+      },
+      "120828": {
+        "since": "2025-02-19",
+        "role": "Fund Manager"
+      },
+      "120823": {
+        "since": "2025-02-19",
+        "role": "Co manage"
+      },
+      "120826": {
+        "since": "2025-02-19",
+        "role": "Co manage"
+      },
+      "120834": {
+        "since": "2025-02-19",
+        "role": "Co-manage"
+      },
+      "120821": {
+        "since": "2025-02-19",
+        "role": "Co-manage"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/quant-large-cap-fund-direct-growth"
+  },
+  "basant_bafna": {
+    "name": "Basant Bafna",
+    "amc": "Mirae Asset",
+    "designation": "Fund Manager – Primary",
+    "managing_since": "2025-12-27",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Bafna has done B.Com, MBA, CS, CA, FRM and CFA"
+    ],
+    "experience_summary": "Prior to joining Mirae Asset Mutual Fund, he has worked with India Exim Bank and Union Bank of India",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      152344
+    ],
+    "scheme_tenures": {
+      "152344": {
+        "since": "2025-12-27",
+        "role": "Fund Manager – Primary"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/mirae-asset-multi-asset-allocation-fund-direct-growth"
+  },
+  "bhagyesh_kagalkar": {
+    "name": "Bhagyesh Kagalkar",
+    "amc": "HDFC",
+    "designation": "Fund Manager for investments in Gold/Silver instruments",
+    "managing_since": "2022-02-02",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Kagalkar is a B.E. (Production) and MMS (Finance)"
+    ],
+    "experience_summary": "Prior to joining HDFC Asset Management Company Limited, he has worked with Dolat Capital Markets Ltd., India Infoline Ltd., Sun Engineering Ltd., Al Ahlia Portfolio Securities Co., IIT Investrust.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      118950,
+      118955,
+      118989,
+      119018,
+      119131,
+      130498,
+      130503,
+      149368
+    ],
+    "scheme_tenures": {
+      "119018": {
+        "since": "2026-08-26",
+        "role": "Fund Manager for investments in Gold/Silver instruments"
+      },
+      "118955": {
+        "since": "2026-08-26",
+        "role": "Fund Manager for investments in Gold/Silver instruments"
+      },
+      "118989": {
+        "since": "2026-08-26",
+        "role": "Fund Manager for investments in Gold/Silver instruments"
+      },
+      "130503": {
+        "since": "2026-08-26",
+        "role": "Fund Manager for investments in Gold/Silver instruments"
+      },
+      "149368": {
+        "since": "2026-08-26",
+        "role": "Fund Manager for investments in Gold/Silver instruments"
+      },
+      "130498": {
+        "since": "2026-08-26",
+        "role": "Fund Manager for investments in Gold/Silver instruments"
+      },
+      "118950": {
+        "since": "2026-08-26",
+        "role": "Fund Manager for investments in Gold/Silver instruments"
+      },
+      "119131": {
+        "since": "2022-02-02",
+        "role": "Fund Manager – Gold"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth"
+  },
+  "bhavik_dave": {
+    "name": "Bhavik Dave",
+    "amc": "Nippon India",
+    "designation": "Assistant Fund Manager",
+    "managing_since": "2024-08-19",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Dave is a BBA and PGDM"
+    ],
+    "experience_summary": "Prior joining to Nippon India Mutual Fund he has worked with Motilal Oswal Securities Limited - Research Associate (Institutional Equities), Crisil Global Analytics Centre - Credit Analyst – US Oil & Gas Sector, Grantham Mayo, Van Otterloo & Co. - Research Associate Internship.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      118632
+    ],
+    "scheme_tenures": {
+      "118632": {
+        "since": "2024-08-19",
+        "role": "Assistant Fund Manager"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/nippon-india-large-cap-fund-direct-growth"
+  },
+  "bhavin_gandhi": {
+    "name": "Bhavin Gandhi",
+    "amc": "DSP",
+    "designation": "Mr. Bhavin Gandhi - Primary",
+    "managing_since": "2024-02-01",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Gandhi has done CFA and CA"
+    ],
+    "experience_summary": "Prior to joining DSP Mutual Fund, he has worked with CRISIL and Batlivala and Karani Securities.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      119076,
+      119096
+    ],
+    "scheme_tenures": {
+      "119076": {
+        "since": "2024-03-01",
+        "role": "Mr. Bhavin Gandhi - Primary"
+      },
+      "119096": {
+        "since": "2024-02-01",
+        "role": "Mr. Bhavin Gandhi - Primary (Equity and Overseas portion)"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/dsp-blackrock-equity-fund-direct-growth"
+  },
+  "bhavin_vithlani": {
+    "name": "Bhavin Vithlani",
+    "amc": "SBI",
+    "designation": "Fund Manager",
+    "managing_since": "2024-04-01",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Vithlani is a MMS (Finance)"
+    ],
+    "experience_summary": "Prior to joining SBI Mutaul Fund, he has worked with Axis Capital Limited and Tower Capital & Securities Private Limited.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      119716
+    ],
+    "scheme_tenures": {
+      "119716": {
+        "since": "2024-04-01",
+        "role": "Fund Manager"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/sbi-mid-cap-direct-plan-growth"
+  },
+  "bhupesh_bameta": {
+    "name": "Bhupesh Bameta",
+    "amc": "Aditya Birla Sun Life (ABSL)",
+    "designation": "Comanage",
+    "managing_since": "2023-01-31",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Bameta has done B.Tech (IIT Kanpur), CFA Charterholder (CFA Institute, USA)"
+    ],
+    "experience_summary": "Prior to joining Aditya Birla Sun Life Mutual Fund as an Analyst, Fixed Income. He was the Head of Research in Forex and Rates Desk at Edelweiss Securities Limited, covering global and Indian forex markets and economies. He was also associated with Quant Capital for 6 years as an Economist and was covering Indian and global economy and markets.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      151307
+    ],
+    "scheme_tenures": {
+      "151307": {
+        "since": "2023-01-31",
+        "role": "Comanage"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/aditya-birla-sun-life-multi-asset-allocation-fund-direct-growth"
+  },
+  "chandraprakash_padiyar": {
+    "name": "Chandraprakash Padiyar",
+    "amc": "Tata Mutual Fund",
+    "designation": "Fund Manager – Primary",
+    "managing_since": "2018-09-03",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Padiyar is CFA & MBA in Finance from Symbiosis Institute of Business Management, Pune."
+    ],
+    "experience_summary": "Prior to joining TATA Mutual Fund he has worked with UTI Mutual fund, Alchemy Capital Management Pvt Ltd.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      119202,
+      145206
+    ],
+    "scheme_tenures": {
+      "145206": {
+        "since": "2018-10-19",
+        "role": "Fund Manager – Primary"
+      },
+      "119202": {
+        "since": "2018-09-03",
+        "role": "Chandraprakash Padiyar - Primary"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/tata-small-cap-fund-direct-growth"
+  },
+  "chirag_dagli": {
+    "name": "Chirag Dagli",
+    "amc": "DSP",
+    "designation": "Mr. Chirag Dagli - Primary (Equity and Overseas portion)",
+    "managing_since": "2024-01-08",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Dagli has done B. COM and Chartered Accountant."
+    ],
+    "experience_summary": "Prior to joining DSP Mutual Fund, he has worked with HDFC AMC, Aviva India Life Insurance Company Ltd., ICICI Securities Ltd., Pioneer Invest Corp, Deutsche Equities, Citigroup Global Markets.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      152310
+    ],
+    "scheme_tenures": {
+      "152310": {
+        "since": "2024-01-08",
+        "role": "Mr. Chirag Dagli - Primary (Equity and Overseas portion)"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/dsp-multi-cap-fund-direct-growth"
+  },
+  "chirag_setalvad": {
+    "name": "Chirag Setalvad",
+    "amc": "HDFC",
+    "designation": "Fund Manager of the scheme",
+    "managing_since": "2013-01-01",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Setalvad is a B. Sc and MBA from University of North Carolina."
+    ],
+    "experience_summary": "Prior to joining HDFC AMC he has worked with New Vernon Advisory Services Ltd., HDFC AMC and ING Barings N.V.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      118989,
+      130503
+    ],
+    "scheme_tenures": {
+      "118989": {
+        "since": "2013-01-01",
+        "role": "Fund Manager of the scheme"
+      },
+      "130503": {
+        "since": "2014-06-28",
+        "role": "Fund Manager of the scheme"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth"
+  },
+  "daylynn_pinto": {
+    "name": "Daylynn Pinto",
+    "amc": "Bandhan Mutual Fund",
+    "designation": "Comanage - Equity Portion",
+    "managing_since": null,
+    "total_experience_yrs": null,
+    "education": [],
+    "experience_summary": "",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      149303
+    ],
+    "scheme_tenures": {
+      "149303": {
+        "since": null,
+        "role": "Comanage - Equity Portion"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD",
+    "source_url": "https://groww.in/mutual-funds/bandhan-multi-cap-fund-direct-growth"
+  },
+  "devang_shah": {
+    "name": "Devang Shah",
+    "amc": "Axis",
+    "designation": "Fund Manager",
+    "managing_since": "2024-04-05",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Shah is B.Com and ACA."
+    ],
+    "experience_summary": "Prior to joining Axis AMC he has worked with ICICI Prudential AMC, Deutsche Asset Management (India) Pvt. Ltd. and Pricewaterhouse Coopers.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      120524
+    ],
+    "scheme_tenures": {
+      "120524": {
+        "since": "2024-04-05",
+        "role": "Fund Manager"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/axis-multi-asset-allocation-direct-plan-growth"
+  },
+  "devender_singal": {
+    "name": "Devender Singal",
+    "amc": "Kotak Mahindra",
+    "designation": "fund manager for equity investment of the scheme",
+    "managing_since": "2021-09-29",
+    "total_experience_yrs": null,
+    "education": [],
+    "experience_summary": "",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      149185
+    ],
+    "scheme_tenures": {
+      "149185": {
+        "since": "2021-09-29",
+        "role": "fund manager for equity investment of the scheme"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD",
+    "source_url": "https://groww.in/mutual-funds/kotak-multi-cap-fund-direct-growth"
+  },
+  "devender_singhal": {
+    "name": "Devender Singhal",
+    "amc": "Kotak Mahindra",
+    "designation": "FM 1 Primary",
+    "managing_since": "2023-08-31",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Singhal has done B.A. (Maths) from Delhi University and PGDM, Finance from Fore School of Management, Delhi."
+    ],
+    "experience_summary": "Prior to joining Kotak Mahindra AMC , he has worked with Kotak Securities Ltd.(July 2007 -- January 2009) ,Religare (February 2006 -- June 2007), Karvy (July 2004 -- January 2006), P N Vijay Financial Services Pvt Ltd(2001 -- 2004) and Dundee Mutual Fund( Summer Trainee ) (May 2000 -- June 2000 ).",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      120164,
+      152064
+    ],
+    "scheme_tenures": {
+      "120164": {
+        "since": "2026-11-02",
+        "role": "FM 1 Primary"
+      },
+      "152064": {
+        "since": "2023-08-31",
+        "role": "Fund Manager – Primary"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/kotak-midcap-fund-direct-growth"
+  },
+  "dhaval_gala": {
+    "name": "Dhaval Gala",
+    "amc": "Aditya Birla Sun Life (ABSL)",
+    "designation": "Comanage",
+    "managing_since": "2024-10-31",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Gala has done BMS from Mithibai College and PGDBM-Finance from N.L.Dalmia Institute of Management Studies & Research."
+    ],
+    "experience_summary": "Prior to joining Aditya Birla Sun Life Mutual Fund, he has worked with B&K Securities( January 2008- February 2011) and J.P.Morgan Chase India Private Ltd ( May 2005-July 2006).",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      151307
+    ],
+    "scheme_tenures": {
+      "151307": {
+        "since": "2024-10-31",
+        "role": "Comanage"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/aditya-birla-sun-life-multi-asset-allocation-fund-direct-growth"
+  },
+  "dhaval_joshi": {
+    "name": "Dhaval Joshi",
+    "amc": "Aditya Birla Sun Life (ABSL)",
+    "designation": "Comanage",
+    "managing_since": "2022-11-21",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Joshi has done B.Com, M.Com. and MBA (Finance)"
+    ],
+    "experience_summary": "Prior to joining Aditya Birla Sun Life Mutual Fund, he was associated with Sundaram Mutual Fund, Emkay Global Financial Services and Asit C Mehta Investment Intermediates Ltd..",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      119556,
+      120564
+    ],
+    "scheme_tenures": {
+      "120564": {
+        "since": "2022-11-21",
+        "role": "Comanage"
+      },
+      "119556": {
+        "since": "2022-11-21",
+        "role": "Comanage"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/birla-sun-life-equity-fund-direct-growth"
+  },
+  "dheeresh_pathak": {
+    "name": "Dheeresh Pathak",
+    "amc": "WhiteOak Capital",
+    "designation": "Assistant Fund Manager - Equity",
+    "managing_since": "2024-04-01",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Pathak has done B.E in Electronics Engineering and a PGDBM from MDI Gurgaon"
+    ],
+    "experience_summary": "Prior to joining WhiteOak Capital Mutual Fund, he has worked with Goldman Sachs",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      150346,
+      150584,
+      150797,
+      151745,
+      152071,
+      152226
+    ],
+    "scheme_tenures": {
+      "150797": {
+        "since": "2024-04-01",
+        "role": "Assistant Fund Manager - Equity"
+      },
+      "150346": {
+        "since": "2024-04-01",
+        "role": "Assistant Fund Manager - Equity"
+      },
+      "150584": {
+        "since": "2024-04-01",
+        "role": "Assistant Fund Manager - Equity"
+      },
+      "152071": {
+        "since": "2024-04-01",
+        "role": "Assistant Fund Manager - Equity"
+      },
+      "152226": {
+        "since": "2024-04-01",
+        "role": "Assistant Fund Manager - Equity"
+      },
+      "151745": {
+        "since": "2024-04-01",
+        "role": "Assistant Fund Manager - Equity"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/whiteoak-capital-large-cap-fund-direct-growth"
+  },
+  "dhrumil_shah": {
+    "name": "Dhrumil Shah",
+    "amc": "Nippon India",
+    "designation": "Fund Manager – Primary",
+    "managing_since": "2021-07-26",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Shah is B.com and C.A"
+    ],
+    "experience_summary": "Prior to joining Nippon India Mutual Fund, he has worked with Birla Sun Life Insurance as AVP Investments, Equity Fund Management and Research and ASK investment Managers as Portfolio Manager, Equity Fund Management and Research.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      149094
+    ],
+    "scheme_tenures": {
+      "149094": {
+        "since": "2021-07-26",
+        "role": "Fund Manager – Primary"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/nippon-india-flexi-cap-fund-direct-growth"
+  },
+  "diipesh_shah": {
+    "name": "Diipesh Shah",
+    "amc": "DSP",
+    "designation": "Commodity Portion",
+    "managing_since": "2026-11-01",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Shah is a B Com, ACA, Candidate of the CFA Program, CFA Institute USA, Level I Cleared"
+    ],
+    "experience_summary": "Prior to joining DSP Mutual Fund, he has worked with JM Financial, Centrum Broking, IDFC Securities, ICICI Securities and IIFL Capital Pte Ltd Singapore.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      152056
+    ],
+    "scheme_tenures": {
+      "152056": {
+        "since": "2026-11-01",
+        "role": "Commodity Portion"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/dsp-multi-asset-allocation-fund-direct-growth"
+  },
+  "dinesh_balachandran": {
+    "name": "Dinesh Balachandran",
+    "amc": "SBI",
+    "designation": "Fund Manager",
+    "managing_since": "2021-10-01",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr.Dinesh is a B.Tech from IIT-B, M.S. from MIT USA and CFA."
+    ],
+    "experience_summary": "Prior to joining SBI Funds Management Pvt. Ltd. he has worked with Fidelity Investments, USA.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      119843
+    ],
+    "scheme_tenures": {
+      "119843": {
+        "since": "2021-10-01",
+        "role": "Fund Manager"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/sbi-magnum-monthly-i-come-plan-floater-direct-growth"
+  },
+  "equity_portion_fm_1_mr_viraj_kulkari_fm_2_mr_daylynn_pinto_and_fm_3_mr_kapil_kankonkar_debt_portion_fm_4_mr_gautam_kaul_foreign_overseas_investment_fm_5_ms_ritika_behera_equity_portion_fm_6_mr_gaurav_satra_equity_portion_and_fm_7_mr_brijesh_shah": {
+    "name": "Equity Portion: FM 1 - Mr. Viraj Kulkari, FM 2- Mr. Daylynn Pinto and FM 3 - Mr. Kapil Kankonkar; Debt Portion: FM 4 - Mr. Gautam Kaul ; Foreign/overseas investment: FM 5 - Ms. Ritika Behera (Equity Portion), FM 6 - Mr. Gaurav Satra (Equity Portion) and FM 7 - Mr. Brijesh Shah",
+    "amc": "Bandhan Mutual Fund",
+    "designation": "FM 1 - Comanage - Equity Portion, FM 2 - Comanage -Equity Portion, FM 3 - Comanage - Equity Portion, FM 4 - Comanage Debt Portion, FM 5 - Comanage - Foreign/overseas investment (Equity), FM 6 - Comanage Foreign/overseas investment (Equity), FM 7 - Comanage Foreign/overseas investment(Debt Portion)",
+    "managing_since": "2024-01-31",
+    "total_experience_yrs": null,
+    "education": [],
+    "experience_summary": "",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      152324
+    ],
+    "scheme_tenures": {
+      "152324": {
+        "since": "2024-01-31",
+        "role": "FM 1 - Comanage - Equity Portion, FM 2 - Comanage -Equity Portion, FM 3 - Comanage - Equity Portion, FM 4 - Comanage Debt Portion, FM 5 - Comanage - Foreign/overseas investment (Equity), FM 6 - Comanage Foreign/overseas investment (Equity), FM 7 - Comanage Foreign/overseas investment(Debt Portion)"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD",
+    "source_url": "https://groww.in/mutual-funds/bandhan-multi-asset-allocation-fund-direct-growth"
+  },
+  "fatema_pacha": {
+    "name": "Fatema Pacha",
+    "amc": "Invesco Mutual Fund",
+    "designation": "Comanage/ Fund Manager - Equity",
+    "managing_since": "2026-07-22",
+    "total_experience_yrs": null,
+    "education": [
+      "Ms. Pacha has done PGDBM (Finance) and BE (Computers)"
+    ],
+    "experience_summary": "Prior to joining Invesco Mutual Fund, she was associated with Mahindra Manulife AMC, ICICI Prudential Life Insurance and UTI Mutual Fund.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      149763
+    ],
+    "scheme_tenures": {
+      "149763": {
+        "since": "2026-07-22",
+        "role": "Comanage/ Fund Manager - Equity"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/invesco-india-flexi-cap-fund-direct-growth"
+  },
+  "gaurav_chikane": {
+    "name": "Gaurav Chikane",
+    "amc": "ICICI Prudential",
+    "designation": "Fund Manager",
+    "managing_since": "2021-08-02",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Chikane is a B.E. (IT) and MBA (Finance)"
+    ],
+    "experience_summary": "Prior to joining the ICICI Prudential Mutual Fund, he has an experience of 6.5 years of trading in commodities.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      120334
+    ],
+    "scheme_tenures": {
+      "120334": {
+        "since": "2021-08-02",
+        "role": "Fund Manager"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/icici-prudential-multi-asset-allocation-fund-direct-growth"
+  },
+  "gaurav_jain": {
+    "name": "Gaurav Jain",
+    "amc": "ICICI Prudential",
+    "designation": "4 - Primary",
+    "managing_since": "2026-02-05",
+    "total_experience_yrs": null,
+    "education": [
+      "B.Com, Chartered Accountant, CFA Level III & Company Secretary"
+    ],
+    "experience_summary": "Prior to joining the ICICI Prudential AMC, he was associated with Nippon AMC and Wipro Ltd.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      120591,
+      120596
+    ],
+    "scheme_tenures": {
+      "120591": {
+        "since": "2026-02-05",
+        "role": "4 - Primary"
+      },
+      "120596": {
+        "since": "2026-06-15",
+        "role": "Fund Manager – Primary"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/icici-prudential-small-cap-fund-direct-growth"
+  },
+  "gaurav_misra": {
+    "name": "Gaurav Misra",
+    "amc": "Mirae Asset",
+    "designation": "Fund Manager – Primary",
+    "managing_since": "2019-01-31",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Misra has done BA ECO (HONS) and MBA, IIM Lucknow"
+    ],
+    "experience_summary": "Mr. Misra has over 24 years of experience in investment management and equity research functions. Prior to joining Mirae Asset Mutual Fund, he has worked as Senior Portfolio Manager with ASK Investment Managers Limited.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      118825,
+      147206
+    ],
+    "scheme_tenures": {
+      "118825": {
+        "since": "2019-01-31",
+        "role": "Fund Manager – Primary"
+      },
+      "147206": {
+        "since": "2019-05-14",
+        "role": "Fund Manager – Primary"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/mirae-asset-large-cap-fund-direct-growth"
+  },
+  "gopal_agarwal": {
+    "name": "Gopal Agarwal",
+    "amc": "HDFC",
+    "designation": "Fund Manager of the scheme",
+    "managing_since": "2020-07-16",
+    "total_experience_yrs": null,
+    "education": [],
+    "experience_summary": "",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      130498
+    ],
+    "scheme_tenures": {
+      "130498": {
+        "since": "2020-07-16",
+        "role": "Fund Manager of the scheme"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD",
+    "source_url": "https://groww.in/mutual-funds/hdfc-large-mid-cap-fund-direct-growth"
+  },
+  "gopal_agrawal": {
+    "name": "Gopal Agrawal",
+    "amc": "HDFC",
+    "designation": "Fund Manager for Overseas Investments",
+    "managing_since": "2026-09-01",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr.Agrawal is a B.E and MBM."
+    ],
+    "experience_summary": "Prior to joining HDFC Mutual Fund he has worked with DSP Mutual Fund, Tata AMC, Mirae Asset Mutual Fund ,SBI Mutual Fund, Kotak Securities, HDFC Securities, IDBI Capital, UTI Securities and IPCL.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      118950,
+      118955,
+      118989,
+      119018,
+      119131,
+      130498,
+      130503,
+      149368
+    ],
+    "scheme_tenures": {
+      "119018": {
+        "since": "2026-09-01",
+        "role": "Fund Manager for Overseas Investments"
+      },
+      "118955": {
+        "since": "2026-09-01",
+        "role": "Fund Manager for Overseas Investments"
+      },
+      "118989": {
+        "since": "2026-09-01",
+        "role": "Fund Manager for Overseas Investments"
+      },
+      "130503": {
+        "since": "2026-09-01",
+        "role": "Fund Manager for Overseas Investments"
+      },
+      "149368": {
+        "since": "2026-09-01",
+        "role": "Fund Manager for Overseas Investments"
+      },
+      "130498": {
+        "since": "2026-09-01",
+        "role": "Fund Manager for Overseas Investments"
+      },
+      "118950": {
+        "since": "2026-09-01",
+        "role": "Fund Manager for Overseas Investments"
+      },
+      "119131": {
+        "since": "2026-09-01",
+        "role": "Fund Manager for Overseas Investments"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD",
+    "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth"
+  },
+  "hardik_shah": {
+    "name": "Hardik Shah",
+    "amc": "Axis",
+    "designation": "Fund Manager",
+    "managing_since": "2024-04-05",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Shah has done B.E. Information Technology and MBA Finance."
+    ],
+    "experience_summary": "Prior to joining Axis Mutual Fund, he has worked with Nippon India Mutual Fund, Quantum Asset Management Company and ICAP India (P) Ltd.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      120524
+    ],
+    "scheme_tenures": {
+      "120524": {
+        "since": "2024-04-05",
+        "role": "Fund Manager"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/axis-multi-asset-allocation-direct-plan-growth"
+  },
+  "harish_krishnan": {
+    "name": "Harish Krishnan",
+    "amc": "Aditya Birla Sun Life (ABSL)",
+    "designation": "Fund Manager – Primary",
+    "managing_since": "2023-11-03",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Krishnan is a Graduate from Government Engineering College Trichur and MBA from IIM Kozhikode"
+    ],
+    "experience_summary": "Prior to joining Aditya Birla Sun Life Mutual Fund, he has also worked at Kotak Mahindra Mutual Fund, Infosys Technologies Ltd in his earlier stint.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      119528,
+      120564
+    ],
+    "scheme_tenures": {
+      "119528": {
+        "since": "2026-01-08",
+        "role": "Fund Manager – Primary"
+      },
+      "120564": {
+        "since": "2023-11-03",
+        "role": "Comanage"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/aditya-birla-sun-life-large-cap-direct-fund-growth"
+  },
+  "harsha_upadhyaya": {
+    "name": "Harsha Upadhyaya",
+    "amc": "Kotak Mahindra",
+    "designation": "FM 1 Primary",
+    "managing_since": "2013-01-01",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Upadhyaya is a B.E (Mechanical) from NIT Suratkal, PGDM from IIM Lucknow and CFA from the CFA Institute, USA."
+    ],
+    "experience_summary": "Prior to joining Kotak Mutual fund he has worked with DSP Mutual Fund and UTI AMC.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      120158,
+      120166
+    ],
+    "scheme_tenures": {
+      "120166": {
+        "since": "2013-01-01",
+        "role": "FM 1 Primary"
+      },
+      "120158": {
+        "since": "2013-01-01",
+        "role": "FM 1 Primary"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/kotak-flexi-cap-fund-direct-growth"
+  },
+  "harshad_borawake": {
+    "name": "Harshad Borawake",
+    "amc": "Mirae Asset",
+    "designation": "Fund Manager – Primary",
+    "managing_since": "2024-01-31",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Borawake is MBA(Finance) & B.E.(Polymers)"
+    ],
+    "experience_summary": "Prior to joining Mirae Asset Mutual Fund, he has worked with Motilal Oswal Securities Ltd. as Vice President and Capmetrics & Risk Solutions Private Ltd. as Research Analyst - Equity.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      152344
+    ],
+    "scheme_tenures": {
+      "152344": {
+        "since": "2024-01-31",
+        "role": "Fund Manager – Primary"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/mirae-asset-multi-asset-allocation-fund-direct-growth"
+  },
+  "harshal_joshi": {
+    "name": "Harshal Joshi",
+    "amc": "Bandhan Mutual Fund",
+    "designation": "equity portion",
+    "managing_since": "2021-11-12",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Joshi is PGDBM from N.L. Dalmia Institute of Management Studies and Research, Mumbai"
+    ],
+    "experience_summary": "Prior to joining Bandhan Mutual Fund (formerly IDFC Mutual Fund) in 2008 he has worked with ICAP India Pvt. Ltd.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      149303,
+      150404
+    ],
+    "scheme_tenures": {
+      "150404": {
+        "since": "2022-08-18",
+        "role": "equity portion"
+      },
+      "149303": {
+        "since": "2021-11-12",
+        "role": "Debt Portion"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/bandhan-mid-cap-fund-direct-growth"
+  },
+  "harshil_suvarnkar": {
+    "name": "Harshil Suvarnkar",
+    "amc": "Aditya Birla Sun Life (ABSL)",
+    "designation": "Comanage",
+    "managing_since": "2021-05-07",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Suvarnkar has doneB.Com, Masters in Management Studies (Finance) and Post Graduate Diploma in Securities Law."
+    ],
+    "experience_summary": "Prior to Joining Aditya Birla Sun Life MF, he has worked with Indiabulls Housing Finance Limited,",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      148921
+    ],
+    "scheme_tenures": {
+      "148921": {
+        "since": "2021-05-07",
+        "role": "Comanage"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/aditya-birla-sun-life-multi-cap-fund-direct-growth"
+  },
+  "hasmukh_vishariya": {
+    "name": "Hasmukh Vishariya",
+    "amc": "Tata Mutual Fund",
+    "designation": "Fund Manager & Research Analyst",
+    "managing_since": "2025-03-01",
+    "total_experience_yrs": null,
+    "education": [
+      "Chartered Accountant"
+    ],
+    "experience_summary": "Prior to joining Tata MF he was associated with Star Union Dai-Ichi Life Insurance Ltd,",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      119160,
+      147757,
+      151232
+    ],
+    "scheme_tenures": {
+      "119160": {
+        "since": "2025-03-01",
+        "role": "Fund Manager & Research Analyst"
+      },
+      "151232": {
+        "since": "2025-03-01",
+        "role": "Fund Manager & Research Analyst"
+      },
+      "147757": {
+        "since": "2025-03-01",
+        "role": "Fund Manager & Research Analyst"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/tata-large-cap-fund-direct-growth"
+  },
+  "hiten_jain": {
+    "name": "Hiten Jain",
+    "amc": "Invesco Mutual Fund",
+    "designation": "Mr. Hiten Jain - Primary",
+    "managing_since": "2022-09-14",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Jain has done BE, CFA and MBA (Finance)"
+    ],
+    "experience_summary": "Prior to joining Invesco India Mutual Fund, he has worked with CRISIL Limited and Dunia Finance LLC Dubai.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      120392,
+      148481
+    ],
+    "scheme_tenures": {
+      "120392": {
+        "since": "2023-12-01",
+        "role": "Mr. Hiten Jain - Primary"
+      },
+      "148481": {
+        "since": "2022-09-14",
+        "role": "Comanage"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/invesco-india-large-cap-fund-direct-growth"
+  },
+  "hiten_shah": {
+    "name": "Hiten Shah",
+    "amc": "Kotak Mahindra",
+    "designation": "Fund Manager – Primary",
+    "managing_since": "2023-08-31",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Shah is a Masters in Management Studies (Finance) from Mumbai University."
+    ],
+    "experience_summary": "Prior to joining Kotak Mahindra Mutual fund, he was associated with Edelweiss Asset Management for more than 8 years as a CoFund manager and Chief dealer in equities segment. He was also associated with Edelweiss securities Ltd. as low risk arbitrage trader for more than 3 years.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      152064
+    ],
+    "scheme_tenures": {
+      "152064": {
+        "since": "2023-08-31",
+        "role": "Fund Manager – Primary"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/kotak-multi-asset-allocation-fund-direct-growth"
+  },
+  "hitesh_das": {
+    "name": "Hitesh Das",
+    "amc": "Axis",
+    "designation": "Comanage/Domestic Equities",
+    "managing_since": "2023-05-26",
+    "total_experience_yrs": null,
+    "education": [],
+    "experience_summary": "",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      145110,
+      149383
+    ],
+    "scheme_tenures": {
+      "149383": {
+        "since": "2023-05-26",
+        "role": "Comanage/Domestic Equities"
+      },
+      "145110": {
+        "since": "2023-08-03",
+        "role": "Comanage/Domestic Equities"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD",
+    "source_url": "https://groww.in/mutual-funds/axis-multicap-fund-direct-growth"
+  },
+  "ihab_dalwai": {
+    "name": "Ihab Dalwai",
+    "amc": "HDFC",
+    "designation": "Fund Manager",
+    "managing_since": "2026-09-11",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Dalwai is a Chartered Accountant."
+    ],
+    "experience_summary": "Prior to joining the HDFC AMC, he was associated with ICICI Prudential AMC.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      119131
+    ],
+    "scheme_tenures": {
+      "119131": {
+        "since": "2026-09-11",
+        "role": "Fund Manager"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/hdfc-multi-asset-allocation-fund-direct-growth"
+  },
+  "jaydeep_bhowal": {
+    "name": "Jaydeep Bhowal",
+    "amc": "UTI Mutual Fund",
+    "designation": "Co manage Debt",
+    "managing_since": "2024-10-01",
+    "total_experience_yrs": null,
+    "education": [
+      "He has done B.Com, CA from ICAI and PGDFM from Welingkar Institute of Management, Mumbai"
+    ],
+    "experience_summary": "He began his career with UTI Mutual Fund in November 2009. He has more than 10 years of experience and had been involved in various roles at UTI. Presently he is working as Dealer in Department of Fund Management - Fixed Income. Prior to joining the AMC he was associated with SJ & A.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      120760
+    ],
+    "scheme_tenures": {
+      "120760": {
+        "since": "2024-10-01",
+        "role": "Co manage Debt"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/uti-wealth-builder-fund-direct-growth"
+  },
+  "jayesh_sundar": {
+    "name": "Jayesh Sundar",
+    "amc": "Axis",
+    "designation": "Comanage/Domestic Equities",
+    "managing_since": "2024-11-04",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Sundar is a Chartered Accountant"
+    ],
+    "experience_summary": "Prior to joining Axis MF, he has worked with Aviva Life Insurance Company, Tata Securities Ltd., Collins Stewart India Pvt. Ltd., IL&FS Investsmart and CRISIL",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      120465
+    ],
+    "scheme_tenures": {
+      "120465": {
+        "since": "2024-11-04",
+        "role": "Comanage/Domestic Equities"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/axis-large-cap-fund-direct-growth"
+  },
+  "jeetendra_khatri": {
+    "name": "Jeetendra Khatri",
+    "amc": "Tata Mutual Fund",
+    "designation": "Fund Manager",
+    "managing_since": "2023-10-03",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Khatri has done Bachelor of Management Studies (B.M.S.) from Sydenham College of Commerce & Economics"
+    ],
+    "experience_summary": "Prior to joining Tata Mutual Fund, he has worked with J.P.Morgan India, Quantum Advisors, ICICI Securities Institutional and Daiwa Capital Markets India",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      145206
+    ],
+    "scheme_tenures": {
+      "145206": {
+        "since": "2023-10-03",
+        "role": "Fund Manager"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/tata-small-cap-fund-direct-growth"
+  },
+  "jeetu_valechha_sonar": {
+    "name": "Jeetu Valechha Sonar",
+    "amc": "Kotak Mahindra",
+    "designation": "Fund Manager – Primary",
+    "managing_since": "2023-08-31",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Sonar is a Post Graduate Diploma in Management in Finance management"
+    ],
+    "experience_summary": "Prior to joining Kotak AMC Limited, he has worked as institutional dealer with Kotak Securities Ltd. and is part of Kotak Group since 2014.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      152064
+    ],
+    "scheme_tenures": {
+      "152064": {
+        "since": "2023-08-31",
+        "role": "Fund Manager – Primary"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/kotak-multi-asset-allocation-fund-direct-growth"
+  },
+  "kamal_gada": {
+    "name": "Kamal Gada",
+    "amc": "UTI Mutual Fund",
+    "designation": "Fund Manager – Co-Fund Manager",
+    "managing_since": "2025-04-08",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Gada is B.com, CA, CS, & CFA"
+    ],
+    "experience_summary": "Prior to joining UTI Mutual Fund he has worked with BPCL as Senior Accounts Officer.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      120662
+    ],
+    "scheme_tenures": {
+      "120662": {
+        "since": "2025-04-08",
+        "role": "Fund Manager – Co-Fund Manager"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/uti-equity-fund-direct-growth"
+  },
+  "kapil_malhotra": {
+    "name": "Kapil Malhotra",
+    "amc": "Tata Mutual Fund",
+    "designation": "Kapil Malhotra - Assistant Fund Manager",
+    "managing_since": "2025-07-01",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr.Malhotra has done B.Sc(Hons.) in Business and Administration and MBA(PGPEM)"
+    ],
+    "experience_summary": "Prior to joining Tata Mutual Fund, he has worked with Trust Financial Consultancy Services Pvt Ltd., Avvanti Advisors Pvt. Ltd.and SHK India Pvt Ltd",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      119202
+    ],
+    "scheme_tenures": {
+      "119202": {
+        "since": "2025-07-01",
+        "role": "Kapil Malhotra - Assistant Fund Manager"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/tata-equity-opportunities-fund-direct-growth"
+  },
+  "karan_mundhra": {
+    "name": "Karan Mundhra",
+    "amc": "DSP",
+    "designation": "Primary Debt Portion",
+    "managing_since": "2026-11-21",
+    "total_experience_yrs": null,
+    "education": [],
+    "experience_summary": "",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      152056
+    ],
+    "scheme_tenures": {
+      "152056": {
+        "since": "2026-11-21",
+        "role": "Primary Debt Portion"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD",
+    "source_url": "https://groww.in/mutual-funds/dsp-multi-asset-allocation-fund-direct-growth"
+  },
+  "karthikraj_lakshmanan": {
+    "name": "Karthikraj Lakshmanan",
+    "amc": "UTI Mutual Fund",
+    "designation": "Primary FM 1",
+    "managing_since": "2022-09-01",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Lakshmanan is Commerce Graduate, PGDBM (from SPJIMR, Mumbai), CA and has cleared CFA Level 3 (US CFAI)."
+    ],
+    "experience_summary": "Prior to joining UTI Mutual Fund, he was associated with Baroda BNP Paribas AMC (Jul 14, 2008), ICICI Prudential AMC as Senior Research Analyst (Mar 9, 2007-Jul 10, 2008), Goldman Sachs Services Pvt. Ltd. as Business Analyst (Apr 3, 2006-Mar 6, 2007) and with ICICI Bank as Management Trainee.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      120656,
+      153515
+    ],
+    "scheme_tenures": {
+      "120656": {
+        "since": "2022-09-01",
+        "role": "Primary FM 1"
+      },
+      "153515": {
+        "since": "2025-05-16",
+        "role": "Fund Manager – Primary"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/uti-unit-scheme-1986-mastershare-direct-growth"
+  },
+  "kinjal_desai": {
+    "name": "Kinjal Desai",
+    "amc": "Nippon India",
+    "designation": "Fund Manager – Primary",
+    "managing_since": "2020-08-07",
+    "total_experience_yrs": null,
+    "education": [
+      "Ms. Desai has done B.A (Economics), MSc. (Economics) and has cleared CFA Level 1"
+    ],
+    "experience_summary": "She has been working with Nippon India Mutual Fund since year, 2012",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      148457
+    ],
+    "scheme_tenures": {
+      "148457": {
+        "since": "2020-08-07",
+        "role": "Fund Manager – Primary"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/nippon-india-multi-asset-allocation-fund-direct-growth"
+  },
+  "kirthi_jain": {
+    "name": "Kirthi Jain",
+    "amc": "Bandhan Mutual Fund",
+    "designation": "Fund Manager",
+    "managing_since": "2023-06-05",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Jain has done CA"
+    ],
+    "experience_summary": "Prior to joining Bandhan Mutual Fund, he was associated with Canara HSBC Life Insurance, Sundaram Mutual Fund and B&K Securities",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      118421,
+      147946
+    ],
+    "scheme_tenures": {
+      "147946": {
+        "since": "2023-06-05",
+        "role": "Fund Manager"
+      },
+      "118421": {
+        "since": "2024-12-02",
+        "role": "Fund Manager"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/bandhan-small-cap-fund-direct-growth"
+  },
+  "krishna_cheemalapati": {
+    "name": "Krishna Cheemalapati",
+    "amc": "Invesco Mutual Fund",
+    "designation": "Comanage",
+    "managing_since": "2025-03-01",
+    "total_experience_yrs": null,
+    "education": [],
+    "experience_summary": "",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      153047
+    ],
+    "scheme_tenures": {
+      "153047": {
+        "since": "2025-03-01",
+        "role": "Comanage"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD",
+    "source_url": "https://groww.in/mutual-funds/invesco-india-multi-asset-allocation-fund-direct-growth"
+  },
+  "krishnaa_n": {
+    "name": "Krishnaa N",
+    "amc": "Axis",
+    "designation": "Foreign Securities",
+    "managing_since": "2024-03-01",
+    "total_experience_yrs": null,
+    "education": [],
+    "experience_summary": "",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      120465,
+      120468,
+      120505,
+      120524,
+      125354,
+      141925,
+      145110
+    ],
+    "scheme_tenures": {
+      "120465": {
+        "since": "2024-03-01",
+        "role": "Foreign Securities"
+      },
+      "141925": {
+        "since": "2024-03-01",
+        "role": "Foreign Securities"
+      },
+      "120505": {
+        "since": "2024-03-01",
+        "role": "Foreign Securities"
+      },
+      "125354": {
+        "since": "2024-03-01",
+        "role": "Fund Manager"
+      },
+      "145110": {
+        "since": "2024-03-01",
+        "role": "Foreign Securities"
+      },
+      "120468": {
+        "since": "2024-03-01",
+        "role": "Foreign Securities"
+      },
+      "120524": {
+        "since": null,
+        "role": "Fund Manager – Foreign Securities"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD",
+    "source_url": "https://groww.in/mutual-funds/axis-large-cap-fund-direct-growth"
+  },
+  "kunal_sangoi": {
+    "name": "Kunal Sangoi",
+    "amc": "Aditya Birla Sun Life (ABSL)",
+    "designation": "Fund Manager – Primary",
+    "managing_since": "2023-03-31",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Sangoi is a B.Com (H) and Chartered Accountant."
+    ],
+    "experience_summary": "Prior to joining Aditya Birla Sun Life AMC he has worked with Edelweiss Financial Services Ltd.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      119564
+    ],
+    "scheme_tenures": {
+      "119564": {
+        "since": "2023-03-31",
+        "role": "Fund Manager – Primary"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/birla-sun-life-top-100-fund-direct-growth"
+  },
+  "lalit_kumar": {
+    "name": "Lalit Kumar",
+    "amc": "ICICI Prudential",
+    "designation": "Fund Manager – Primary",
+    "managing_since": "2022-08-08",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Kumar is a PGDM (IIM) and B.Tech in Electrical Engineering (IIT)."
+    ],
+    "experience_summary": "Prior to joining ICICI Prudential Mutual Fund, he has worked with East Bridge Advisors Pvt. Ltd, Nomura Financial Advisory & Securities, Merrill Lynch and Cypress Semiconductors.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      120381,
+      120596,
+      120599
+    ],
+    "scheme_tenures": {
+      "120381": {
+        "since": "2022-08-08",
+        "role": "Fund Manager – Primary"
+      },
+      "120599": {
+        "since": "2025-08-29",
+        "role": "Fund Manager – Primary"
+      },
+      "120596": {
+        "since": "2026-06-15",
+        "role": "Fund Manager – Primary"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/icici-prudential-mid-cap-direct-plan-growth"
+  },
+  "lokesh_kulthia": {
+    "name": "Lokesh Kulthia",
+    "amc": "UTI Mutual Fund",
+    "designation": "Co manage Equity/ Commodity",
+    "managing_since": "2026-06-19",
+    "total_experience_yrs": null,
+    "education": [
+      "BCom (Hons), MBA (Finance), PGPFM"
+    ],
+    "experience_summary": "Mr. Kulthia is associated with Equity Research team as a Manager since the year 2021. He joined UTI AMC as Assistance Manager at Dept of Sales. He has over 4 years of experience in the field of Research.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      120760
+    ],
+    "scheme_tenures": {
+      "120760": {
+        "since": "2026-06-19",
+        "role": "Co manage Equity/ Commodity"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/uti-wealth-builder-fund-direct-growth"
+  },
+  "manish_banthia": {
+    "name": "Manish Banthia",
+    "amc": "ICICI Prudential",
+    "designation": "Fund Manager",
+    "managing_since": "2024-01-22",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Banthia is B.Com, CA and MBA"
+    ],
+    "experience_summary": "He is associated with ICICI Prudential Asset Management Company since Oct 2005, ICICI Prudential AMC - Fixed Income Investments - Aug 2007 to Oct 2009, ICICI Prudential AMC - New Product Development - Oct 2005 to Jul 2007, Aditya Birla Nuvo Ltd. - From May 2005 to Oct 2005, Aditya Birla Management Corporation Ltd. - From May 2004 to May 2005.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      120334
+    ],
+    "scheme_tenures": {
+      "120334": {
+        "since": "2024-01-22",
+        "role": "Fund Manager"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/icici-prudential-multi-asset-allocation-fund-direct-growth"
+  },
+  "manish_gunwani": {
+    "name": "Manish Gunwani",
+    "amc": "Bandhan Mutual Fund",
+    "designation": "Comanage",
+    "managing_since": "2023-01-28",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Gunwani is a B.Tech. and PGDM."
+    ],
+    "experience_summary": "Prior to joining Bandhan Mutual Fund (formerly IDFC Mutual Fund), he has worked with Nippon India Mutual Fund, ICICI Prudential Mutual Fund as Fund Manager and as Analyst in various organisations: Vicisoft Technologies, Lehman Brothers, Brics Securities , Lucky Securities, SSKI Securities and Prime Securities.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      118419,
+      118421,
+      118424,
+      118479,
+      147946
+    ],
+    "scheme_tenures": {
+      "118479": {
+        "since": "2024-12-02",
+        "role": "Comanage"
+      },
+      "118424": {
+        "since": "2024-01-24",
+        "role": "Fund Manager"
+      },
+      "147946": {
+        "since": "2023-01-28",
+        "role": "Fund Manager"
+      },
+      "118419": {
+        "since": "2024-01-28",
+        "role": "Fund Manager"
+      },
+      "118421": {
+        "since": "2024-12-02",
+        "role": "Fund Manager"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/idfc-equity-fund-direct-growth"
+  },
+  "manish_poddar": {
+    "name": "Manish Poddar",
+    "amc": "Invesco Mutual Fund",
+    "designation": "Comanage",
+    "managing_since": "2025-07-02",
+    "total_experience_yrs": null,
+    "education": [
+      "B.M.S. (Finance), PGDM (Finance), CFA (Cleared level II) - CFA Institute, USA"
+    ],
+    "experience_summary": "Prior to joining the Invesco MF, he was associated with Oswal Asset Management Company Ltd, Nippon India AIF Management Limited",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      120413
+    ],
+    "scheme_tenures": {
+      "120413": {
+        "since": "2025-07-02",
+        "role": "Comanage"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/invesco-india-multi-cap-fund-direct-growth"
+  },
+  "mansi_kariya": {
+    "name": "Mansi Kariya",
+    "amc": "Parag Parikh (PPFAS)",
+    "designation": "Fund Manager – Debt",
+    "managing_since": "2023-12-22",
+    "total_experience_yrs": null,
+    "education": [
+      "Ms. Karia has done B.Com, MS Finance and CFA"
+    ],
+    "experience_summary": "Prior to joining PPFAS AMC, she has worked with Insync and Zacks Investment Research",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      122639
+    ],
+    "scheme_tenures": {
+      "122639": {
+        "since": "2023-12-22",
+        "role": "Fund Manager – Debt"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/parag-parikh-long-term-value-fund-direct-growth"
+  },
+  "mansi_sajeja": {
+    "name": "Mansi Sajeja",
+    "amc": "SBI",
+    "designation": "Fund Manager",
+    "managing_since": "2023-12-01",
+    "total_experience_yrs": null,
+    "education": [
+      "Ms. Sajeja is a CFA and has done Post Graduate Diploma in Business Management."
+    ],
+    "experience_summary": "Prior to joining SBIFMPL, she was Rating Analyst at ICRA Limited.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      119843
+    ],
+    "scheme_tenures": {
+      "119843": {
+        "since": "2023-12-01",
+        "role": "Fund Manager"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/sbi-magnum-monthly-i-come-plan-floater-direct-growth"
+  },
+  "masoomi_jumarvala": {
+    "name": "Masoomi Jumarvala",
+    "amc": "ICICI Prudential",
+    "designation": "Fund Manager",
+    "managing_since": null,
+    "total_experience_yrs": null,
+    "education": [],
+    "experience_summary": "",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      120334
+    ],
+    "scheme_tenures": {
+      "120334": {
+        "since": null,
+        "role": "Fund Manager"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD",
+    "source_url": "https://groww.in/mutual-funds/icici-prudential-multi-asset-allocation-fund-direct-growth"
+  },
+  "mayank_hyanki": {
+    "name": "Mayank Hyanki",
+    "amc": "Axis",
+    "designation": "Comanage/Domestic Equities",
+    "managing_since": "2023-08-03",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Hyanki has done B.Tech and PGDM, Finance"
+    ],
+    "experience_summary": "Prior to joining Axis Mutual Fund, he has worked with Reliance, Birla Sun Life Asset Management Company Ltd and ING Investment Management (I) Pvt Ltd",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      125354,
+      145110
+    ],
+    "scheme_tenures": {
+      "125354": {
+        "since": "2023-08-03",
+        "role": "Comanage/Domestic Equities"
+      },
+      "145110": {
+        "since": "2026-07-03",
+        "role": "Comanage"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/axis-small-cap-fund-direct-growth"
+  },
+  "meenakshi_dawar": {
+    "name": "Meenakshi Dawar",
+    "amc": "Nippon India",
+    "designation": "Fund Manager – Primary",
+    "managing_since": "2023-01-01",
+    "total_experience_yrs": null,
+    "education": [
+      "Ms. Dawar is a B.Tech from IGIT New Delhi and PGDM from IIM Ahmedabad."
+    ],
+    "experience_summary": "Prior to joining Nippon India Mutual Fund had worked with IDFC Mutual Fund. She has worked in institutional equities sales and research division on sell side.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      149094
+    ],
+    "scheme_tenures": {
+      "149094": {
+        "since": "2023-01-01",
+        "role": "Fund Manager – Primary"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/nippon-india-flexi-cap-fund-direct-growth"
+  },
+  "meeta_shetty": {
+    "name": "Meeta Shetty",
+    "amc": "Tata Mutual Fund",
+    "designation": "Primary Equity",
+    "managing_since": "2025-01-27",
+    "total_experience_yrs": null,
+    "education": [
+      "Ms. Shetty is Bachelor in Economics and CFA Charterholder"
+    ],
+    "experience_summary": "Prior to joining TATA Mutual Fund, she has worked with Kotak Securities, HDFC Securities, AMSEC(Asian Market Securities), Dalal & Broacha Stock Broking and karvey Stock Broking.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      151232
+    ],
+    "scheme_tenures": {
+      "151232": {
+        "since": "2025-01-27",
+        "role": "Primary Equity"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/tata-multicap-fund-direct-growth"
+  },
+  "murthy_nagarajan": {
+    "name": "Murthy Nagarajan",
+    "amc": "Tata Mutual Fund",
+    "designation": "Primary Debt",
+    "managing_since": "2020-02-14",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Nagarajan is a M.Com, ICWA and PGPMS."
+    ],
+    "experience_summary": "Prior to joining Tata AMC he has worked with Quantum AMC as head fixed income, Mirae Asset Global Investment India Ltd..",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      148053,
+      151232
+    ],
+    "scheme_tenures": {
+      "151232": {
+        "since": "2023-01-16",
+        "role": "Primary Debt"
+      },
+      "148053": {
+        "since": "2020-02-14",
+        "role": "Fund Manager – Primary"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/tata-multicap-fund-direct-growth"
+  },
+  "nandita_menezes": {
+    "name": "Nandita Menezes",
+    "amc": "HDFC",
+    "designation": "Fund Manager – Arbitrage",
+    "managing_since": "2025-03-29",
+    "total_experience_yrs": null,
+    "education": [
+      "CA (ICAI, INDIA), B.Com (University of Mumbai)"
+    ],
+    "experience_summary": "Prior to joining HDFC AMC, she was associated with S.V. Ghatalia & Associates LLP.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      119131
+    ],
+    "scheme_tenures": {
+      "119131": {
+        "since": "2025-03-29",
+        "role": "Fund Manager – Arbitrage"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/hdfc-multi-asset-allocation-fund-direct-growth"
+  },
+  "neelesh_surana": {
+    "name": "Neelesh Surana",
+    "amc": "Mirae Asset",
+    "designation": "Fund Manager – Primary",
+    "managing_since": "2010-07-09",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Surana is B.E (Mechanical) and MBA in Finance."
+    ],
+    "experience_summary": "Prior to joining Mirae Asset AMC he has worked with ASK Investment Managers Pvt Ltd.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      118834
+    ],
+    "scheme_tenures": {
+      "118834": {
+        "since": "2010-07-09",
+        "role": "Fund Manager – Primary"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/mirae-asset-large-midcap-fund-direct-growth"
+  },
+  "niket_shah": {
+    "name": "Niket Shah",
+    "amc": "Motilal Oswal",
+    "designation": "Fund Manager – Equity Component",
+    "managing_since": "2020-01-07",
+    "total_experience_yrs": null,
+    "education": [],
+    "experience_summary": "",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      127042,
+      129046,
+      152237,
+      152354,
+      152651
+    ],
+    "scheme_tenures": {
+      "152354": {
+        "since": "2023-02-06",
+        "role": "Fund Manager – Equity Component"
+      },
+      "129046": {
+        "since": null,
+        "role": "Fund Manager"
+      },
+      "127042": {
+        "since": "2020-01-07",
+        "role": "Fund Manager – Equity Component"
+      },
+      "152237": {
+        "since": "2023-12-26",
+        "role": "Fund Manager – Equity Component"
+      },
+      "152651": {
+        "since": null,
+        "role": "Fund Manager – Equity Component"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD",
+    "source_url": "https://groww.in/mutual-funds/motilal-oswal-large-cap-fund-direct-growth"
+  },
+  "nilesh_aiya": {
+    "name": "Nilesh Aiya",
+    "amc": "DSP",
+    "designation": "Comanage",
+    "managing_since": "2025-09-01",
+    "total_experience_yrs": null,
+    "education": [
+      "Chartered Accountant"
+    ],
+    "experience_summary": "Prior to joining the DSP AMC, he was associated with Edelweiss Securities Ltd, KPMG.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      119218
+    ],
+    "scheme_tenures": {
+      "119218": {
+        "since": "2025-09-01",
+        "role": "Comanage"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/dsp-large-mid-cap-fund-direct-plan-growth"
+  },
+  "nitin_arora": {
+    "name": "Nitin Arora",
+    "amc": "Axis",
+    "designation": "Comanage/Domestic Equities",
+    "managing_since": "2023-05-26",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Arora has done M.Sc in Finance and Investments"
+    ],
+    "experience_summary": "Prior to joining Axis Mutual Fund, he has worked with Aviva Life Insurance Company India Ltd., Emkay Global Financial Services Ltd., Nirmal Bang Institutional Equities Ltd. and Bloomberg UTV Ltd..",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      120505,
+      149383
+    ],
+    "scheme_tenures": {
+      "120505": {
+        "since": "2023-08-03",
+        "role": "Comanage/Domestic Equities"
+      },
+      "149383": {
+        "since": "2023-05-26",
+        "role": "Comanage/Domestic Equities"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/axis-midcap-fund-direct-growth"
+  },
+  "nitin_jain": {
+    "name": "Nitin Jain",
+    "amc": "UTI Mutual Fund",
+    "designation": "Primary FM 1",
+    "managing_since": "2024-10-01",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Jain holds a Bachelor of Engineering Degree and is also MMS."
+    ],
+    "experience_summary": "Has been associated with SBIMF since 2004. Earlier,he was with IDBI Capital Market Services Ltd.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      148618
+    ],
+    "scheme_tenures": {
+      "148618": {
+        "since": "2024-10-01",
+        "role": "Primary FM 1"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/uti-small-cap-fund-direct-growth"
+  },
+  "piyush_baranwal": {
+    "name": "Piyush Baranwal",
+    "amc": "WhiteOak Capital",
+    "designation": "Comanage/Debt",
+    "managing_since": "2022-08-02",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr.Piyush Baranwal is a B. Tech. in Electronics and communication from Manipal Institute of Technology,Manipal.He completed PGDBM in Finance from S.P.Jain Institute of Management and Reserch and CFA."
+    ],
+    "experience_summary": "Prior to joining WhiteOak Capital Mutual Fund he has worked with BOI AXA, Morgan Stanley Investment Management (Jan, 2011-June, 2014) and Principal Pnb AMC as a Dealer- Fixed Income (May, 2008-Jan, 2011).",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      150346,
+      150584,
+      150797,
+      151745,
+      152071,
+      152226
+    ],
+    "scheme_tenures": {
+      "150797": {
+        "since": "2022-12-01",
+        "role": "Comanage/Debt"
+      },
+      "150346": {
+        "since": "2022-08-02",
+        "role": "Comanage/Debt"
+      },
+      "150584": {
+        "since": "2022-09-07",
+        "role": "Comanage/Debt"
+      },
+      "152071": {
+        "since": "2023-09-22",
+        "role": "Comanage/Debt"
+      },
+      "152226": {
+        "since": "2023-12-22",
+        "role": "Comanage/Debt"
+      },
+      "151745": {
+        "since": "2023-05-19",
+        "role": "Comanage/Debt"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/whiteoak-capital-large-cap-fund-direct-growth"
+  },
+  "prateek_poddar": {
+    "name": "Prateek Poddar",
+    "amc": "Bandhan Mutual Fund",
+    "designation": "Comanage",
+    "managing_since": "2024-12-02",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Poddar is a B.Com, CFA, CA"
+    ],
+    "experience_summary": "Prior joining Bandhan Mutual Fund he has worked with Nippon India Mutual Fund, ICICI Prudential Asset Management Co. - Investment Analyst Equity, Kotak Mahindra Capital Company - Analyst - Investment Banking.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      118479
+    ],
+    "scheme_tenures": {
+      "118479": {
+        "since": "2024-12-02",
+        "role": "Comanage"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/idfc-equity-fund-direct-growth"
+  },
+  "pratik_tibrewal": {
+    "name": "Pratik Tibrewal",
+    "amc": "Axis",
+    "designation": "Fund Manager",
+    "managing_since": "2025-02-01",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Tibrewal is a B.Com, LLB (Gen) and MBA (Finance)."
+    ],
+    "experience_summary": "Prior to joining Axis Mutual Fund, he has worked with Inditrade Capital Ltd., Edelweiss Mutual Fund and Edelweiss Commodities trading Ltd..",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      120524
+    ],
+    "scheme_tenures": {
+      "120524": {
+        "since": "2025-02-01",
+        "role": "Fund Manager"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/axis-multi-asset-allocation-direct-plan-growth"
+  },
+  "r_srinivasan": {
+    "name": "R Srinivasan",
+    "amc": "SBI",
+    "designation": "Fund Manager",
+    "managing_since": "2013-11-16",
+    "total_experience_yrs": null,
+    "education": [],
+    "experience_summary": "",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      119727,
+      125497
+    ],
+    "scheme_tenures": {
+      "125497": {
+        "since": "2013-11-16",
+        "role": "Fund Manager"
+      },
+      "119727": {
+        "since": "2019-05-11",
+        "role": "Fund Manager"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD",
+    "source_url": "https://groww.in/mutual-funds/sbi-small-midcap-fund-direct-growth"
+  },
+  "rahul_agarwal": {
+    "name": "Rahul Agarwal",
+    "amc": "Bandhan Mutual Fund",
+    "designation": "Fund Manager",
+    "managing_since": "2024-08-28",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Agarwal has done B.COM (Hons) from Calcutta University and PGDM from TAPMI"
+    ],
+    "experience_summary": "Prior to joining Bandhan Mutual Fund, he has worked with HSBC Asset Management, L&T Investment Management Ltd, ICICI Prudential Life Insurance Ltd and Copal Amba",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      118419,
+      118421
+    ],
+    "scheme_tenures": {
+      "118419": {
+        "since": "2024-08-28",
+        "role": "Fund Manager"
+      },
+      "118421": {
+        "since": "2024-12-02",
+        "role": "Fund Manager"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/bandhan-large-mid-cap-fund-direct-growth"
+  },
+  "rahul_baijal": {
+    "name": "Rahul Baijal",
+    "amc": "HDFC",
+    "designation": "Fund Manager of the scheme",
+    "managing_since": "2022-07-29",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Baijal has done PGDM(MBA) from IIM Calcutta and is an engineering graduate of Delhi college of Engineering"
+    ],
+    "experience_summary": "Prior to joining HDFC Mutual Fund, he has worked with Sundaram Mutual Fund, Bharti AXA Life Insurance, TVF Capital, HSBC Securities, Credit Suisse Securities & Standard Chartered Bank.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      119018
+    ],
+    "scheme_tenures": {
+      "119018": {
+        "since": "2022-07-29",
+        "role": "Fund Manager of the scheme"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth"
+  },
+  "rahul_singh": {
+    "name": "Rahul Singh",
+    "amc": "Tata Mutual Fund",
+    "designation": "Fund Manager – Primary",
+    "managing_since": "2020-02-14",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Singh is B.Tech & PGDBM"
+    ],
+    "experience_summary": "Prior to Tata AMC, he has worked with Ampersand Capital Investment Advisors LLP, Standard Chartered Securities and Citigroup Global Markets India.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      148053
+    ],
+    "scheme_tenures": {
+      "148053": {
+        "since": "2020-02-14",
+        "role": "Fund Manager – Primary"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/tata-multi-asset-allocation-fund-direct-growth"
+  },
+  "raj_mehta": {
+    "name": "Raj Mehta",
+    "amc": "Parag Parikh (PPFAS)",
+    "designation": "Fund Manager – Equity",
+    "managing_since": "2025-09-01",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Mehta is a Commerce Graduate from University of Mumbai (N.M. College) ; Fellow Member of Institute of Chartered Accountants of India (ICAI) ; CFA Charter Holder."
+    ],
+    "experience_summary": "Beginning his career as an intern with PPFAS Mutual Fund in 2012, he swiftly moved up the ranks, and is currently part of the Fund Management team.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      122639,
+      154155
+    ],
+    "scheme_tenures": {
+      "154155": {
+        "since": "2026-01-19",
+        "role": "Fund Manager – Equity"
+      },
+      "122639": {
+        "since": "2025-09-01",
+        "role": "Fund Manager – Equity"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/parag-parikh-large-cap-fund-direct-growth"
+  },
+  "rajat_chandak": {
+    "name": "Rajat Chandak",
+    "amc": "ICICI Prudential",
+    "designation": "Senior Fund Manager – Equities",
+    "managing_since": "2021-06-28",
+    "total_experience_yrs": 18,
+    "education": [
+      "PGDM (Finance), IMT Ghaziabad",
+      "B.Com (Hons.), University of Calcutta"
     ],
     "career_history": [
       {
-        "period": "2021 – Present",
-        "organization": "HDFC Asset Management Company",
-        "role": "Senior Fund Manager – Equities (Flagship Flexi Cap & Focused Strategies)"
+        "period": "2014 – Present",
+        "organization": "ICICI Prudential Asset Management Company",
+        "role": "Senior Fund Manager – Diversified & Flexi Cap Equity Funds"
       },
       {
-        "period": "2005 – 2021",
-        "organization": "Franklin Templeton Asset Management (India)",
-        "role": "Vice President & Portfolio Manager – Indian Equities"
-      },
-      {
-        "period": "2003 – 2005",
-        "organization": "Goldman Sachs (London)",
-        "role": "Equity Research Associate"
+        "period": "2008 – 2014",
+        "organization": "ICICI Prudential Asset Management Company",
+        "role": "Senior Equity Research Analyst – Financials, Autos & Industrials"
       }
     ],
-    "investment_style": "Valuation-disciplined GARP and contrarian large-cap tilt. Focuses on businesses with durable return on equity, clean balance sheets, and mean-reverting earnings cycles while maintaining patience through temporary headwinds.",
-    "is_sample_data": true
+    "investment_style": "Dynamic market-cap agnostic allocation anchored by ICICI Prudential's counter-cyclical valuation framework. Actively rotates across large, mid, and small caps based on earnings momentum and relative valuation spreads.",
+    "is_sample_data": false,
+    "scheme_codes": [
+      120591,
+      148990
+    ],
+    "scheme_tenures": {
+      "148990": {
+        "since": "2021-06-28",
+        "role": "Fund Manager – Primary"
+      },
+      "120591": {
+        "since": "2026-02-05",
+        "role": "Fund Manager"
+      }
+    },
+    "experience_summary": "He has been associated with ICICI Prudential AMC since 2008.",
+    "source_url": "",
+    "data_source": "AMFI SSD & Groww MF"
   },
   "rajeev_thakkar": {
     "name": "Rajeev Thakkar",
@@ -60,7 +3350,124 @@
       }
     ],
     "investment_style": "Long-term bottom-up value investing inspired by Graham-Buffett principles. Emphasizes margin of safety, promoter governance, global technology franchises, low portfolio turnover, and willingness to hold cash when valuations overheat.",
-    "is_sample_data": true
+    "is_sample_data": false,
+    "scheme_codes": [
+      122639,
+      154155
+    ],
+    "scheme_tenures": {
+      "154155": {
+        "since": "2026-01-19",
+        "role": "Fund Manager"
+      },
+      "122639": {
+        "since": "2013-05-24",
+        "role": "Fund Manager"
+      }
+    },
+    "experience_summary": "He has been associated with PPFAS AMC since 2013.",
+    "source_url": "",
+    "data_source": "AMFI SSD & Groww MF"
+  },
+  "rakesh_shetty": {
+    "name": "Rakesh Shetty",
+    "amc": "Motilal Oswal",
+    "designation": "Fund Manager – Debt Component",
+    "managing_since": "2022-11-22",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Shetty has done B.Com"
+    ],
+    "experience_summary": "Prior to joining Motilal Oswal Mutual Fund, he has worked with Company engaged in Capital Market Business wherein he was in charge of equity and debt ETFs, customized indices and has also been part of product development.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      122389,
+      129046,
+      147704,
+      152237,
+      152354,
+      152651
+    ],
+    "scheme_tenures": {
+      "152354": {
+        "since": "2023-02-06",
+        "role": "Fund Manager – Debt Component"
+      },
+      "129046": {
+        "since": "2022-11-22",
+        "role": "Fund Manager – Debt Component"
+      },
+      "152237": {
+        "since": "2023-12-26",
+        "role": "Fund Manager – Debt and Gold Component"
+      },
+      "152651": {
+        "since": "2024-05-28",
+        "role": "Fund Manager – Debt and Gold Component"
+      },
+      "147704": {
+        "since": "2022-11-22",
+        "role": "Fund Manager – Debt Component"
+      },
+      "122389": {
+        "since": "2022-11-22",
+        "role": "Fund Manager – Debt Component"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/motilal-oswal-large-cap-fund-direct-growth"
+  },
+  "ramesh_mantri": {
+    "name": "Ramesh Mantri",
+    "amc": "WhiteOak Capital",
+    "designation": "Comanage/Equity",
+    "managing_since": "2022-08-02",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Mantri is an MBA, CFA and CA"
+    ],
+    "experience_summary": "Prior to joining WhiteOak Capital Mutual Fund, he has worked with WhiteOak Capital Management, Ashoka Capital Advisers, Smith Management, and CRISIL.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      150346,
+      150584,
+      150797,
+      151745,
+      152071,
+      152226
+    ],
+    "scheme_tenures": {
+      "150797": {
+        "since": "2022-12-01",
+        "role": "Comanage/Equity"
+      },
+      "150346": {
+        "since": "2022-08-02",
+        "role": "Comanage/Equity"
+      },
+      "150584": {
+        "since": "2022-09-07",
+        "role": "Comanage/Equity"
+      },
+      "152071": {
+        "since": "2023-09-22",
+        "role": "Comanage/Equity"
+      },
+      "152226": {
+        "since": "2023-12-22",
+        "role": "Comanage/Equity"
+      },
+      "151745": {
+        "since": "2023-05-19",
+        "role": "Comanage/Equity"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/whiteoak-capital-large-cap-fund-direct-growth"
   },
   "raunak_onkar": {
     "name": "Raunak Onkar",
@@ -85,31 +3492,1611 @@
       }
     ],
     "investment_style": "Focuses on capital-light global compounders with strong network effects, durable free cash flow generation, and disciplined capital allocation across US and developed-market leaders.",
-    "is_sample_data": true
+    "is_sample_data": false,
+    "scheme_codes": [
+      122639,
+      154155
+    ],
+    "scheme_tenures": {
+      "154155": {
+        "since": "2026-01-19",
+        "role": "Fund Manager – Equity"
+      },
+      "122639": {
+        "since": "2013-05-24",
+        "role": "Fund Manager – Overseas Equity"
+      }
+    },
+    "experience_summary": "He joined PPFAS as a research analyst. He was appointed as Head- research in the year 2011. He is working with the company as an Associate Fund Manager.",
+    "source_url": "",
+    "data_source": "AMFI SSD & Groww MF"
   },
-  "rajat_chandak": {
-    "name": "Rajat Chandak",
-    "amc": "ICICI Prudential",
-    "designation": "Senior Fund Manager – Equities",
-    "managing_since": "2021-07-17",
-    "total_experience_yrs": 18,
+  "ravi_gehani": {
+    "name": "Ravi Gehani",
+    "amc": "DSP",
+    "designation": "Dedicated Fund Manager for Commodities",
+    "managing_since": "2023-09-27",
+    "total_experience_yrs": null,
     "education": [
-      "PGDM (Finance), IMT Ghaziabad",
-      "B.Com (Hons.), University of Calcutta"
+      "Mr. Gehani has done B.Com and MMS- Finance."
+    ],
+    "experience_summary": "Prior to joining DSP Mutual Fund, he has worked with Muthoot Exim Pvt Ltd., Bullion Price Risk, Products and Operations, S-Ancial Global Solutions Pvt Ltd. and Latin Manharlal Commodities Pvt Ltd.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      152056
+    ],
+    "scheme_tenures": {
+      "152056": {
+        "since": "2023-09-27",
+        "role": "Dedicated Fund Manager for Commodities"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/dsp-multi-asset-allocation-fund-direct-growth"
+  },
+  "rishit_parikh": {
+    "name": "Rishit Parikh",
+    "amc": "Nippon India",
+    "designation": "Assistant Fund manager",
+    "managing_since": "2024-08-19",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Parikh has done B.Tech and MBA"
+    ],
+    "experience_summary": "Prior to joining Nippon India Mutual Fund, he has worked with Nomura and Goldman Sachs",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      118692
+    ],
+    "scheme_tenures": {
+      "118692": {
+        "since": "2024-08-19",
+        "role": "Assistant Fund manager"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/nippon-india-focused-fund-direct-growth"
+  },
+  "ritesh_patel": {
+    "name": "Ritesh Patel",
+    "amc": "Mirae Asset",
+    "designation": "Fund Manager – Primary",
+    "managing_since": "2024-01-31",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Ghosh is a Commerce Graduate and holds a Degree in CS and LLB."
+    ],
+    "experience_summary": "Prior to joining Mirae Asset MF, he was Assistant Company Secretary with JM Financial Asset Management Pvt. Ltd. He has also been associated with organizations like Hindustan Composites Ltd, Tower Capital & Securities Pvt. Ltd and Multi-Arc India Ltd.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      152344
+    ],
+    "scheme_tenures": {
+      "152344": {
+        "since": "2024-01-31",
+        "role": "Fund Manager – Primary"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/mirae-asset-multi-asset-allocation-fund-direct-growth"
+  },
+  "ritu_modi": {
+    "name": "Ritu Modi",
+    "amc": "Bandhan Mutual Fund",
+    "designation": "Comanage",
+    "managing_since": "2022-11-16",
+    "total_experience_yrs": null,
+    "education": [
+      "Ms. Modi has done B.com and MMS(Finance)."
+    ],
+    "experience_summary": "Prior to joining Bandhan Mutual Fund (formerly IDFC Mutual Fund), she has worked with IIFL Mutual Fund, LIC Mutual Fund, she has worked with Ambit Capital as Research Analyst.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      150404
+    ],
+    "scheme_tenures": {
+      "150404": {
+        "since": "2022-11-16",
+        "role": "Comanage"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/bandhan-mid-cap-fund-direct-growth"
+  },
+  "rohit_singhania": {
+    "name": "Rohit Singhania",
+    "amc": "DSP",
+    "designation": "Primary Equity and Overseas portion",
+    "managing_since": "2015-06-01",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Singhania is an MMS."
+    ],
+    "experience_summary": "Prior to joining DSP AMC he has worked with HDFC Securities Ltd. and IL&FS Investsmart Limited.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      119218
+    ],
+    "scheme_tenures": {
+      "119218": {
+        "since": "2015-06-01",
+        "role": "Primary Equity and Overseas portion"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/dsp-large-mid-cap-fund-direct-plan-growth"
+  },
+  "rohit_tandon": {
+    "name": "Rohit Tandon",
+    "amc": "Kotak Mahindra",
+    "designation": "FM 1 Primary",
+    "managing_since": "2024-01-22",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Tandon has done B.E.(Mechanical) and PGDM from IIM-B"
+    ],
+    "experience_summary": "Prior to joining Kotak Mahindra Mutual Fund, he has worked with Reliance Nippon Life Insurance, Max Life Insurance and JP Morgan India",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      120152
+    ],
+    "scheme_tenures": {
+      "120152": {
+        "since": "2024-01-22",
+        "role": "FM 1 Primary"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/kotak-large-cap-fund-direct-growth"
+  },
+  "roshi_jain": {
+    "name": "Roshi Jain",
+    "amc": "HDFC",
+    "designation": "Senior Fund Manager – Equities",
+    "managing_since": "2022-07-29",
+    "total_experience_yrs": 21,
+    "education": [
+      "CFA Charterholder (CFA Institute, USA)",
+      "Chartered Accountant (ICAI)",
+      "PGDM (Finance), IIM Ahmedabad"
     ],
     "career_history": [
       {
-        "period": "2014 – Present",
-        "organization": "ICICI Prudential Asset Management Company",
-        "role": "Senior Fund Manager – Diversified & Flexi Cap Equity Funds"
+        "period": "2021 – Present",
+        "organization": "HDFC Asset Management Company",
+        "role": "Senior Fund Manager – Equities (Flagship Flexi Cap & Focused Strategies)"
       },
       {
-        "period": "2008 – 2014",
-        "organization": "ICICI Prudential Asset Management Company",
-        "role": "Senior Equity Research Analyst – Financials, Autos & Industrials"
+        "period": "2005 – 2021",
+        "organization": "Franklin Templeton Asset Management (India)",
+        "role": "Vice President & Portfolio Manager – Indian Equities"
+      },
+      {
+        "period": "2003 – 2005",
+        "organization": "Goldman Sachs (London)",
+        "role": "Equity Research Associate"
       }
     ],
-    "investment_style": "Dynamic market-cap agnostic allocation anchored by ICICI Prudential's counter-cyclical valuation framework. Actively rotates across large, mid, and small caps based on earnings momentum and relative valuation spreads.",
-    "is_sample_data": true
+    "investment_style": "Valuation-disciplined GARP and contrarian large-cap tilt. Focuses on businesses with durable return on equity, clean balance sheets, and mean-reverting earnings cycles while maintaining patience through temporary headwinds.",
+    "is_sample_data": true,
+    "scheme_codes": [],
+    "scheme_tenures": {},
+    "experience_summary": "",
+    "source_url": ""
+  },
+  "ruchit_mehta": {
+    "name": "Ruchit Mehta",
+    "amc": "SBI",
+    "designation": "Fund Manager",
+    "managing_since": "2026-06-01",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Mehta is a B.Com (H), MSc (Finance) and CFA."
+    ],
+    "experience_summary": "Prior to joining SBI AMC he has worked with HSBC AMC, ASK Raymond James & Associates Pvt. Ltd. and Prabhudas Lilladher Pvt. Ltd.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      149882
+    ],
+    "scheme_tenures": {
+      "149882": {
+        "since": "2026-06-01",
+        "role": "Fund Manager"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/sbi-multicap-fund-direct-growth"
+  },
+  "rukun_tarachandani": {
+    "name": "Rukun Tarachandani",
+    "amc": "Parag Parikh (PPFAS)",
+    "designation": "Fund Manager – Equity",
+    "managing_since": "2022-05-16",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Tarachandani has done B Tech (Information Technology), PGPM (Finance), CFA and CQF."
+    ],
+    "experience_summary": "Prior to joining PPFAS Mutual Fund, he has worked with Kotak Mutual Fund, Goldman Sachs, Unnati Investment Management & Research Group.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      122639,
+      154155
+    ],
+    "scheme_tenures": {
+      "154155": {
+        "since": "2026-01-19",
+        "role": "Fund Manager – Equity"
+      },
+      "122639": {
+        "since": "2022-05-16",
+        "role": "Fund Manager – Equity"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/parag-parikh-large-cap-fund-direct-growth"
+  },
+  "rupesh_patel": {
+    "name": "Rupesh Patel",
+    "amc": "Nippon India",
+    "designation": "Primary FM 1",
+    "managing_since": "2023-01-01",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Rupesh is a B.E.(Civil) and MBA (Finance)"
+    ],
+    "experience_summary": "Prior to joining Nippon India Mutual Fund, he has worked with Tata Asset Management Limited, Indiareit Fund Advisors Pvt. Ltd. and Credit Analysis & Research Ltd.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      118668
+    ],
+    "scheme_tenures": {
+      "118668": {
+        "since": "2023-01-01",
+        "role": "Primary FM 1"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/nippon-india-growth-mid-cap-fund-direct-growth"
+  },
+  "sachin_relekar": {
+    "name": "Sachin Relekar",
+    "amc": "Axis",
+    "designation": "Comanage/Domestic Equities",
+    "managing_since": "2024-02-01",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Relekar is an MMS(Finance) from Jamnalal Bajaj Institute of Management Studies Mumbai and B.E (Mechanical) from K.E.S. College of Engineering Islampur."
+    ],
+    "experience_summary": "Prior to joining Axis Mutual Fund, he has worked with Bandhan Mutual Fund (formerly IDFC Mutual Fund), LIC Mutual Fund, Tata AMC, CD Equity Search, Innovision Consulting and Tech Pacific India.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      120468,
+      141925
+    ],
+    "scheme_tenures": {
+      "141925": {
+        "since": "2024-02-01",
+        "role": "Comanage/Domestic Equities"
+      },
+      "120468": {
+        "since": "2024-02-01",
+        "role": "Comanage/Domestic Equities"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/axis-flexi-cap-fund-direct-growth"
+  },
+  "sachin_wankhede": {
+    "name": "Sachin Wankhede",
+    "amc": "Aditya Birla Sun Life (ABSL)",
+    "designation": "Comanage",
+    "managing_since": "2023-01-31",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Wankhede is a B. Com and PGDBM"
+    ],
+    "experience_summary": "Prior to joining Aditya Birla Sun Life AMC Limited, He was previously associated with Aditya Birla Financial Services Group, L&T Infrastructure Finance Company, Credit Analysis and Research and Gammon Infrastructure Projects Ltd.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      151307
+    ],
+    "scheme_tenures": {
+      "151307": {
+        "since": "2023-01-31",
+        "role": "Comanage"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/aditya-birla-sun-life-multi-asset-allocation-fund-direct-growth"
+  },
+  "sailesh_jain": {
+    "name": "Sailesh Jain",
+    "amc": "Tata Mutual Fund",
+    "designation": "Fund Manager – Primary",
+    "managing_since": "2020-02-14",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Jain is a Commerce Graduate and an MBA."
+    ],
+    "experience_summary": "Prior to joining TATA Mutual Fund, he has worked with Invesco Mutual Fund, IDFC Securities Ltd. as Head Derivatives, Quant Broking Pvt Ltd. as Vice President and IIFL(India Infoline) as Vice President.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      148053
+    ],
+    "scheme_tenures": {
+      "148053": {
+        "since": "2020-02-14",
+        "role": "Fund Manager – Primary"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/tata-multi-asset-allocation-fund-direct-growth"
+  },
+  "sailesh_raj_bhan": {
+    "name": "Sailesh Raj Bhan",
+    "amc": "Nippon India",
+    "designation": "Fund Manager – Primary",
+    "managing_since": "2013-01-01",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Bhan is an MBA (Finance) and CFA."
+    ],
+    "experience_summary": "Prior to joining Nippon India Mutual Fund, he has worked with Emkay Share & Stock Broker Pvt. Ltd, Shah & Sequeira Invst. Pvt. Ltd, ICFAI- Securities Research Center Analyst - Equity Research.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      118632,
+      118650
+    ],
+    "scheme_tenures": {
+      "118632": {
+        "since": "2013-01-01",
+        "role": "Fund Manager – Primary"
+      },
+      "118650": {
+        "since": "2013-01-01",
+        "role": "Fund Manager – Primary"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/nippon-india-large-cap-fund-direct-growth"
+  },
+  "sakshat_goel": {
+    "name": "Sakshat Goel",
+    "amc": "ICICI Prudential",
+    "designation": "Fund Manager",
+    "managing_since": "2026-02-05",
+    "total_experience_yrs": null,
+    "education": [
+      "PGDM from S.P. Jain Institute of Management & Research and B.E. from P.E.S. Institute of Technology."
+    ],
+    "experience_summary": "Prior to joining the ICICI Prudential AMC, he was associated with Futures First.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      120591
+    ],
+    "scheme_tenures": {
+      "120591": {
+        "since": "2026-02-05",
+        "role": "Fund Manager"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/icici-prudential-small-cap-fund-direct-growth"
+  },
+  "sameer_kate": {
+    "name": "Sameer Kate",
+    "amc": "Quant",
+    "designation": "Co manage",
+    "managing_since": "2025-02-03",
+    "total_experience_yrs": null,
+    "education": [
+      "Bachelor of Computer Science, MBA from IME Pune."
+    ],
+    "experience_summary": "Prior to joining Quant Mutual Fund, he was working with Investec Capital and Kotak Securities,",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      120821,
+      120823,
+      120826,
+      120828,
+      120834,
+      120841,
+      120843,
+      150440
+    ],
+    "scheme_tenures": {
+      "150440": {
+        "since": "2025-03-06",
+        "role": "Fund Manager"
+      },
+      "120843": {
+        "since": "2025-03-06",
+        "role": "Fund Manager"
+      },
+      "120841": {
+        "since": "2025-03-06",
+        "role": "Fund Manager"
+      },
+      "120828": {
+        "since": "2025-03-06",
+        "role": "Fund Manager"
+      },
+      "120823": {
+        "since": "2025-03-06",
+        "role": "Co manage"
+      },
+      "120826": {
+        "since": "2025-03-06",
+        "role": "Fund Manager"
+      },
+      "120834": {
+        "since": "2025-03-06",
+        "role": "Fund Manager"
+      },
+      "120821": {
+        "since": "2025-02-03",
+        "role": "Co-manage"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/quant-large-cap-fund-direct-growth"
+  },
+  "samir_rachh": {
+    "name": "Samir Rachh",
+    "amc": "Nippon India",
+    "designation": "Fund Manager – Primary",
+    "managing_since": "2017-01-01",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Racch is a B.Com (H) from V.G.Vaze College, Mumbai."
+    ],
+    "experience_summary": "Prior to joining Nippon India Mutual Fund he has worked in Hinduja Finance, Emkay Research and Anvicon Research.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      118778
+    ],
+    "scheme_tenures": {
+      "118778": {
+        "since": "2017-01-01",
+        "role": "Fund Manager – Primary"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/nippon-india-small-cap-fund-direct-growth"
+  },
+  "sandeep_tandon": {
+    "name": "Sandeep Tandon",
+    "amc": "Quant",
+    "designation": "Fund Manager – Primary",
+    "managing_since": "2022-01-07",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Tandon has done MBA (Finance)"
+    ],
+    "experience_summary": "Prior to joining Quant Mutual Fund, he has worked with ICICI Securities as Vice President, The Economic Times and IDBI AMC.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      120821,
+      120823,
+      120826,
+      120828,
+      120834,
+      120841,
+      120843,
+      150440
+    ],
+    "scheme_tenures": {
+      "150440": {
+        "since": "2022-08-10",
+        "role": "Fund Manager – Primary"
+      },
+      "120843": {
+        "since": "2022-01-07",
+        "role": "Fund Manager – Primary"
+      },
+      "120841": {
+        "since": "2025-02-03",
+        "role": "Fund Manager – Primary"
+      },
+      "120828": {
+        "since": "2025-02-03",
+        "role": "Fund Manager – Primary"
+      },
+      "120823": {
+        "since": "2025-02-03",
+        "role": "Fund Manager – Primary"
+      },
+      "120826": {
+        "since": "2025-02-03",
+        "role": "Fund Manager – Primary"
+      },
+      "120834": {
+        "since": "2025-02-03",
+        "role": "Fund Manager – Primary"
+      },
+      "120821": {
+        "since": "2022-04-01",
+        "role": "Fund Manager – Primary"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/quant-large-cap-fund-direct-growth"
+  },
+  "sanjeev_sharma": {
+    "name": "Sanjeev Sharma",
+    "amc": "Quant",
+    "designation": "Co manage",
+    "managing_since": "2019-10-03",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Sharma is a Commerce Graduate and PGDBA (Finance) from Symbiosis, Pune."
+    ],
+    "experience_summary": "He has total work experience of 17 years including 13 years of experience in the financial market. He specializes in identifying crucial inflexion points in securities.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      120821,
+      120823,
+      120826,
+      120828,
+      120834,
+      120841,
+      120843,
+      150440
+    ],
+    "scheme_tenures": {
+      "150440": {
+        "since": "2022-08-10",
+        "role": "Co manage"
+      },
+      "120843": {
+        "since": "2019-10-03",
+        "role": "Co manage"
+      },
+      "120841": {
+        "since": "2019-10-03",
+        "role": "Co manage"
+      },
+      "120828": {
+        "since": "2019-10-03",
+        "role": "Co manage"
+      },
+      "120823": {
+        "since": "2019-10-03",
+        "role": "Co manage"
+      },
+      "120826": {
+        "since": "2019-10-03",
+        "role": "Co manage"
+      },
+      "120834": {
+        "since": "2019-10-03",
+        "role": "Co-manage"
+      },
+      "120821": {
+        "since": "2019-10-03",
+        "role": "Co-manage"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/quant-large-cap-fund-direct-growth"
+  },
+  "sankaran_naren": {
+    "name": "Sankaran Naren",
+    "amc": "ICICI Prudential",
+    "designation": "Comanage",
+    "managing_since": "2013-01-01",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Naren is a B.Tech from IIT Chennai and MBA (Finance)from IIM Kolkata."
+    ],
+    "experience_summary": "Prior to joining ICICI Prudential AMC he has worked with Refco Sify Securities India Pvt. Ltd., HDFC Securities Ltd. and Yoha Securities.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      120334,
+      120586
+    ],
+    "scheme_tenures": {
+      "120586": {
+        "since": "2026-02-05",
+        "role": "Comanage"
+      },
+      "120334": {
+        "since": "2013-01-01",
+        "role": "Fund Manager"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/icici-prudential-large-cap-fund-direct-growth"
+  },
+  "santosh_singh": {
+    "name": "Santosh Singh",
+    "amc": "Motilal Oswal",
+    "designation": "Fund Manager – Equity Component",
+    "managing_since": "2023-02-06",
+    "total_experience_yrs": null,
+    "education": [],
+    "experience_summary": "",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      152354,
+      152651
+    ],
+    "scheme_tenures": {
+      "152354": {
+        "since": "2023-02-06",
+        "role": "Fund Manager – Equity Component"
+      },
+      "152651": {
+        "since": null,
+        "role": "Fund Manager – Equity Component"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD",
+    "source_url": "https://groww.in/mutual-funds/motilal-oswal-large-cap-fund-direct-growth"
+  },
+  "satish_chandra_mishra": {
+    "name": "Satish Chandra Mishra",
+    "amc": "Tata Mutual Fund",
+    "designation": "Fund Manager – Primary",
+    "managing_since": "2021-03-09",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Mishra has done B.tech & PGDM"
+    ],
+    "experience_summary": "Prior to joining TATA Mutual Fund, he has worked with HDFC Securities Ltd. and PINC Research.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      119178
+    ],
+    "scheme_tenures": {
+      "119178": {
+        "since": "2021-03-09",
+        "role": "Fund Manager – Primary"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/tata-mid-cap-direct-plan-growth"
+  },
+  "saurabh_pant": {
+    "name": "Saurabh Pant",
+    "amc": "SBI",
+    "designation": "Fund Manager",
+    "managing_since": "2016-09-09",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Pant is a B.Com (H), MBE and CFA (Level III)."
+    ],
+    "experience_summary": "He has been associated with SBI Mutual Fund since 2007.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      119598,
+      119721
+    ],
+    "scheme_tenures": {
+      "119598": {
+        "since": "2024-04-01",
+        "role": "Fund Manager"
+      },
+      "119721": {
+        "since": "2016-09-09",
+        "role": "Fund Manager"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/sbi-large-cap-direct-plan-growth"
+  },
+  "shantanu_godambe": {
+    "name": "Shantanu Godambe",
+    "amc": "DSP",
+    "designation": "Primary Debt",
+    "managing_since": "2024-08-01",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Godambehas done B.Com, MS (Finance) and CFA"
+    ],
+    "experience_summary": "Prior to joining DSP Mutual Fund, he has worked with Yes Bank, Prebon Yamane and ICAP India Private Limited",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      152056
+    ],
+    "scheme_tenures": {
+      "152056": {
+        "since": "2024-08-01",
+        "role": "Primary Debt"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/dsp-multi-asset-allocation-fund-direct-growth"
+  },
+  "sharmila_d_silva": {
+    "name": "Sharmila D'silva",
+    "amc": "ICICI Prudential",
+    "designation": "Fund Manager – managing derivative segment",
+    "managing_since": "2022-07-01",
+    "total_experience_yrs": null,
+    "education": [
+      "Ms. D'Silva is CA and BAF"
+    ],
+    "experience_summary": "She joined ICICI Prudential AMC Limited in September 2016.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      120334,
+      120381,
+      120586,
+      120591,
+      120596,
+      120599,
+      120722,
+      148990
+    ],
+    "scheme_tenures": {
+      "120586": {
+        "since": "2026-03-02",
+        "role": "Fund Manager – managing derivative segment"
+      },
+      "148990": {
+        "since": "2022-07-01",
+        "role": "Manages Overseas Investments"
+      },
+      "120381": {
+        "since": "2022-07-01",
+        "role": "Manages Overseas Investments"
+      },
+      "120591": {
+        "since": null,
+        "role": "Overseas investment"
+      },
+      "120599": {
+        "since": "2022-08-08",
+        "role": "Manages Overseas Investments"
+      },
+      "120596": {
+        "since": "2022-07-01",
+        "role": "Manages Overseas Investments"
+      },
+      "120722": {
+        "since": "2022-08-08",
+        "role": "Manages Overseas Investments"
+      },
+      "120334": {
+        "since": "2024-05-13",
+        "role": "Fund Manager"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/icici-prudential-large-cap-fund-direct-growth"
+  },
+  "sharwan_kumar_goyal": {
+    "name": "Sharwan Kumar Goyal",
+    "amc": "UTI Mutual Fund",
+    "designation": "Co manage Equity/ Commodity",
+    "managing_since": "2021-11-01",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr.Goyal is B.Com, CFA and MMS."
+    ],
+    "experience_summary": "He began his career with UTI in June 2006 and has 15 years of overall experience in Risk / Fund management. Presently he is working as Equity Fund Manager.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      120760
+    ],
+    "scheme_tenures": {
+      "120760": {
+        "since": "2021-11-01",
+        "role": "Co manage Equity/ Commodity"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/uti-wealth-builder-fund-direct-growth"
+  },
+  "shibani_kurian": {
+    "name": "Shibani Kurian",
+    "amc": "Kotak Mahindra",
+    "designation": "FM 1 Primary",
+    "managing_since": null,
+    "total_experience_yrs": null,
+    "education": [],
+    "experience_summary": "",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      147473
+    ],
+    "scheme_tenures": {
+      "147473": {
+        "since": null,
+        "role": "FM 1 Primary"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD",
+    "source_url": "https://groww.in/mutual-funds/kotak-focused-fund-direct-growth"
+  },
+  "shreyash_devalkar": {
+    "name": "Shreyash Devalkar",
+    "amc": "Axis",
+    "designation": "Comanage/Domestic Equities",
+    "managing_since": "2016-11-23",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Devalkar is a B.Tech from UDCT Mumbai and PGDM (Management) from JBIMS Mumbai University"
+    ],
+    "experience_summary": "Prior to joining Axis Mutual Fund he has worked with BNP Paribas Mutual Fund as a Fund Manager, IDFC Capital, JP Morgan Services India and Calyon Bank.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      120465,
+      120505,
+      145110,
+      149383
+    ],
+    "scheme_tenures": {
+      "120465": {
+        "since": "2016-11-23",
+        "role": "Comanage/Domestic Equities"
+      },
+      "120505": {
+        "since": "2016-11-23",
+        "role": "Comanage/Domestic Equities"
+      },
+      "149383": {
+        "since": "2023-03-01",
+        "role": "Comanage/Domestic Equities"
+      },
+      "145110": {
+        "since": "2023-08-04",
+        "role": "Comanage/Domestic Equities"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/axis-large-cap-fund-direct-growth"
+  },
+  "siddharth_bothra": {
+    "name": "Siddharth Bothra",
+    "amc": "Motilal Oswal",
+    "designation": "Fund Manager – Equity Component",
+    "managing_since": "2016-11-23",
+    "total_experience_yrs": null,
+    "education": [],
+    "experience_summary": "",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      122389,
+      129046
+    ],
+    "scheme_tenures": {
+      "129046": {
+        "since": null,
+        "role": "Fund Manager"
+      },
+      "122389": {
+        "since": "2016-11-23",
+        "role": "Fund Manager – Equity Component"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD",
+    "source_url": "https://groww.in/mutual-funds/motilal-oswal-most-focused-multicap-35-fund-direct-growth"
+  },
+  "siddharth_srivastava": {
+    "name": "Siddharth Srivastava",
+    "amc": "Mirae Asset",
+    "designation": "Fund Manager – Primary",
+    "managing_since": "2024-01-31",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Srivastava is a MBA (Tech), B.Tech"
+    ],
+    "experience_summary": "Prior to joining Mirae Asset Investment Managers (India) Private Limited, he has been associated with Mirae Asset Global Investments (India) Private Limited, NSE Indices Limited and Morgan Stanley Capital International.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      152344
+    ],
+    "scheme_tenures": {
+      "152344": {
+        "since": "2024-01-31",
+        "role": "Fund Manager – Primary"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/mirae-asset-multi-asset-allocation-fund-direct-growth"
+  },
+  "sunil_sawant": {
+    "name": "Sunil Sawant",
+    "amc": "Motilal Oswal",
+    "designation": "Fund Manager – Overseas Security",
+    "managing_since": null,
+    "total_experience_yrs": null,
+    "education": [],
+    "experience_summary": "",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      152651
+    ],
+    "scheme_tenures": {
+      "152651": {
+        "since": null,
+        "role": "Fund Manager – Overseas Security"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD",
+    "source_url": "https://groww.in/mutual-funds/motilal-oswal-multi-cap-fund-direct-growth"
+  },
+  "sushil_budhia": {
+    "name": "Sushil Budhia",
+    "amc": "Nippon India",
+    "designation": "Fund Manager – Primary",
+    "managing_since": null,
+    "total_experience_yrs": null,
+    "education": [],
+    "experience_summary": "",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      148457
+    ],
+    "scheme_tenures": {
+      "148457": {
+        "since": null,
+        "role": "Fund Manager – Primary"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD",
+    "source_url": "https://groww.in/mutual-funds/nippon-india-multi-asset-allocation-fund-direct-growth"
+  },
+  "taher_badshah": {
+    "name": "Taher Badshah",
+    "amc": "Invesco Mutual Fund",
+    "designation": "Fund Manager – Primary",
+    "managing_since": "2018-10-30",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Taher Badshah is a B.E (Electronics) and MMS (Finance) from University of Mumbai."
+    ],
+    "experience_summary": "Prior to joining Invesco Asset Management Pvt. Ltd. he has worked with Motilal Oswal Asset Management Company Ltd., Aditya Birla Sun Life Mutual Fund, Kotak Mahindra and ICICI Prudential AMC.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      120413,
+      145137,
+      148481,
+      149763,
+      153047
+    ],
+    "scheme_tenures": {
+      "149763": {
+        "since": "2022-02-14",
+        "role": "Fund Manager – Primary"
+      },
+      "145137": {
+        "since": "2018-10-30",
+        "role": "Taher Badshah - Primary"
+      },
+      "120413": {
+        "since": "2025-07-02",
+        "role": "Fund Manager – Primary"
+      },
+      "148481": {
+        "since": "2020-09-29",
+        "role": "Fund Manager – Primary"
+      },
+      "153047": {
+        "since": "2024-12-17",
+        "role": "Fund Manager – Primary"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/invesco-india-flexi-cap-fund-direct-growth"
+  },
+  "tapan_patel": {
+    "name": "Tapan Patel",
+    "amc": "Tata Mutual Fund",
+    "designation": "Fund Manager – Primary",
+    "managing_since": "2023-08-11",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Patel has done BBA, CFA and MFA from ICFAI"
+    ],
+    "experience_summary": "Prior to joining Tata Mutual Fund, he has worked with HDFC Securities Ltd, LKP Securities Ltd, Kotak Commodity Services Pvt. Ltd and Edelweiss Comtrade Ltd.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      148053
+    ],
+    "scheme_tenures": {
+      "148053": {
+        "since": "2023-08-11",
+        "role": "Fund Manager – Primary"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/tata-multi-asset-allocation-fund-direct-growth"
+  },
+  "tejas_sheth": {
+    "name": "Tejas Sheth",
+    "amc": "Axis",
+    "designation": "Comanage/Domestic Equities",
+    "managing_since": "2024-05-13",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Sheth has done PG Diploma in Management."
+    ],
+    "experience_summary": "Prior to joining Axis Mutual Fund he has worked with Nippon India Mutual Fund, Emkay Global Financial Services Ltd., Fortune Financial Pvt. Ltd. and Darashaw & Co. Pvt. Ltd.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      125354
+    ],
+    "scheme_tenures": {
+      "125354": {
+        "since": "2024-05-13",
+        "role": "Comanage/Domestic Equities"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/axis-small-cap-fund-direct-growth"
+  },
+  "tejas_soman": {
+    "name": "Tejas Soman",
+    "amc": "Parag Parikh (PPFAS)",
+    "designation": "Fund Manager – Overseas Equity",
+    "managing_since": "2025-09-01",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Soman has done B.Com from University of Mumbai and Post Graduate Program in Securities Markets - From ‘NISM’"
+    ],
+    "experience_summary": "Prior to joining PPFAS Mutual Fund, he was associated with SBI MF, Yes Bank Limited, STCI Primary Dealership and PricewaterhouseCoopers",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      122639,
+      154155
+    ],
+    "scheme_tenures": {
+      "154155": {
+        "since": "2026-01-19",
+        "role": "Fund Manager – Overseas Equity"
+      },
+      "122639": {
+        "since": "2025-09-01",
+        "role": "Fund Manager – Debt"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/parag-parikh-large-cap-fund-direct-growth"
+  },
+  "trupti_agrawal": {
+    "name": "Trupti Agrawal",
+    "amc": "WhiteOak Capital",
+    "designation": "Assistant Fund Manager - Equity",
+    "managing_since": "2022-08-11",
+    "total_experience_yrs": null,
+    "education": [
+      "Ms. Agrawal has done B.Com and CA."
+    ],
+    "experience_summary": "Prior to joining WhiteOak Capital Mutual Fund, she has worked with L&T Infrastructure Finance Co. Ltd. and Ernst & Young.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      150346,
+      150584,
+      150797,
+      151745,
+      152071,
+      152226
+    ],
+    "scheme_tenures": {
+      "150797": {
+        "since": "2022-12-01",
+        "role": "Assistant Fund Manager - Equity"
+      },
+      "150346": {
+        "since": "2022-08-11",
+        "role": "Assistant Fund Manager - Equity"
+      },
+      "150584": {
+        "since": "2022-09-07",
+        "role": "Assistant Fund Manager - Equity"
+      },
+      "152071": {
+        "since": "2023-09-22",
+        "role": "Assistant Fund Manager - Equity"
+      },
+      "152226": {
+        "since": "2023-12-22",
+        "role": "Assistant Fund Manager - Equity"
+      },
+      "151745": {
+        "since": "2025-05-20",
+        "role": "Assistant Fund Manager - Equity"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/whiteoak-capital-large-cap-fund-direct-growth"
+  },
+  "v_srivatsa": {
+    "name": "V Srivatsa",
+    "amc": "UTI Mutual Fund",
+    "designation": "Fund Manager – Primary",
+    "managing_since": "2017-05-01",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Srivatsa is a B.Com (H), Chartered Accountant, CWA. and PGDM from IIM Indore."
+    ],
+    "experience_summary": "Prior to joining UTI Mutual Fund in 2002 he has worked with Ford, Rhodes Parks & Co., Chartered Accountants and Madras Cements Ltd.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      120665
+    ],
+    "scheme_tenures": {
+      "120665": {
+        "since": "2017-05-01",
+        "role": "Fund Manager – Primary"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/uti-large-mid-cap-fund-direct-growth"
+  },
+  "vaibhav_dusad": {
+    "name": "Vaibhav Dusad",
+    "amc": "ICICI Prudential",
+    "designation": "Comanage",
+    "managing_since": "2021-01-16",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Dusad has done B.Tech, M.Tech and MBA"
+    ],
+    "experience_summary": "Prior to joining ICICI Prudential AMC Ltd, he has worked with Morgan Stanley, HSBC Global Banking and Markets, CRISIL, Zinnov Mangement Consulting and Citibank Singapore.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      120586,
+      120722
+    ],
+    "scheme_tenures": {
+      "120586": {
+        "since": "2021-01-16",
+        "role": "Comanage"
+      },
+      "120722": {
+        "since": "2022-08-08",
+        "role": "Fund Manager – Primary"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/icici-prudential-large-cap-fund-direct-growth"
+  },
+  "vandna_soni": {
+    "name": "Vandna Soni",
+    "amc": "SBI",
+    "designation": "Fund Manager",
+    "managing_since": "2024-01-01",
+    "total_experience_yrs": null,
+    "education": [
+      "Ms. Soni has done MBA"
+    ],
+    "experience_summary": "Prior to joining SBI MF, she was working with SBICAP Sec. Ltd. ,Antique Stock Broking and CRISIL GR&A",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      119843
+    ],
+    "scheme_tenures": {
+      "119843": {
+        "since": "2024-01-01",
+        "role": "Fund Manager"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/sbi-magnum-monthly-i-come-plan-floater-direct-growth"
+  },
+  "varun_goel": {
+    "name": "Varun Goel",
+    "amc": "Mirae Asset",
+    "designation": "Fund Manager – Primary",
+    "managing_since": "2024-04-03",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Goel has done B.Tech and MBA in Finance & Marketing"
+    ],
+    "experience_summary": "Prior to joining Mirae Asset Mutual Fund, he has worked with Nippon India Mutual Fund, Motilal Oswal Asset Management Company Ltd., Karvy Stock Broking and KC Portfolio Management",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      147206,
+      151412,
+      153196
+    ],
+    "scheme_tenures": {
+      "151412": {
+        "since": "2024-04-03",
+        "role": "Fund Manager – Primary"
+      },
+      "153196": {
+        "since": "2025-01-10",
+        "role": "Mr. Varun Goel (Primary)"
+      },
+      "147206": {
+        "since": "2026-06-22",
+        "role": "Comanage"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/mirae-asset-flexi-cap-fund-direct-growth"
+  },
+  "varun_pattani": {
+    "name": "Varun Pattani",
+    "amc": "Quant",
+    "designation": "Co manage",
+    "managing_since": "2025-02-03",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Pattani is an ACA"
+    ],
+    "experience_summary": "Prior to joining Quant Mutual Fund, he has worked with boutique PMS firm.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      120821,
+      120823,
+      120826,
+      120828,
+      120834,
+      120841,
+      120843,
+      150440
+    ],
+    "scheme_tenures": {
+      "150440": {
+        "since": "2025-02-19",
+        "role": "Co manage"
+      },
+      "120843": {
+        "since": "2025-02-19",
+        "role": "Co manage"
+      },
+      "120841": {
+        "since": "2025-02-03",
+        "role": "Co manage"
+      },
+      "120828": {
+        "since": "2025-02-03",
+        "role": "Fund Manager"
+      },
+      "120823": {
+        "since": "2025-02-19",
+        "role": "Co manage"
+      },
+      "120826": {
+        "since": "2025-02-03",
+        "role": "Co manage"
+      },
+      "120834": {
+        "since": "2025-02-19",
+        "role": "Co-manage"
+      },
+      "120821": {
+        "since": "2025-02-19",
+        "role": "Co-manage"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/quant-large-cap-fund-direct-growth"
+  },
+  "vikram_dhawan": {
+    "name": "Vikram Dhawan",
+    "amc": "Nippon India",
+    "designation": "Fund Manager – Primary",
+    "managing_since": null,
+    "total_experience_yrs": null,
+    "education": [],
+    "experience_summary": "",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      148457
+    ],
+    "scheme_tenures": {
+      "148457": {
+        "since": null,
+        "role": "Fund Manager – Primary"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD",
+    "source_url": "https://groww.in/mutual-funds/nippon-india-multi-asset-allocation-fund-direct-growth"
+  },
+  "vinay_sharma": {
+    "name": "Vinay Sharma",
+    "amc": "Nippon India",
+    "designation": "Fund Manager – Primary",
+    "managing_since": "2018-05-07",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Sharma is B.Arch & PGDCM"
+    ],
+    "experience_summary": "Prior to joining Nippon India Mutual Fund he has worked with ICICI Prudential AMC, Kotak Mahindra Mutual Fund, J.P. Morgan India Pvt. Ltd. and UTI Bank.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      118692,
+      148457
+    ],
+    "scheme_tenures": {
+      "118692": {
+        "since": "2018-05-07",
+        "role": "Fund Manager – Primary"
+      },
+      "148457": {
+        "since": "2026-01-01",
+        "role": "Fund Manager – Primary"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/nippon-india-focused-fund-direct-growth"
+  },
+  "vinit_sambre": {
+    "name": "Vinit Sambre",
+    "amc": "DSP",
+    "designation": "Primary Equity portion",
+    "managing_since": "2013-01-01",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Sambre is a B.Com and FCA."
+    ],
+    "experience_summary": "Prior to joining DSP he was associated with DSP Merrill Lynch Ltd.(Nov 2005 to Jun 2007), IL & FS Investsmart Ltd. (Dec 2002 to Oct 2005), Unit Trust of India Investment Advisory Services Ltd.(Jun 2000 to Dec 2002), Kisan Ratilal Choksey Shares and Securities Pvt. Ltd. (March 1999 to May 2000) and Credit Rating Information Service of India Ltd.(Apr 1998 to Feb 1999).",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      119071,
+      119212
+    ],
+    "scheme_tenures": {
+      "119071": {
+        "since": "2013-01-01",
+        "role": "Primary Equity portion"
+      },
+      "119212": {
+        "since": "2013-01-01",
+        "role": "Mr. Vinit Sambre - Primary (Equity)"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/dsp-blackrock-small-and-midcap-fund-direct-growth"
+  },
+  "viraj_kulkarni": {
+    "name": "Viraj Kulkarni",
+    "amc": "Bandhan Mutual Fund",
+    "designation": "Fund Manager",
+    "managing_since": "2024-01-24",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Kulkarni is a B.Tech. (Electronics), CFA and also holds a PGDM (Finance)."
+    ],
+    "experience_summary": "Prior to joining Bandhan Mutual Fund (formerly IDFC Mutual Fund) he was associated with Franklin Templeton Asset Management (India) Pvt. Ltd. (May 2014-Sept. 2015) and Goldman Sachs Services India (June 2010-May 2012).",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      118424
+    ],
+    "scheme_tenures": {
+      "118424": {
+        "since": "2024-01-24",
+        "role": "Fund Manager"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/idfc-premier-equity-fund-direct-growth"
+  },
+  "vishal_chopda": {
+    "name": "Vishal Chopda",
+    "amc": "UTI Mutual Fund",
+    "designation": "Primary FM 1",
+    "managing_since": "2022-05-02",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Chopda is BE, PGDM & CFA"
+    ],
+    "experience_summary": "He joined UTI AMC in January 2011 and worked for the past 7 years as Research Analyst. He has previously worked with Care Ratings.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      120726,
+      149091
+    ],
+    "scheme_tenures": {
+      "120726": {
+        "since": "2025-06-16",
+        "role": "Primary FM 1"
+      },
+      "149091": {
+        "since": "2022-05-02",
+        "role": "Fund Manager – Primary"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/uti-mid-cap-fund-direct-growth"
+  },
+  "vishal_gajwani": {
+    "name": "Vishal Gajwani",
+    "amc": "Aditya Birla Sun Life (ABSL)",
+    "designation": "Fund Manager – Primary",
+    "managing_since": "2024-10-31",
+    "total_experience_yrs": null,
+    "education": [
+      "Mr. Gajwani is CA and CFA (US)"
+    ],
+    "experience_summary": "Prior to joining Aditya Birla Sun Life Mutual Fund, he has worked with Nippon India Mutual Fund.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      119436,
+      119620
+    ],
+    "scheme_tenures": {
+      "119620": {
+        "since": "2024-10-31",
+        "role": "Fund Manager – Primary"
+      },
+      "119436": {
+        "since": "2024-10-31",
+        "role": "Fund Manager – Primary"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/birla-sun-life-mid-cap-fund-plan-a-direct-growth"
+  },
+  "yatin_matta": {
+    "name": "Yatin Matta",
+    "amc": "Nippon India",
+    "designation": "Assistant Fund Manager",
+    "managing_since": "2026-09-03",
+    "total_experience_yrs": null,
+    "education": [
+      "Masters in Finance & Control"
+    ],
+    "experience_summary": "Prior to joining the Nippon AMC, he was associated with Fidelity International Ltd and Nippon Life India Asset Management Limited.",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      118650
+    ],
+    "scheme_tenures": {
+      "118650": {
+        "since": "2026-09-03",
+        "role": "Assistant Fund Manager"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/nippon-india-multi-cap-fund-direct-growth"
+  },
+  "yug_tibrewal": {
+    "name": "Yug Tibrewal",
+    "amc": "Quant",
+    "designation": "Co manage",
+    "managing_since": "2025-03-06",
+    "total_experience_yrs": null,
+    "education": [
+      "B.M.S, CFA L1"
+    ],
+    "experience_summary": "Yug is an investment professional with over 2 years of experience in dealing related activities",
+    "career_history": [],
+    "investment_style": "",
+    "scheme_codes": [
+      120823,
+      120826,
+      120828,
+      120834,
+      120841,
+      120843,
+      150440
+    ],
+    "scheme_tenures": {
+      "150440": {
+        "since": "2025-03-06",
+        "role": "Fund Manager"
+      },
+      "120843": {
+        "since": "2025-03-06",
+        "role": "Fund Manager"
+      },
+      "120841": {
+        "since": "2025-03-06",
+        "role": "Fund Manager"
+      },
+      "120828": {
+        "since": "2025-03-06",
+        "role": "Fund Manager"
+      },
+      "120823": {
+        "since": "2025-03-06",
+        "role": "Co manage"
+      },
+      "120826": {
+        "since": "2025-03-06",
+        "role": "Fund Manager"
+      },
+      "120834": {
+        "since": "2025-03-06",
+        "role": "Fund Manager"
+      }
+    },
+    "is_sample_data": false,
+    "data_source": "AMFI SSD & Groww MF",
+    "source_url": "https://groww.in/mutual-funds/quant-large-cap-fund-direct-growth"
   }
 }

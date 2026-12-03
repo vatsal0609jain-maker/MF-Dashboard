@@ -569,6 +569,26 @@ section[data-testid="stSidebar"] .stCaption { color: #94A3B8 !important; }
     color: #92400E;
     border: 1px solid #F59E0B;
 }
+.disclosure-pill {
+    display: inline-block;
+    padding: 0.16rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    background: rgba(16, 185, 129, 0.18);
+    color: #D1FAE5;
+    border: 1px solid rgba(52, 211, 153, 0.45);
+}
+.disclosure-pill-light {
+    display: inline-block;
+    padding: 0.14rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    background: #ECFDF5;
+    color: #065F46;
+    border: 1px solid #A7F3D0;
+}
 .profile-kpi {
     background: #F8FAFC;
     border: 1px solid #CBD5E1;
@@ -959,10 +979,11 @@ def merge_profile_fields(
     profiles_dict: dict[str, Any],
     beta_alpha_df: pd.DataFrame,
 ) -> pd.DataFrame:
-    """Attach Total Holdings, Expense Ratio (%), and 3Y Beta / Jensen's Alpha onto metrics_df."""
+    """Attach Total Holdings, Expense Ratio (%), AUM (Cr), and 3Y Beta / Jensen's Alpha onto metrics_df."""
     out = metrics_df.merge(beta_alpha_df, on="scheme_code", how="left")
     holdings_list: list[float] = []
     ter_list: list[float] = []
+    aum_list: list[float] = []
     for _, row in out.iterrows():
         prof = profiles_dict.get(str(int(row["scheme_code"])), {})
         h_val = prof.get("total_holdings")
@@ -976,8 +997,17 @@ def merge_profile_fields(
             ter_list.append(float(prof_ter))
         else:
             ter_list.append(np.nan)
+        fs_aum = row.get("aum_cr")
+        prof_aum = prof.get("aum_cr")
+        if pd.notna(fs_aum):
+            aum_list.append(float(fs_aum))
+        elif prof_aum is not None and not pd.isna(prof_aum):
+            aum_list.append(float(prof_aum))
+        else:
+            aum_list.append(np.nan)
     out["total_holdings"] = holdings_list
     out["expense_ratio_pct"] = ter_list
+    out["aum_cr"] = aum_list
     return out
 
 
@@ -1953,11 +1983,19 @@ def show_fund_profile_dialog(
         if is_ranked
         else f"Unranked (<3Y) · {row['tier']}"
     )
-    sample_badge = (
-        '<span class="sample-pill">Sample Factsheet Data — For UI Preview</span>'
-        if is_sample
-        else ""
-    )
+    portfolio_as_of = profile.get("portfolio_as_of")
+    if is_sample:
+        provenance_badge = '<span class="sample-pill">Sample Factsheet Data — For UI Preview</span>'
+    elif portfolio_as_of:
+        provenance_badge = (
+            f'<span class="disclosure-pill">Portfolio as of {html.escape(fmt_date(portfolio_as_of))}</span>'
+        )
+    elif profile.get("data_source") and profile.get("data_source") != "Pending":
+        provenance_badge = (
+            f'<span class="disclosure-pill">{html.escape(str(profile.get("data_source")))}</span>'
+        )
+    else:
+        provenance_badge = ""
 
     st.markdown(
         f"""
@@ -1968,7 +2006,7 @@ def show_fund_profile_dialog(
                 <span>·</span>
                 <span>{html.escape(str(row['category']))}</span>
                 <span class="profile-rank-badge">{html.escape(rank_label)}</span>
-                {sample_badge}
+                {provenance_badge}
             </div>
         </div>
         """,
@@ -2176,18 +2214,32 @@ def show_fund_profile_dialog(
 
         if active_mgr_id and active_mgr_id in managers_dict:
             mgr = managers_dict[active_mgr_id]
-            edu_html = "".join(
-                f'<span class="edu-badge">{html.escape(str(e))}</span>'
-                for e in (mgr.get("education") or [])
+            scheme_tenure = (mgr.get("scheme_tenures") or {}).get(code_str, {}) or {}
+            mgr_role = str(scheme_tenure.get("role") or mgr.get("designation") or "Fund Manager")
+            mgr_since = scheme_tenure.get("since") or mgr.get("managing_since")
+            exp_yrs = mgr.get("total_experience_yrs")
+            exp_part = (
+                f" · <strong>{html.escape(str(exp_yrs))} yrs</strong> experience"
+                if exp_yrs is not None and str(exp_yrs).strip() != ""
+                else ""
             )
+
+            edu_list = [str(e) for e in (mgr.get("education") or []) if str(e).strip()]
+            edu_html = "".join(
+                f'<span class="edu-badge">{html.escape(e)}</span>'
+                for e in edu_list
+            )
+            career_list = [c for c in (mgr.get("career_history") or []) if isinstance(c, dict)]
             tl_html = "".join(
                 f'<div class="timeline-item">'
                 f'<div class="tl-period">{html.escape(str(c.get("period", "")))}</div>'
                 f'<div class="tl-org">{html.escape(str(c.get("organization", "")))}</div>'
                 f'<div class="tl-role">{html.escape(str(c.get("role", "")))}</div>'
                 f'</div>'
-                for c in (mgr.get("career_history") or [])
+                for c in career_list
             )
+            exp_summary = str(mgr.get("experience_summary") or "").strip()
+            inv_style = str(mgr.get("investment_style") or "").strip()
 
             # Find all other tracked schemes in fund_profiles.json managed by this manager
             other_schemes: list[str] = []
@@ -2196,26 +2248,48 @@ def show_fund_profile_dialog(
                     m_row = full_metrics_df[full_metrics_df["scheme_code"].astype(str) == str(p_code)]
                     if not m_row.empty:
                         other_schemes.append(clean_scheme_label(str(m_row.iloc[0]["scheme_name"])))
-            other_txt = ", ".join(other_schemes) if other_schemes else "Sole tracked scheme in current profile data"
-            mgr_sample = (
+            other_txt = ", ".join(other_schemes) if other_schemes else "Sole tracked scheme in current universe"
+
+            mgr_badge = (
                 ' <span class="sample-pill" style="margin-left:0.4rem;">Sample Profile</span>'
                 if mgr.get("is_sample_data")
-                else ""
+                else ' <span class="disclosure-pill-light" style="margin-left:0.4rem;">AMFI SSD Verified</span>'
             )
+
+            body_blocks: list[str] = []
+            if edu_html:
+                body_blocks.append(f'<div class="edu-wrap">{edu_html}</div>')
+            if inv_style:
+                body_blocks.append(
+                    f'<div class="mgr-style-note"><strong>Investment Style:</strong> {html.escape(inv_style)}</div>'
+                )
+            if tl_html:
+                body_blocks.append(
+                    '<div style="font-size:0.82rem;font-weight:700;color:#0F172A;margin-top:0.65rem;">Career Timeline</div>'
+                    + tl_html
+                )
+            elif exp_summary:
+                body_blocks.append(
+                    f'<div class="mgr-style-note" style="margin-top:0.55rem;">'
+                    f'<strong>Prior Experience:</strong> {html.escape(exp_summary)}</div>'
+                )
+
+            if not edu_html or (not tl_html and not exp_summary):
+                body_blocks.append(
+                    '<div style="font-size:0.8rem;color:#64748B;background:#FFFFFF;border:1px dashed #CBD5E1;'
+                    'border-radius:8px;padding:0.45rem 0.75rem;margin-top:0.55rem;">'
+                    'Detailed education &amp; career bio pending verification</div>'
+                )
 
             st.markdown(
                 f"""
                 <div class="mgr-record-box">
-                    <div class="mgr-name">{html.escape(str(mgr['name']))}{mgr_sample}</div>
+                    <div class="mgr-name">{html.escape(str(mgr['name']))}{mgr_badge}</div>
                     <div class="mgr-role">
-                        {html.escape(str(mgr.get('designation', '')))} · {html.escape(str(mgr.get('amc', '')))} ·
-                        Managing since <strong>{fmt_date(mgr.get('managing_since'))}</strong> ·
-                        <strong>{mgr.get('total_experience_yrs', '—')} yrs</strong> experience
+                        {html.escape(mgr_role)} · {html.escape(str(mgr.get('amc', '')))} ·
+                        Managing since <strong>{fmt_date(mgr_since)}</strong>{exp_part}
                     </div>
-                    <div class="edu-wrap">{edu_html}</div>
-                    <div class="mgr-style-note"><strong>Investment Style:</strong> {html.escape(str(mgr.get('investment_style', '—')))}</div>
-                    <div style="font-size:0.82rem;font-weight:700;color:#0F172A;margin-top:0.65rem;">Career Timeline</div>
-                    {tl_html}
+                    {''.join(body_blocks)}
                     <div style="font-size:0.79rem;color:#475569;margin-top:0.65rem;">
                         <strong>Other Tracked Schemes Managed:</strong> {html.escape(other_txt)}
                     </div>
