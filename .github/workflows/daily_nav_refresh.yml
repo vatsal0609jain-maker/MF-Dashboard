@@ -1,0 +1,52 @@
+name: Daily AMFI NAV Refresh
+
+on:
+  schedule:
+    # 11:30 PM IST (18:00 UTC) Monday-Friday, after AMFI publishes daily NAVs
+    - cron: "0 18 * * 1-5"
+    # 8:30 AM IST (03:00 UTC) Tuesday-Saturday, safety sweep for delayed international/multi-asset NAVs
+    - cron: "0 3 * * 2-6"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-amfi-nav-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh-navs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main branch
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install pipeline dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install --no-cache-dir requests pandas numpy
+
+      - name: Fetch latest AMFI NAVs and recompute metrics
+        run: python update_latest_nav.py
+
+      - name: Commit and push updated database and metrics if changed
+        run: |
+          if [ -n "$(git status --porcelain mf_data.db metrics_summary.csv universe.csv)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add mf_data.db metrics_summary.csv universe.csv
+            git commit -m "chore: auto-update daily AMFI NAVs"
+            git pull --rebase origin main
+            git push origin main
+          else
+            echo "No new NAV updates to commit."
+          fi

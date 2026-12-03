@@ -28,6 +28,7 @@ from xlsxwriter.utility import xl_col_to_name
 
 import compute_metrics as cm
 import fetch_data as fd
+import update_latest_nav as uln
 
 # ---------------------------------------------------------------------------
 # Page Config & Constants
@@ -2937,25 +2938,77 @@ def render_tab_data_methodology(
     with st.container(key="card_refresh"):
         card_header(
             "B. Live NAV Refresh",
-            "Re-runs the MFapi.in discovery and NAV pipeline (fetch_data.py) and the ranking engine (compute_metrics.py). "
-            "Takes about a minute because requests are politely rate-limited.",
+            "Fetches the latest official daily NAVs in one request from AMFI (NAVAll.txt, with MFapi.in fallback for delayed schemes) "
+            "via update_latest_nav.py and recomputes all returns, audit trails, and category rankings.",
         )
-        if st.button("Refresh Latest NAVs from MFapi.in", type="secondary", icon=":material/refresh:"):
-            with st.status("Refreshing NAVs and recalculating metrics…", expanded=True) as status:
+        last_refresh = st.session_state.get("last_nav_refresh_summary")
+        if last_refresh:
+            if last_refresh.get("had_warnings"):
+                st.warning(last_refresh["message"])
+            else:
+                st.success(last_refresh["message"])
+            if last_refresh.get("older_note"):
+                st.caption(last_refresh["older_note"])
+
+        if st.button("Refresh Latest NAVs", type="secondary", icon=":material/refresh:"):
+            with st.status("Fetching latest AMFI NAVs and recalculating metrics…", expanded=True) as status:
                 try:
-                    st.write("Step 1 of 3 — Fetching latest NAV histories from MFapi.in")
-                    records = fd.run_pipeline()
-                    st.write(f"Verified {len(records)} active Direct-Growth schemes.")
-                    st.write("Step 2 of 3 — Recomputing returns, audit trail, rolling metrics, risk ratios and ranks")
-                    fm_df, _ = cm.run_metrics_engine(db_path=DB_PATH, rf_rate=cm.DEFAULT_RF_RATE)
-                    st.write(f"Updated metrics & audit records for {len(fm_df)} schemes.")
-                    st.write("Step 3 of 3 — Clearing cache and reloading")
+                    st.write("Step 1 of 3 — Downloading official AMFI daily NAV file (NAVAll.txt) + checking delayed schemes")
+                    res = uln.run_daily_nav_update(
+                        db_path=DB_PATH,
+                        rf_rate=cm.DEFAULT_RF_RATE,
+                        run_metrics=True,
+                    )
+                    st.write(
+                        f"Matched {res['schemes_from_amfi']}/{res['schemes_total']} schemes from AMFI "
+                        f"({res['schemes_from_mfapi_fallback']} updated via MFapi.in fallback)."
+                    )
+                    st.write(
+                        f"Step 2 of 3 — Latest NAV date: {fmt_date(res['prev_latest_date'])} → "
+                        f"{fmt_date(res['new_latest_date'])} ({res['schemes_updated']} schemes updated, "
+                        f"{res['metrics_recomputed']} metrics recomputed)."
+                    )
+
+                    older = res.get("older_date_schemes") or []
+                    warns = res.get("warnings") or []
+                    failed_codes = res.get("mfapi_failed_codes") or []
+                    had_warnings = bool(warns or failed_codes)
+
+                    msg = (
+                        f"NAV refresh complete: {fmt_date(res['prev_latest_date'])} → "
+                        f"{fmt_date(res['new_latest_date'])} · {res['schemes_updated']} schemes updated "
+                        f"({res['new_rows_inserted']} new NAV rows)."
+                    )
+                    if warns or failed_codes:
+                        extra = []
+                        if warns:
+                            extra.append(f"Warnings: {'; '.join(warns)}")
+                        if failed_codes:
+                            extra.append(f"Unreachable codes: {failed_codes}")
+                        msg = f"{msg} {' | '.join(extra)}"
+
+                    older_note = ""
+                    if older:
+                        older_preview = ", ".join(
+                            f"{o['amc']} {o['category']} ({fmt_date(o['latest_nav_date'])})"
+                            for o in older[:5]
+                        )
+                        suffix = f" (+{len(older) - 5} more)" if len(older) > 5 else ""
+                        older_note = f"{len(older)} scheme(s) still on an older T+1/international date: {older_preview}{suffix}"
+
+                    st.session_state["last_nav_refresh_summary"] = {
+                        "message": msg,
+                        "older_note": older_note,
+                        "had_warnings": had_warnings,
+                    }
+
+                    st.write("Step 3 of 3 — Clearing cache and reloading dashboard")
                     st.cache_data.clear()
-                    status.update(label="Refresh complete", state="complete", expanded=False)
+                    status.update(label="NAV refresh complete", state="complete", expanded=False)
                     st.rerun()
                 except Exception as exc:  # noqa: BLE001
-                    status.update(label="Refresh failed", state="error")
-                    st.error(f"Pipeline refresh error: {exc}")
+                    status.update(label="NAV refresh failed", state="error", expanded=True)
+                    st.error(f"NAV refresh error: {exc}")
 
     # --- Optional: Monthly AUM / TER Factsheet Upload (tucked in expander) ---
     with st.expander("Optional: Upload Monthly AUM / TER Factsheet Data"):
